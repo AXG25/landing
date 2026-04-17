@@ -16,7 +16,7 @@ const tiers = [
   {
     name: "Impulso",
     subtitle: "Implementación Única",
-    price: "$997",
+    price: "$998",
     period: "USD",
     description: "Automatización puntual para un proceso específico",
     icon: Zap,

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { href: "#soluciones", label: "Soluciones" },
+  { href: "#testimonios", label: "Testimonios" },
   { href: "#calculadora", label: "Calculadora" },
   { href: "#precios", label: "Precios" },
   { href: "#sobre-mi", label: "Sobre Mí" },
@@ -59,9 +60,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Desktop CTA */}
           <div className="hidden md:block">
-            <a href="#calculadora">
+            <a href="#contacto">
               <Button className="btn-gradient-emerald text-black font-semibold px-6 hover:opacity-90 transition-opacity cursor-pointer">
                 Agendar Llamada
               </Button>
@@ -100,7 +100,7 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <a href="#calculadora" onClick={() => setIsMobileMenuOpen(false)}>
+              <a href="#contacto" onClick={() => setIsMobileMenuOpen(false)}>
                 <Button className="w-full btn-gradient-emerald text-black font-semibold mt-2 cursor-pointer">
                   Agendar Llamada
                 </Button>

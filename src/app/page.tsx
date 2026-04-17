@@ -9,6 +9,7 @@ import SocialProofSection from "@/components/SocialProofSection";
 import PricingSection from "@/components/PricingSection";
 import AboutSection from "@/components/AboutSection";
 import FinalCTA from "@/components/FinalCTA";
+import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
         <PricingSection />
         <AboutSection />
         <FinalCTA />
+        <ContactSection />
       </main>
       <Footer />
     </div>

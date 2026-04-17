@@ -466,7 +466,7 @@ export default function CalculatorSection() {
               </div>
 
               {/* CTA */}
-              <a href="#precios">
+              <a href="#contacto">
                 <Button
                   size="lg"
                   className="w-full btn-gradient-emerald pulse-glow text-black font-bold text-base py-6 h-auto hover:opacity-90 transition-opacity cursor-pointer"
@@ -714,7 +714,7 @@ export default function CalculatorSection() {
               </div>
 
               {/* CTA */}
-              <a href="#precios">
+              <a href="#contacto">
                 <Button
                   size="lg"
                   className="w-full btn-gradient-emerald pulse-glow text-black font-bold text-base py-6 h-auto hover:opacity-90 transition-opacity cursor-pointer"

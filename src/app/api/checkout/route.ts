@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 // const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 const priceMap: Record<string, { name: string; amount: number; currency: string }> = {
-  price_impulso: { name: "Impulso - Implementación Única", amount: 99700, currency: "usd" },
+  price_impulso: { name: "Impulso - Implementación Única", amount: 99800, currency: "usd" },
   price_aceleracion: { name: "Aceleración - Retainer Mensual", amount: 49700, currency: "usd" },
   price_dominio: { name: "Dominio - Full Stack Agency", amount: 149700, currency: "usd" },
 };

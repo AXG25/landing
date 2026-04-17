@@ -93,7 +93,7 @@ export default function SocialProofSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 sm:py-28 relative" ref={ref}>
+    <section id="testimonios" className="py-20 sm:py-28 relative" ref={ref}>
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-violet-500/5 rounded-full blur-[150px]" />

@@ -45,7 +45,7 @@ export default function FinalCTA() {
               presión — solo información que podría transformar tu negocio.
             </p>
 
-            <a href="#calculadora">
+            <a href="#contacto">
               <Button
                 size="lg"
                 className="btn-gradient-emerald pulse-glow text-black font-bold text-lg px-10 py-7 h-auto hover:opacity-90 transition-opacity cursor-pointer"
