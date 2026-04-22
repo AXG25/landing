@@ -7,7 +7,6 @@ import {
   Headphones,
   CalendarCheck,
   Sparkles,
-  Play,
 } from "lucide-react";
 
 const solutions = [
@@ -19,6 +18,7 @@ const solutions = [
     despues:
       "Respuesta instantánea 24/7, seguimiento automático, cierre más rápido",
     kpis: "+60% tasa de respuesta, -80% tiempo de cierre, +40% conversión",
+    youtubeId: "dQw4w9WgXcQ",
     accentColor: "emerald" as const,
   },
   {
@@ -29,6 +29,7 @@ const solutions = [
     despues:
       "Resolución inmediata 24/7, tickets priorizados automáticamente, equipo enfocado en casos complejos",
     kpis: "+90% satisfacción, -70% tiempo de resolución, -50% carga del equipo",
+    youtubeId: "3JZ_D3ELwOQ",
     accentColor: "violet" as const,
   },
   {
@@ -39,6 +40,7 @@ const solutions = [
     despues:
       "Agenda automática, recordatorios inteligentes, tasa de asistencia del 95%",
     kpis: "+40% asistencia, -90% no-shows, 100% disponibilidad de agenda",
+    youtubeId: "L_jWHffIx5E",
     accentColor: "emerald" as const,
   },
   {
@@ -49,6 +51,7 @@ const solutions = [
     despues:
       "Publicaciones automáticas, contenido de calidad constante, presencia digital magnética",
     kpis: "+300% volumen de contenido, +150% engagement, 0 horas de tu tiempo",
+    youtubeId: "RgKAFK5djSk",
     accentColor: "violet" as const,
   },
 ];
@@ -127,17 +130,17 @@ export default function SolutionsSection() {
                   </h3>
                 </div>
 
-                {/* Video Placeholder */}
-                <div className="relative aspect-video mb-5 rounded-xl bg-gradient-to-br from-[#1a1a2e] to-[#0d0d14] border border-white/5 overflow-hidden group/video cursor-pointer">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10 transition-all duration-300 group-hover/video:scale-110 group-hover/video:bg-white/20">
-                      <Play className="w-6 h-6 text-white ml-1" />
-                    </div>
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111118] via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 text-xs text-slate-500">
-                    Ver demo en acción
-                  </div>
+                {/* Video YouTube */}
+                <div className="relative aspect-video mb-5 rounded-xl bg-gradient-to-br from-[#1a1a2e] to-[#0d0d14] border border-white/5 overflow-hidden">
+                  <iframe
+                    className="absolute inset-0 h-full w-full"
+                    src={`https://www.youtube-nocookie.com/embed/${solution.youtubeId}?rel=0&modestbranding=1&playsinline=1`}
+                    title={`Demo de ${solution.title}`}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
                 </div>
 
                 {/* Antes / Después */}

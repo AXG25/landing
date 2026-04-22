@@ -1,44 +1,88 @@
 "use client";
 
-import { motion } from "framer-motion";
+import type { MouseEvent } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function HeroSection() {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springX = useSpring(mouseX, { stiffness: 130, damping: 16, mass: 0.45 });
+  const springY = useSpring(mouseY, { stiffness: 130, damping: 16, mass: 0.45 });
+
+  const orb1X = useTransform(springX, [-1, 1], [-90, 90]);
+  const orb1Y = useTransform(springY, [-1, 1], [-60, 60]);
+  const orb2X = useTransform(springX, [-1, 1], [70, -70]);
+  const orb2Y = useTransform(springY, [-1, 1], [46, -46]);
+  const orb3X = useTransform(springX, [-1, 1], [-50, 50]);
+  const orb3Y = useTransform(springY, [-1, 1], [75, -75]);
+  const gridX = useTransform(springX, [-1, 1], [-16, 16]);
+  const gridY = useTransform(springY, [-1, 1], [-12, 12]);
+  const gridRotate = useTransform(springX, [-1, 1], [-1.8, 1.8]);
+
+  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const normalizedX = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+    const normalizedY = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
+
+    mouseX.set(normalizedX);
+    mouseY.set(normalizedY);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       {/* Animated gradient orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{
-            x: [0, 100, -50, 0],
-            y: [0, -80, 60, 0],
-            scale: [1, 1.2, 0.9, 1],
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[120px]"
-        />
-        <motion.div
-          animate={{
-            x: [0, -80, 50, 0],
-            y: [0, 60, -40, 0],
-            scale: [1, 0.9, 1.2, 1],
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-violet-500/10 rounded-full blur-[120px]"
-        />
-        <motion.div
-          animate={{
-            x: [0, 50, -30, 0],
-            y: [0, -40, 50, 0],
-          }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-amber-500/5 rounded-full blur-[100px]"
-        />
+        <motion.div style={{ x: orb1X, y: orb1Y }} className="absolute -top-40 -left-40">
+          <motion.div
+            animate={{
+              x: [0, 100, -50, 0],
+              y: [0, -80, 60, 0],
+              scale: [1, 1.2, 0.9, 1],
+            }}
+            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+            className="w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[120px]"
+          />
+        </motion.div>
+        <motion.div style={{ x: orb2X, y: orb2Y }} className="absolute -bottom-40 -right-40">
+          <motion.div
+            animate={{
+              x: [0, -80, 50, 0],
+              y: [0, 60, -40, 0],
+              scale: [1, 0.9, 1.2, 1],
+            }}
+            transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
+            className="w-[600px] h-[600px] bg-violet-500/10 rounded-full blur-[120px]"
+          />
+        </motion.div>
+        <motion.div style={{ x: orb3X, y: orb3Y }} className="absolute top-1/3 right-1/4">
+          <motion.div
+            animate={{
+              x: [0, 50, -30, 0],
+              y: [0, -40, 50, 0],
+            }}
+            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+            className="w-[400px] h-[400px] bg-amber-500/5 rounded-full blur-[100px]"
+          />
+        </motion.div>
       </div>
 
       {/* Grid pattern overlay */}
-      <div className="absolute inset-0 grid-pattern pointer-events-none" />
+      <motion.div
+        style={{ x: gridX, y: gridY, rotate: gridRotate }}
+        className="absolute inset-0 grid-pattern pointer-events-none"
+      />
 
       {/* Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 pb-16">
