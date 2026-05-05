@@ -228,7 +228,7 @@ export default function CalculatorSection() {
                 <Slider
                   value={[salary]}
                   onValueChange={(v) => setSalary(v[0])}
-                  min={500}
+                  min={540}
                   max={5000}
                   step={100}
                   className="[&_[data-slot=slider-track]]:bg-[#1e1e2e] [&_[data-slot=slider-range]]:bg-emerald-500 [&_[data-slot=slider-thumb]]:border-emerald-500 [&_[data-slot=slider-thumb]]:bg-[#0a0a0f]"
