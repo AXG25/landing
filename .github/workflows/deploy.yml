@@ -27,11 +27,13 @@ jobs:
       - name: Create deployment package
         run: |
           mkdir -p deploy
-          cp -r .next/standalone/* deploy/
+          cp -r .next/standalone/. deploy/
           cp package.json deploy/
           cp package-lock.json deploy/
           echo "--- Deploy package contents ---"
           ls -la deploy/
+          echo "--- .next dir inside deploy ---"
+          ls -la deploy/.next/ | head -20
           echo "--- server.js ---"
           ls -la deploy/server.js
           tar -czf deploy.tar.gz -C deploy .
