@@ -30,7 +30,13 @@ jobs:
           cp -r .next/standalone/* deploy/
           cp package.json deploy/
           cp package-lock.json deploy/
+          echo "--- Deploy package contents ---"
+          ls -la deploy/
+          echo "--- server.js ---"
+          ls -la deploy/server.js
           tar -czf deploy.tar.gz -C deploy .
+          echo "--- tar created ---"
+          ls -la deploy.tar.gz
 
       - name: Setup SSH
         run: |
@@ -48,8 +54,17 @@ jobs:
           ssh -i ~/.ssh/deploy_key ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
             set -e
             cd /var/www/landing
+            echo "Before extract:"
+            ls -la server.js 2>/dev/null || echo "No server.js in root"
+            ls -la .next/standalone/server.js 2>/dev/null || echo "No standalone server.js"
+            echo "Extracting deploy.tar.gz..."
             tar -xzf deploy.tar.gz
-            npm ci --production
-            pm2 reload ecosystem.config.js --env production || pm2 start ecosystem.config.js --env production
+            echo "After extract:"
+            ls -la server.js
+            ls -la .next/standalone/server.js 2>/dev/null || echo "No standalone server.js"
+            rm -f deploy.tar.gz
+            echo "Restarting PM2..."
+            pm2 restart ecosystem.config.js --env production || pm2 start ecosystem.config.js --env production
             pm2 save
+            echo "Done!"
           EOF
