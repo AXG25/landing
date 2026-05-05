@@ -55,14 +55,14 @@ jobs:
             set -e
             cd /var/www/landing
             echo "Before extract:"
-            ls -la server.js 2>/dev/null || echo "No server.js in root"
-            ls -la .next/standalone/server.js 2>/dev/null || echo "No standalone server.js"
-            echo "Extracting deploy.tar.gz..."
-            tar -xzf deploy.tar.gz
-            echo "After extract:"
-            ls -la server.js
-            ls -la .next/standalone/server.js 2>/dev/null || echo "No standalone server.js"
+            ls -la .next/standalone/server.js
+            echo "Clearing old standalone and extracting..."
+            rm -rf .next/standalone
+            mkdir -p .next/standalone
+            tar -xzf deploy.tar.gz -C .next/standalone
             rm -f deploy.tar.gz
+            echo "After extract:"
+            ls -la .next/standalone/server.js
             echo "Restarting PM2..."
             pm2 restart ecosystem.config.js --env production || pm2 start ecosystem.config.js --env production
             pm2 save
