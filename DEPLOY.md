@@ -1,13 +1,14 @@
-# Guía de Despliegue al VPS (Contabo + IONOS)
+# Guía de Despliegue al VPS (Contabo + IONOS + EasyPanel)
 
-> **Resumen:** Cada vez que hagas `git push` a la rama `main`, GitHub Actions compila tu proyecto y lo despliega automáticamente en tu VPS de Contabo.
+> **Resumen:** Cada vez que hagas `git push` a la rama `main`, GitHub Actions compila tu proyecto y lo despliega automáticamente en tu VPS de Contabo. La app corre en el puerto 3001 para no interferir con EasyPanel (puerto 3000) ni con Traefik (puertos 80/443).
 
 ---
 
 ## Requisitos previos
 
 - VPS Ubuntu con acceso root por SSH
-- Dominio apuntando a la IP del VPS (registro A en IONOS)
+- Dominio `axg25.com` apuntando a la IP del VPS (registro A en IONOS)
+- EasyPanel corriendo en el VPS (ya lo tienes)
 - GitHub repo conectado a este proyecto
 
 ---
@@ -18,7 +19,7 @@ Ve a tu repo en GitHub → **Settings → Secrets and variables → Actions → 
 
 | Nombre | Valor | Descripción |
 |--------|-------|-------------|
-| `VPS_HOST` | `123.456.789.012` | IP pública de tu VPS |
+| `VPS_HOST` | `86.48.3.167` | IP pública de tu VPS |
 | `VPS_USER` | `root` | Usuario SSH |
 | `VPS_SSH_KEY` | `-----BEGIN OPENSSH PRIVATE KEY-----...` | Clave SSH privada para conectar al VPS |
 
@@ -29,7 +30,7 @@ Ve a tu repo en GitHub → **Settings → Secrets and variables → Actions → 
 ssh-keygen -t ed25519 -C "deploy-github" -f ~/.ssh/github_deploy
 
 # Copia la clave PÚBLICA al VPS
-ssh-copy-id -i ~/.ssh/github_deploy.pub root@TU_IP_VPS
+ssh-copy-id -i ~/.ssh/github_deploy.pub root@86.48.3.167
 
 # La clave PRIVADA es la que vas a pegar en el secreto VPS_SSH_KEY
 cat ~/.ssh/github_deploy
@@ -61,73 +62,41 @@ pm2 startup systemd
 # Te dará un comando que debes copiar y ejecutar (algo como:)
 # env PATH=$PATH:/usr/bin pm2 startup systemd -u root --hp /root
 pm2 save
-
-# 6. Instalar Nginx
-apt install -y nginx
-
-# 7. Configurar firewall
-ufw allow 'Nginx Full'
-ufw allow OpenSSH
-ufw --force enable
 ```
+
+**Nota:** No instalamos Nginx porque tu VPS ya usa Traefik (via EasyPanel) para manejar los puertos 80/443.
 
 ---
 
-## Paso 3: Configurar Nginx como proxy inverso
+## Paso 3: Conectar tu dominio a la app (EasyPanel / Traefik)
 
-Crea el archivo de configuración:
+Tu app Next.js correrá en el puerto **3001**. Necesitas decirle a EasyPanel/Traefik que cuando alguien entre a `axg25.com`, redirija el tráfico a `localhost:3001`.
 
-```bash
-nano /etc/nginx/sites-available/landing
-```
+### Opción A: Configurar desde EasyPanel (recomendado)
 
-Pega esto (reemplaza `tudominio.com` por tu dominio real):
+1. Entra a tu panel de EasyPanel: `http://86.48.3.167:3000`
+2. Ve a la sección de **Domains** o **Websites**
+3. Agrega un nuevo dominio: `axg25.com`
+4. Configúralo como **Proxy** o **Reverse Proxy** apuntando a:
+   - Host: `localhost` o `127.0.0.1`
+   - Port: `3001`
+5. Guarda y EasyPanel/Traefik se encargará del SSL automáticamente
 
-```nginx
-server {
-    listen 80;
-    server_name tudominio.com www.tudominio.com;
+### Opción B: Configurar Traefik manualmente (si sabes cómo)
 
-    location / {
-        proxy_pass http://localhost:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_cache_bypass $http_upgrade;
-    }
-}
-```
+Si prefieres hacerlo manualmente con labels de Traefik, puedes crear un archivo `docker-compose.landing.yml` en `/var/www/landing/` (pero esto requiere tocar Docker, que dijiste que no querías).
 
-Activa el sitio:
+### Opción C: Verificar que el puerto 3001 está libre
 
 ```bash
-ln -sf /etc/nginx/sites-available/landing /etc/nginx/sites-enabled/
-nginx -t
-systemctl restart nginx
+ss -tlnp | grep 3001
 ```
+
+Si no devuelve nada, el puerto está libre y listo para usar.
 
 ---
 
-## Paso 4: SSL con Let's Encrypt (HTTPS)
-
-```bash
-# Instalar Certbot
-apt install -y certbot python3-certbot-nginx
-
-# Generar certificado (reemplaza con tu dominio)
-certbot --nginx -d tudominio.com -d www.tudominio.com
-
-# Seguir las instrucciones interactivas
-# Elegir: redirect HTTP to HTTPS (opción 2)
-```
-
----
-
-## Paso 5: Primer deploy manual (opcional pero recomendado)
+## Paso 4: Primer deploy manual (recomendado)
 
 El primer deploy puede tardar un poco porque instala dependencias. Puedes hacerlo manual una vez:
 
@@ -142,7 +111,15 @@ git clone https://github.com/TU-USUARIO/TU-REPO.git .
 npm ci --production
 npm run build
 pm2 start ecosystem.config.js --env production
+pm2 save
 ```
+
+Verifica que la app esté corriendo:
+```bash
+curl http://localhost:3001
+```
+
+Si ves HTML, todo está bien.
 
 Después de esto, **todo deploy futuro será automático** con cada `git push` a `main`.
 
@@ -172,12 +149,11 @@ pm2 reload landing
 # Ver logs en tiempo real
 pm2 logs landing --lines 100
 
-# Verificar que Nginx está bien
-nginx -t
-systemctl status nginx
+# Verificar que la app responde localmente
+curl http://localhost:3001
 
 # Ver puertos en uso
-ss -tlnp | grep 3000
+ss -tlnp | grep 3001
 ```
 
 ---
@@ -193,13 +169,20 @@ ss -tlnp | grep 3000
 
 ### La web no carga después del deploy
 - Revisa logs: `pm2 logs landing`
-- Verifica que el puerto 3000 está libre: `ss -tlnp | grep 3000`
-- Revisa Nginx: `nginx -t` y `systemctl status nginx`
+- Verifica que la app está corriendo en el puerto 3001: `ss -tlnp | grep 3001`
+- Verifica desde el VPS: `curl http://localhost:3001`
+- Si responde localmente pero no desde fuera, el problema está en EasyPanel/Traefik, revisa la configuración del dominio
 
 ### Cambios no se reflejan
 - Espera 1-2 minutos después del push (el build tarda)
 - Revisa el estado del workflow en GitHub → Actions
 - Forzar reinicio: `pm2 restart landing`
+
+### Conflicto de puertos
+Si el puerto 3001 está ocupado, puedes cambiarlo:
+1. Edita `ecosystem.config.js` en el VPS y cambia `PORT: 3001` por otro puerto libre
+2. Recarga PM2: `pm2 reload ecosystem.config.js`
+3. Actualiza la configuración de EasyPanel para apuntar al nuevo puerto
 
 ---
 
@@ -215,3 +198,18 @@ git push origin main
 ```
 
 ¡Listo! Cada push a `main` se despliega automáticamente.
+
+---
+
+## Nota importante sobre tu stack actual
+
+Tu VPS actualmente corre:
+- **EasyPanel** en el puerto 3000 (host)
+- **Traefik** en los puertos 80/443 (host) — maneja todo el tráfico HTTP/HTTPS
+- **n8n, Supabase, Evolution API, etc.** en contenedores Docker gestionados por EasyPanel
+
+Esta configuración respeta tu stack existente:
+- Tu landing corre con **PM2** directamente en el host (sin Docker)
+- Usa el puerto **3001** para no chocar con EasyPanel (3000)
+- EasyPanel/Traefik hace de reverse proxy desde `axg25.com` → `localhost:3001`
+- No tocamos ningún contenedor ni configuración existente
