@@ -1,4 +1,4 @@
-# Worklog - NexusAI Landing Page
+# Worklog - AXG25 Landing Page
 
 ---
 Task ID: 1

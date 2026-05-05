@@ -137,22 +137,22 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center"
         >
-          <a href="#calculadora">
+          <a href="#calculadora" className="w-full sm:w-auto">
             <Button
               size="lg"
-              className="btn-gradient-emerald pulse-glow text-black font-bold text-base px-8 py-6 h-auto hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full sm:w-auto btn-gradient-emerald pulse-glow text-black font-bold text-sm sm:text-base px-4 sm:px-8 py-6 h-auto hover:opacity-90 transition-opacity cursor-pointer whitespace-normal text-center"
             >
               Descubre Cuánto Dinero Estás Perdiendo
-              <ArrowRight className="w-5 h-5 ml-1" />
+              <ArrowRight className="w-5 h-5 ml-1 shrink-0" />
             </Button>
           </a>
-          <a href="#soluciones">
+          <a href="#soluciones" className="w-full sm:w-auto">
             <Button
               variant="ghost"
               size="lg"
-              className="text-slate-400 hover:text-emerald-400 text-base px-8 py-6 h-auto cursor-pointer"
+              className="w-full sm:w-auto text-slate-400 hover:text-emerald-400 text-sm sm:text-base px-4 sm:px-8 py-6 h-auto cursor-pointer"
             >
               Ver Soluciones
             </Button>

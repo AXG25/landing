@@ -44,7 +44,7 @@ export default function Navbar() {
               <Zap className="w-7 h-7 text-emerald-400 transition-transform group-hover:scale-110" />
               <div className="absolute inset-0 bg-emerald-400/20 blur-lg rounded-full" />
             </div>
-            <span className="text-xl font-bold gradient-text">NexusAI</span>
+            <span className="text-xl font-bold gradient-text">AXG25</span>
           </a>
 
           {/* Desktop Nav */}

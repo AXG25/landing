@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NexusAI — Automatización Inteligente para Tu Negocio",
+  title: "AXG25 — Automatización Inteligente para Tu Negocio",
   description:
     "Deja de perder clientes, tiempo y dinero por procesos lentos. Automatiza tu operación con empleados digitales que trabajan 24/7 sin errores.",
   keywords: [

@@ -34,7 +34,7 @@ export default function Footer() {
                 <Zap className="w-6 h-6 text-emerald-400" />
                 <div className="absolute inset-0 bg-emerald-400/20 blur-lg rounded-full" />
               </div>
-              <span className="text-xl font-bold gradient-text">NexusAI</span>
+              <span className="text-xl font-bold gradient-text">AXG25</span>
             </a>
             <p className="text-slate-500 text-sm leading-relaxed max-w-sm">
               Automatización inteligente que transforma la operación de tu
@@ -68,7 +68,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-600 text-xs">
-            &copy; {new Date().getFullYear()} NexusAI. Todos los derechos
+            &copy; {new Date().getFullYear()} AXG25. Todos los derechos
             reservados.
           </p>
           <p className="text-slate-700 text-xs">
