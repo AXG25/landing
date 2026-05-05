@@ -1,75 +1,72 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import {
   Check,
   ArrowRight,
-  Zap,
-  Rocket,
-  Crown,
+  Wrench,
+  CloudCog,
+  Handshake,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
 
 const tiers = [
   {
-    name: "Impulso",
-    subtitle: "Implementación Única",
-    price: "$998",
-    period: "USD",
-    description: "Automatización puntual para un proceso específico",
-    icon: Zap,
+    name: "Implementación",
+    subtitle: "Pago Único",
+    price: "~$2,000 USD",
+    priceCOP: "~7.500.000 COP",
+    description:
+      "Automatización completa con despliegue, documentación y formación básica para que puedas hacer cambios por tu cuenta.",
+    icon: Wrench,
     accentColor: "violet" as const,
     features: [
-      "1 automatización completa (n8n o chatbot)",
-      "Integración con tus herramientas actuales",
-      "Documentación y capacitación",
-      "30 días de soporte incluido",
+      "1 automatización completa (n8n, chatbot o integración)",
+      "Despliegue en tu infraestructura o la nuestra",
+      "Documentación técnica y de usuario",
+      "Formación básica para editar flujos",
+      "30 días de soporte post-entrega",
     ],
-    cta: "Empezar Ahora",
-    priceId: "price_impulso",
+    cta: "Hablemos de tu proyecto",
     recommended: false,
   },
   {
-    name: "Aceleración",
-    subtitle: "Retainer Mensual",
-    price: "$497",
-    period: "USD/mes",
+    name: "SaaS",
+    subtitle: "Suscripción Mensual por Automatización",
+    price: "~$160 USD/mes",
+    priceCOP: "~600.000 COP/mes",
     description:
-      "Mantenimiento, optimización y nuevas automatizaciones cada mes",
-    icon: Rocket,
+      "Cada automatización activa incluye monitoreo, optimización continua y soporte prioritario.",
+    icon: CloudCog,
     accentColor: "emerald" as const,
     features: [
-      "Todo del Tier 1 (cada mes)",
-      "2 automatizaciones nuevas al mes",
       "Monitoreo y optimización continua",
       "Soporte prioritario",
-      "Reportes mensuales de rendimiento",
+      "Ajustes y mejoras mensuales",
+      "Reportes de rendimiento",
+      "Escalable: agrega más automatizaciones cuando quieras",
     ],
-    cta: "Acelerar Mi Negocio",
-    priceId: "price_aceleracion",
+    cta: "Hablemos de tu proyecto",
     recommended: true,
   },
   {
-    name: "Dominio",
-    subtitle: "Full Stack Agency",
-    price: "$1,497",
-    period: "USD/mes",
+    name: "Socio",
+    subtitle: "Cuota Mensual Fija",
+    price: "~$800 USD/mes",
+    priceCOP: "~3.000.000 COP/mes",
     description:
-      "Tu equipo de automatización completo. Delegamos y escalamos por ti",
-    icon: Crown,
+      "Automatizaciones ilimitadas y soporte 24/7. Tu departamento de automatización por una cuota fija.",
+    icon: Handshake,
     accentColor: "amber" as const,
     features: [
       "Automatizaciones ilimitadas",
-      "Desarrollo web y apps internas",
-      "Chatbots avanzados con IA",
-      "Estrategia de automatización completa",
       "Soporte dedicado 24/7",
       "Reuniones semanales de seguimiento",
+      "Estrategia de automatización completa",
+      "Desarrollo web y apps internas incluidas",
     ],
-    cta: "Dominar Ahora",
-    priceId: "price_dominio",
+    cta: "Hablemos de tu proyecto",
     recommended: false,
   },
 ];
@@ -106,34 +103,6 @@ const accentStyles = {
 export default function PricingSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
-  const { toast } = useToast();
-
-  const handleCheckout = async (priceId: string, planName: string) => {
-    setLoadingPlan(planName);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ priceId, planName }),
-      });
-      const data = await res.json();
-      if (data.url) {
-        toast({
-          title: "Redirigiendo a checkout",
-          description: `Plan ${planName} — Serás redirigido a Stripe para completar el pago.`,
-        });
-        // In production: window.location.href = data.url;
-      }
-    } catch {
-      toast({
-        title: "Redirigiendo a checkout",
-        description: `Plan ${planName} — Conectando con el sistema de pagos...`,
-      });
-    } finally {
-      setLoadingPlan(null);
-    }
-  };
 
   return (
     <section id="precios" className="py-20 sm:py-28 relative" ref={ref}>
@@ -150,12 +119,12 @@ export default function PricingSection() {
           className="text-center mb-14"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Inversión Que{" "}
-            <span className="gradient-text-emerald">Se Paga Sola</span>
+            Elige tu <span className="gradient-text-emerald">Modelo</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Elige el plan que se adapte a tu momento. Cada uno diseñado para
-            multiplicar tu ROI.
+            Cada negocio es diferente. Estos son referentes aproximados — la
+            cotización final depende de la complejidad, APIs y servicios externos
+            que necesites integrar.
           </p>
         </motion.div>
 
@@ -194,14 +163,17 @@ export default function PricingSection() {
                   </div>
                 </div>
 
-                {/* Price */}
+                {/* Price Reference */}
                 <div className="mb-4">
-                  <span className="text-4xl sm:text-5xl font-bold text-slate-100">
+                  <span className="text-3xl sm:text-4xl font-bold text-slate-100">
                     {tier.price}
                   </span>
-                  <span className="text-slate-500 text-sm ml-1">
-                    {tier.period}
-                  </span>
+                  <div className="text-slate-500 text-sm mt-1">
+                    {tier.priceCOP}
+                  </div>
+                  <p className="text-slate-500 text-xs mt-1 italic">
+                    Precio referencial aproximado
+                  </p>
                 </div>
 
                 <p className="text-slate-400 text-sm mb-6">
@@ -221,20 +193,30 @@ export default function PricingSection() {
                 </ul>
 
                 {/* CTA */}
-                <Button
-                  onClick={() => handleCheckout(tier.priceId, tier.name)}
-                  disabled={loadingPlan === tier.name}
-                  className={`w-full ${styles.btnClass} font-semibold py-5 h-auto text-base transition-all cursor-pointer disabled:opacity-50`}
-                >
-                  {loadingPlan === tier.name
-                    ? "Procesando..."
-                    : tier.cta}
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </Button>
+                <a href="#contacto" className="mt-auto">
+                  <Button
+                    className={`w-full ${styles.btnClass} font-semibold py-5 h-auto text-base transition-all cursor-pointer`}
+                  >
+                    {tier.cta}
+                    <ArrowRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </a>
               </motion.div>
             );
           })}
         </div>
+
+        {/* Disclaimer */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="text-center text-slate-500 text-sm mt-10 max-w-2xl mx-auto"
+        >
+          Los precios finales varían según las APIs, servicios de terceros y la
+          complejidad de cada integración. Agenda una llamada y te doy una
+          cotización exacta en minutos.
+        </motion.p>
       </div>
     </section>
   );

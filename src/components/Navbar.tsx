@@ -9,7 +9,7 @@ const navLinks = [
   { href: "#soluciones", label: "Soluciones" },
   { href: "#testimonios", label: "Testimonios" },
   { href: "#calculadora", label: "Calculadora" },
-  { href: "#precios", label: "Precios" },
+  { href: "#precios", label: "Planes" },
   { href: "#sobre-mi", label: "Sobre Mí" },
 ];
 

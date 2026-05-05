@@ -50,5 +50,9 @@ test
 prompt
 
 server.log
+logs/
+deploy/
+deploy.tar.gz
+
 # Skills directory
 /skills/

@@ -40,7 +40,7 @@ const solutions = [
     despues:
       "Agenda automática, recordatorios inteligentes, tasa de asistencia del 95%",
     kpis: "+40% asistencia, -90% no-shows, 100% disponibilidad de agenda",
-    youtubeId: "L_jWHffIx5E",
+    youtubeId: "43xaS9VUqZc",
     accentColor: "emerald" as const,
   },
   {
@@ -51,7 +51,7 @@ const solutions = [
     despues:
       "Publicaciones automáticas, contenido de calidad constante, presencia digital magnética",
     kpis: "+300% volumen de contenido, +150% engagement, 0 horas de tu tiempo",
-    youtubeId: "RgKAFK5djSk",
+    youtubeId: "HMfuoOHVOoM",
     accentColor: "violet" as const,
   },
 ];

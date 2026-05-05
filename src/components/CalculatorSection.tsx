@@ -75,7 +75,7 @@ export default function CalculatorSection() {
     const savings = annualManualCost - autoCost;
     const totalLeak = annualManualCost + lostRevenue;
     const recoveredRevenue = lostRevenue * 0.7;
-    const estimatedInvestment = 1497;
+    const estimatedInvestment = 1920;
     const roi = ((savings + recoveredRevenue) / estimatedInvestment) * 100;
 
     return {
