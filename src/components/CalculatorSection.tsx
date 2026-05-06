@@ -58,8 +58,8 @@ export default function CalculatorSection() {
   // Fuga de Capital inputs
   const [salary, setSalary] = useState(540);
   const [manualHours, setManualHours] = useState(4);
-  const [lostLeads, setLostLeads] = useState(15);
-  const [clientValue, setClientValue] = useState(200);
+  const [lostLeads, setLostLeads] = useState(0);
+  const [clientValue, setClientValue] = useState(10);
 
   // Potencial de Ganancias inputs
   const [currentRevenue, setCurrentRevenue] = useState(5000);
@@ -337,7 +337,7 @@ export default function CalculatorSection() {
                     <AnimatedCounter value={calc.totalLeak} />
                   </div>
                   <p className="text-slate-500 text-sm mt-2">
-                    Ese dinero se escapa cada año sin que te des cuenta
+                    Ese dinero se escapa cada año sin que te des cuenta de todo lo que podrías ahorrar con nuestras automatizaciones
                   </p>
                 </div>
               </div>
