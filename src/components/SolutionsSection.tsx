@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
   TrendingUp,
+  Users,
   Headphones,
   CalendarCheck,
   Sparkles,
@@ -22,14 +23,14 @@ const solutions = [
     accentColor: "emerald" as const,
   },
   {
-    icon: Headphones,
-    title: "Soporte al Cliente",
+    icon: Users,
+    title: "Gestión Humana",
     antes:
-      "Clientes frustrados esperando, tickets acumulados, equipo saturado",
+      "Solicitudes de vacaciones perdidas, aprobaciones lentas, proceso manual y confuso",
     despues:
-      "Resolución inmediata 24/7, tickets priorizados automáticamente, equipo enfocado en casos complejos",
-    kpis: "+90% satisfacción, -70% tiempo de resolución, -50% carga del equipo",
-    youtubeId: "3JZ_D3ELwOQ",
+      "Aprobación inteligente de vacaciones 24/7, seguimiento automático, equipo enfocado en lo estratégico",
+    kpis: "+80% velocidad de aprobación, -90% solicitudes perdidas, +60% satisfacción del equipo",
+    youtubeId: "bJuBYyWzlu0",
     accentColor: "violet" as const,
   },
   {
