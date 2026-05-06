@@ -134,7 +134,7 @@ export default function CalculatorSection() {
   );
 
   return (
-    <section id="calculadora" className="py-20 sm:py-28 relative" ref={ref}>
+    <section id="calculadora" className="py-20 sm:py-28 relative overflow-hidden" ref={ref}>
       {/* Background accent */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-500/5 rounded-full blur-[150px]" />
