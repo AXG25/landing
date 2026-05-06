@@ -56,10 +56,10 @@ export default function CalculatorSection() {
   const [activeTab, setActiveTab] = useState<TabMode>("fuga");
 
   // Fuga de Capital inputs
-  const [salary, setSalary] = useState(1500);
+  const [salary, setSalary] = useState(540);
   const [manualHours, setManualHours] = useState(4);
   const [lostLeads, setLostLeads] = useState(15);
-  const [clientValue, setClientValue] = useState(540);
+  const [clientValue, setClientValue] = useState(200);
 
   // Potencial de Ganancias inputs
   const [currentRevenue, setCurrentRevenue] = useState(5000);
@@ -228,9 +228,9 @@ export default function CalculatorSection() {
                 <Slider
                   value={[salary]}
                   onValueChange={(v) => setSalary(v[0])}
-                  min={540}
+                  min={10}
                   max={5000}
-                  step={100}
+                  step={10}
                   className="[&_[data-slot=slider-track]]:bg-[#1e1e2e] [&_[data-slot=slider-range]]:bg-emerald-500 [&_[data-slot=slider-thumb]]:border-emerald-500 [&_[data-slot=slider-thumb]]:bg-[#0a0a0f]"
                 />
               </div>
@@ -315,9 +315,9 @@ export default function CalculatorSection() {
                 <Slider
                   value={[clientValue]}
                   onValueChange={(v) => setClientValue(v[0])}
-                  min={10}
+                  min={50}
                   max={5000}
-                  step={10}
+                  step={50}
                   className="[&_[data-slot=slider-track]]:bg-[#1e1e2e] [&_[data-slot=slider-range]]:bg-emerald-500 [&_[data-slot=slider-thumb]]:border-emerald-500 [&_[data-slot=slider-thumb]]:bg-[#0a0a0f]"
                 />
               </div>
