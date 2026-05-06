@@ -71,7 +71,7 @@ export default function CalculatorSection() {
     const hourlyRate = salary / 160;
     const annualManualCost = hourlyRate * manualHours * 22 * 12;
     const lostRevenue = lostLeads * clientValue * 12;
-    const autoCost = annualManualCost * 0.25;
+    const autoCost = estimatedInvestment;
     const savings = annualManualCost - autoCost;
     const totalLeak = annualManualCost + lostRevenue;
     const recoveredRevenue = lostRevenue * 0.7;
@@ -354,7 +354,7 @@ export default function CalculatorSection() {
                       Sin Automatización
                     </span>
                     <span className="text-red-400 font-medium">
-                      <AnimatedCounter value={calc.annualManualCost} />
+                      <AnimatedCounter value={calc.annualManualCost} prefix="-$" />
                     </span>
                   </div>
                   <div className="h-3 bg-[#1e1e2e] rounded-full overflow-hidden">
@@ -379,7 +379,7 @@ export default function CalculatorSection() {
                       Con Automatización
                     </span>
                     <span className="text-emerald-400 font-medium">
-                      <AnimatedCounter value={calc.autoCost} />
+                      <AnimatedCounter value={calc.savings} prefix="+$" />
                     </span>
                   </div>
                   <div className="h-3 bg-[#1e1e2e] rounded-full overflow-hidden">
@@ -388,7 +388,7 @@ export default function CalculatorSection() {
                       animate={
                         isInView
                           ? {
-                              width: `${Math.min(100, (calc.autoCost / maxBar) * 100)}%`,
+                              width: `${Math.min(100, (calc.savings / maxBar) * 100)}%`,
                             }
                           : {}
                       }
