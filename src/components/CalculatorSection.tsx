@@ -68,6 +68,7 @@ export default function CalculatorSection() {
   const [avgTicket, setAvgTicket] = useState(300);
 
   const fugaCalc = useCallback(() => {
+    const estimatedInvestment = 1920;
     const hourlyRate = salary / 160;
     const annualManualCost = hourlyRate * manualHours * 22 * 12;
     const lostRevenue = lostLeads * clientValue * 12;
@@ -75,7 +76,6 @@ export default function CalculatorSection() {
     const savings = annualManualCost - autoCost;
     const totalLeak = annualManualCost + lostRevenue;
     const recoveredRevenue = lostRevenue * 0.7;
-    const estimatedInvestment = 1920;
     const roi = ((savings + recoveredRevenue) / estimatedInvestment) * 100;
 
     return {
