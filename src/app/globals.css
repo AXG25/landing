@@ -109,9 +109,14 @@
   background: #2e2e3e;
 }
 
-/* Smooth scroll */
+/* Smooth scroll + prevent horizontal overflow on mobile */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 /* Glow effects */
