@@ -1,0 +1,232 @@
+---
+name: AXG25
+description: Virtual workers for small businesses, cast as a team of friendly flat figurines.
+colors:
+  ground: "oklch(0.972 0.005 250)"
+  ground-deep: "oklch(0.93 0.008 250)"
+  paper: "oklch(0.995 0.002 250)"
+  ink: "oklch(0.2 0.02 265)"
+  ink-soft: "oklch(0.42 0.02 265)"
+  tomato: "oklch(0.62 0.21 30)"
+  tomato-deep: "oklch(0.53 0.2 30)"
+  tomato-press: "oklch(0.46 0.19 30)"
+  sun: "oklch(0.86 0.17 90)"
+  cobalt: "oklch(0.52 0.19 262)"
+  mint: "oklch(0.82 0.12 165)"
+  lilac: "oklch(0.74 0.12 300)"
+  tangerine: "oklch(0.75 0.16 58)"
+typography:
+  display:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 9vw, 6rem)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(2.4rem, 6vw, 4.2rem)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.035em"
+  title:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "1.6rem"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.035em"
+  body:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "1.1rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  label:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+  data:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    fontFeature: "tnum"
+rounded:
+  dot: "9999px"
+  field: "14px"
+  tile: "12px"
+  bubble: "18px"
+  chat-card: "22px"
+  panel: "28px"
+spacing:
+  gutter: "16px"
+  gutter-wide: "32px"
+  section: "96px"
+  section-wide: "144px"
+  container: "76rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.tomato-deep}"
+    textColor: "{colors.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.dot}"
+    padding: "16px 28px"
+  button-primary-hover:
+    backgroundColor: "{colors.tomato-press}"
+  button-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.dot}"
+    padding: "12px 20px"
+  chip-choice:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.dot}"
+    padding: "6px 14px"
+  chip-choice-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+  input-field:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
+    padding: "12px 16px"
+  input-field-focus:
+    backgroundColor: "{colors.paper}"
+  card-form:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.panel}"
+    padding: "36px"
+  band-ink:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.panel}"
+    padding: "64px 48px"
+---
+
+# Design System: AXG25
+
+## Overview
+
+**Creative North Star: "The Cast Photo"**
+
+AXG25 is drawn as a team you could hire: six flat SVG figurines, each a single geometric body (circle, squircle, pill, square) in its own saturated colour, standing on one ink baseline with white eyes that follow the pointer and blink. Everything else on the page exists to frame that cast. The ground is a cool, near-white paper; text is a deep blue-black ink; the only loud colours are the ones the workers wear, and the one action colour, tomato, belongs to hiring.
+
+The world is friendly and plainly made, never an office and never a glowing AI dashboard. Shapes are outlined in the same 3px ink stroke that draws the figurines, so a status dot, a step number and a character all read as the same hand. Depth is soft and rare: a tinted drop sits only under the hire action and the cards that hold a conversation.
+
+The page is phone-first and roomy: one column of generous sections, big heavy display type with tight tracking, and Spanish copy set in a calm grotesque.
+
+**Key Characteristics:**
+- A cast of six figurines, one colour and one job prop each, owns the identity.
+- Cool off-white ground, near-black ink, cast colours as region fills.
+- 3px ink outline is the shared drawing stroke for figures and small markers.
+- Pill-shaped actions; tomato is reserved for the WhatsApp hire action.
+- Martian Mono appears only on chat and activity data.
+
+## Colors
+
+A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
+
+### Primary
+- **Hire Tomato** (tomato-deep): the WhatsApp hiring action, both the hero CTA, the phone sticky bar and the form submit. Darkens to **Tomato Press** (tomato-press) on hover. Plain **Tomato** (tomato) is Toño's body colour and the caret colour in fields.
+
+### Secondary
+- **The Cast** (sun, tomato, cobalt, mint, lilac, tangerine): one colour per worker, in that order (Sofi, Toño, Lía, Ramiro, Vale, Beto). They fill bodies, step numbers, trade dots, and are mixed into paper for a worker's panel (22%) and chat bubbles (35%).
+- **Focus Cobalt** (cobalt): also the focus outline and the focused field border.
+- **Sun** (sun): also text selection and the 24 h data on the ink band.
+
+### Neutral
+- **Cool Ground** (ground): page background, idle field fill.
+- **Ground Deep** (ground-deep): hairline borders, idle chip and field strokes, customer chat bubbles, tab hover.
+- **Paper** (paper): form and chat cards, text on ink and tomato, figure eyes and props.
+- **Ink** (ink): text, figure outlines, secondary buttons, the 24/7 band, selected chips.
+- **Soft Ink** (ink-soft): supporting copy, nav links, captions.
+
+### Named Rules
+**The Cast Owns Colour Rule.** Saturated colour enters the page only as a worker's colour or the hire action. Chrome, borders and type stay in ink and ground.
+
+**The One Hire Colour Rule.** Tomato-deep fills only the WhatsApp hire action. Every other button is ink.
+
+## Typography
+
+**Display Font:** Bricolage Grotesque (with system-ui)
+**Body Font:** Archivo (with system-ui)
+**Label/Mono Font:** Martian Mono (with ui-monospace), data only
+
+**Character:** A chunky, slightly eccentric grotesque at weight 800 with tight tracking gives the headlines the figurines' personality; Archivo keeps the Spanish copy plain and readable.
+
+### Hierarchy
+- **Display** (800, clamp(3rem, 9vw, 6rem), 0.95): the hero headline only, max ~14ch, balanced wrap.
+- **Headline** (800, clamp(2.4rem, 6vw, 4.2rem), 0.95): section titles, which end with a full stop.
+- **Title** (800, 1.6rem to 2rem): step titles, trade names, worker names.
+- **Body** (400, 1.05 to 1.25rem, relaxed): lead and supporting copy in soft ink, 30 to 48ch.
+- **Label** (600, 14 to 15px): form labels, role lines, button text (buttons go to 700 at 16 to 17px).
+- **Data** (Martian Mono, 10 to 12px, tabular): chat card annotation and the 24 h schedule tiles.
+
+### Named Rules
+**The Mono Is Data Rule.** Martian Mono marks machine activity (chat, schedule) and nothing else; it never sets headings or labels for sections.
+
+## Layout
+
+A single centred container (max 76rem) with a 16px gutter on phones and 32px from sm up. Sections stack with 96px of top space on phones and 128 to 144px on wider screens. The hero puts headline, lead and CTA first, then the cast on one 3px ink baseline across the full container width (phones: a three-by-two cluster, each figure on its own baseline segment). Two-column splits appear only at lg (custom worker, contact). The worker tablist scrolls horizontally on phones and becomes a six-column grid from sm. On phones a sticky bottom bar keeps the hire action under the thumb, and the footer pads for it.
+
+## Elevation & Depth
+
+Mostly flat. Depth comes from paper cards sitting on the cool ground, and from a single soft ink-tinted drop shadow under elements that hold a conversation or an action. Figures carry their own flat ground-shadow ellipse.
+
+### Shadow Vocabulary
+- **Hire glow** (`0 12px 24px -10px oklch(0.53 0.2 30 / 0.6)`): under the hero hire button; the form submit uses `0 10px 20px -8px` at 0.55.
+- **Chat lift** (`0 18px 40px -18px oklch(0.2 0.02 265 / 0.35)`): the sample chat card.
+- **Form lift** (`0 24px 60px -30px oklch(0.2 0.02 265 / 0.4)`): the contact form card.
+
+### Named Rules
+**The Soft Ink Shadow Rule.** Shadows are diffuse, negative-spread, and tinted with ink or tomato, never grey and never hard-offset.
+
+## Shapes
+
+Round and soft. Actions and chips are full pills; containers use large radii (28px panels, 22px chat card, 18px bubbles with one 6px tail corner, 14px fields, 12px tiles). Figure bodies are built from four shapes only: circle, squircle (rx 38), pill and square (rx 14), with rounded ink feet. The 3px ink stroke recurs on small markers: trade dots, step number circles, check marks, the cast baseline. A dashed stroke means "not yet made": the blank custom worker and the open custom-task chips.
+
+## Components
+
+### Buttons
+- **Shape:** full pill (9999px).
+- **Primary (hire):** tomato-deep with paper text, bold 17px, 16px by 28px, WhatsApp glyph leading, hire glow shadow.
+- **Hover / Focus:** lifts 2px and darkens to tomato-press over 200ms; settles on active. Focus is the global 3px cobalt outline at 3px offset.
+- **Ink:** ink with paper text, semibold 14 to 15px, for nav "Escríbenos" and per-worker "Quiero a ..." links; same lift on hover.
+- **Text link:** semibold underline at 30% ink, full ink on hover.
+
+### Chips
+- **Choice (form roles):** 2px ground-deep stroke, pill, 14px; hover strokes ink-soft; selected fills ink with paper text.
+- **Custom tasks:** 2px dashed stroke at 40% ink; the last chip ("Lo que tú necesites") is solid ink.
+
+### Cards / Containers
+- **Corner Style:** 28px panels.
+- **Background:** paper on ground (form), ink (24/7 band), or the active worker colour mixed 22% into paper (worker panel).
+- **Shadow Strategy:** see Elevation; worker panel and ink band are flat.
+- **Internal Padding:** 24px phones, 36 to 48px desktop.
+
+### Inputs / Fields
+- **Style:** 2px ground-deep stroke, ground fill, 14px radius, 16px text, ink-soft placeholder at 70%, tomato caret.
+- **Focus:** border turns cobalt, fill turns paper, no outline ring.
+
+### Navigation
+- **Style:** sticky 64px bar on ground at 90% with blur and a ground-deep hairline; AXG25 wordmark set in display; links 15px medium soft ink, ink on hover, hidden below md; ink pill CTA always visible.
+
+### Worker Figure (signature)
+A 140 by 164 SVG: ground-shadow ellipse, two rounded ink feet, one body shape in the worker colour with a 3px ink stroke, one job prop (calendar, notepad, bubble, headset, bag, boxes), two white eyes with ink pupils that track `--px`/`--py` and blink every 5.5s on a staggered delay, and a mood mouth (smile, grin, calm). The blank custom worker is a dashed paper squircle with a plus for a mouth.
+
+### Worker Tabs and Chat
+Tabs show each figure with its name; the selected one hops forward (translateY -14px, scale 1.06, 520ms spring) with a short ink underline bar. The panel below takes the worker colour at 22% and holds role, name, trait, check list and an ink "Quiero a ..." button, beside a paper chat card whose worker bubbles take the colour at 35% and customer bubbles take ground-deep. Reduced motion removes tracking, blinking and the hop.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** give every new worker one body shape from the four, one cast colour, one job prop, and the shared 3px ink stroke.
+- **Do** keep the hire action tomato-deep, pill-shaped, with the WhatsApp glyph, and keep the phone sticky bar.
+- **Do** tint a worker's surfaces by mixing its colour into paper (22% panel, 35% bubble) rather than adding new hues.
+- **Do** use the spring easing only for a figure physically stepping forward; UI chrome uses the 200ms lift.
+- **Do** label every sample chat or demo as illustrative.
+- **Do** honour reduced motion: no eye tracking, no blink, no hop.
+
+### Don't:
+- **Don't** use dark glowing gradients or an AI-dashboard look; the ground stays cool off-white.
+- **Don't** use office or corporate imagery; the workers are figurines, not people at desks.
+- **Don't** fill a non-hire button with tomato.
+- **Don't** set headings or section labels in Martian Mono.
+- **Don't** use grey or hard-offset shadows.
