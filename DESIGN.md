@@ -127,9 +127,9 @@ A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
 - **Hire Tomato** (tomato-deep): the WhatsApp hiring action, both the hero CTA, the phone sticky bar and the form submit. Darkens to **Tomato Press** (tomato-press) on hover. Plain **Tomato** (tomato) is Toño's body colour and the caret colour in fields.
 
 ### Secondary
-- **The Cast** (sun, tomato, cobalt, mint, lilac, tangerine): one colour per worker, in that order (Sofi, Toño, Lía, Ramiro, Vale, Beto). They fill bodies, step numbers, trade dots, and are mixed into paper for a worker's panel (22%) and chat bubbles (35%).
+- **The Cast** (sun, tomato, cobalt, mint, lilac, tangerine): one colour per worker, in that order (Sofi, Toño, Lía, Ramiro, Vale, Beto). They fill bodies, step numbers, trade dots, fill the selected worker's whole panel at full strength (paper text on cobalt), and are mixed into paper for chat bubbles (35%).
 - **Focus Cobalt** (cobalt): also the focus outline and the focused field border.
-- **Sun** (sun): also text selection and the 24 h data on the ink band.
+- **Sun** (sun): also text selection and the timestamps in the night log.
 
 ### Neutral
 - **Cool Ground** (ground): page background, idle field fill.
@@ -157,7 +157,7 @@ A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
 - **Title** (800, 1.6rem to 2rem): step titles, trade names, worker names.
 - **Body** (400, 1.05 to 1.25rem, relaxed): lead and supporting copy in soft ink, 30 to 48ch.
 - **Label** (600, 14 to 15px): form labels, role lines, button text (buttons go to 700 at 16 to 17px).
-- **Data** (Martian Mono, 10 to 12px, tabular): chat card annotation and the 24 h schedule tiles.
+- **Data** (Martian Mono, 10 to 12px, tabular): chat card annotation and the night activity log.
 
 ### Named Rules
 **The Mono Is Data Rule.** Martian Mono marks machine activity (chat, schedule) and nothing else; it never sets headings or labels for sections.
@@ -193,11 +193,11 @@ Round and soft. Actions and chips are full pills; containers use large radii (28
 
 ### Chips
 - **Choice (form roles):** 2px ground-deep stroke, pill, 14px; hover strokes ink-soft; selected fills ink with paper text.
-- **Custom tasks:** 2px dashed stroke at 40% ink; the last chip ("Lo que tú necesites") is solid ink.
+- **Custom tasks:** 2px dashed stroke at 40% ink; followed by a solid ink "Pedir el mío" WhatsApp link.
 
 ### Cards / Containers
 - **Corner Style:** 28px panels.
-- **Background:** paper on ground (form), ink (24/7 band), or the active worker colour mixed 22% into paper (worker panel).
+- **Background:** paper on ground (form), mint (hours band, holding an ink night log), or the active worker colour at full strength (worker panel).
 - **Shadow Strategy:** see Elevation; worker panel and ink band are flat.
 - **Internal Padding:** 24px phones, 36 to 48px desktop.
 
@@ -212,14 +212,14 @@ Round and soft. Actions and chips are full pills; containers use large radii (28
 A 140 by 164 SVG: ground-shadow ellipse, two rounded ink feet, one body shape in the worker colour with a 3px ink stroke, one job prop (calendar, notepad, bubble, headset, bag, boxes), two white eyes with ink pupils that track `--px`/`--py` and blink every 5.5s on a staggered delay, and a mood mouth (smile, grin, calm). The blank custom worker is a dashed paper squircle with a plus for a mouth.
 
 ### Worker Tabs and Chat
-Tabs show each figure with its name; the selected one hops forward (translateY -14px, scale 1.06, 520ms spring) with a short ink underline bar. The panel below takes the worker colour at 22% and holds role, name, trait, check list and an ink "Quiero a ..." button, beside a paper chat card whose worker bubbles take the colour at 35% and customer bubbles take ground-deep. Reduced motion removes tracking, blinking and the hop.
+Tabs show each figure with its name; the selected one hops forward (translateY -14px, scale 1.06, 520ms spring) with a short ink underline bar. The panel below takes the worker colour at full strength and holds name, role, trait, check list and an ink "Quiero a ..." button, beside a paper chat card whose worker bubbles take the colour at 35% and customer bubbles take ground-deep. Reduced motion removes tracking, blinking and the hop.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** give every new worker one body shape from the four, one cast colour, one job prop, and the shared 3px ink stroke.
 - **Do** keep the hire action tomato-deep, pill-shaped, with the WhatsApp glyph, and keep the phone sticky bar.
-- **Do** tint a worker's surfaces by mixing its colour into paper (22% panel, 35% bubble) rather than adding new hues.
+- **Do** let a cast colour own a whole region (worker panel, hours band) and mix it into paper only for small surfaces (35% bubble) rather than adding new hues.
 - **Do** use the spring easing only for a figure physically stepping forward; UI chrome uses the 200ms lift.
 - **Do** label every sample chat or demo as illustrative.
 - **Do** honour reduced motion: no eye tracking, no blink, no hop.

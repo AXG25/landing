@@ -9,7 +9,7 @@ const ROLES = [...WORKERS.map((w) => w.role), "Uno a mi medida"];
 
 const label = "text-[14px] font-semibold text-ink";
 const field =
-  "mt-2 w-full rounded-[14px] border-2 border-ground-deep bg-ground px-4 py-3 text-[16px] text-ink placeholder:text-ink-soft/70 transition-colors focus:border-cobalt focus:bg-paper focus:outline-none";
+  "mt-2 w-full rounded-[14px] border-2 border-ground-deep bg-ground px-4 py-3 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-cobalt focus:bg-paper focus:outline-none";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", business: "", role: "", need: "" });

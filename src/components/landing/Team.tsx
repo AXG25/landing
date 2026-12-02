@@ -9,6 +9,8 @@ import { whatsappLink } from "@/lib/whatsapp";
 export default function Team() {
   const [active, setActive] = useState(0);
   const w = WORKERS[active];
+  // cobalt is too dark for ink text
+  const onDark = w.id === "lia";
 
   return (
     <div>
@@ -40,17 +42,19 @@ export default function Team() {
         role="tabpanel"
         aria-labelledby={`tab-${w.id}`}
         className="mt-6 grid gap-8 rounded-[28px] p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14"
-        style={{ background: `color-mix(in oklch, ${w.color} 22%, var(--paper))` }}
+        style={{ background: w.color, color: onDark ? "var(--paper)" : "var(--ink)" }}
       >
         <div>
-          <p className="text-[15px] font-semibold text-ink-soft">{w.role}</p>
-          <h3 className="display mt-1 text-[clamp(2.4rem,6vw,3.8rem)]">{w.name}</h3>
+          <h3 className="display text-[clamp(2.4rem,6vw,3.8rem)]">
+            {w.name}
+            <span className="mt-2 block font-[family-name:var(--font-archivo)] text-[1.05rem] font-semibold tracking-normal">{w.role}</span>
+          </h3>
           <p className="mt-3 max-w-[32ch] text-[1.2rem] leading-snug">{w.trait}</p>
           <ul className="mt-6 space-y-3">
             {w.does.map((d) => (
               <li key={d} className="flex gap-3 text-[16px] leading-snug">
                 <svg aria-hidden viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0">
-                  <circle cx="10" cy="10" r="9" fill={w.color} stroke="var(--ink)" strokeWidth="1.6" />
+                  <circle cx="10" cy="10" r="9" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1.6" />
                   <path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {d}
@@ -61,14 +65,14 @@ export default function Team() {
             href={whatsappLink(`Hola, me interesa un trabajador como ${w.name} (${w.role.toLowerCase()}) para mi negocio.`)}
             target="_blank"
             rel="noopener"
-            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            className={`mt-8 inline-flex items-center gap-2.5 rounded-full px-5 py-3 ${onDark ? "bg-paper text-ink" : "bg-ink text-paper"} text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0`}
           >
             <WhatsAppIcon className="size-[18px]" />
             Quiero a {w.name}
           </a>
         </div>
 
-        <div className="self-end">
+        <div className="self-end text-ink">
           <div className="rounded-[22px] bg-paper p-4 shadow-[0_18px_40px_-18px_oklch(0.2_0.02_265/0.35)] sm:p-5">
             <div className="flex items-center justify-between border-b border-ground-deep pb-3">
               <p className="text-[14px] font-semibold">Chat de ejemplo</p>

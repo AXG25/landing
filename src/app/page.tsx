@@ -2,6 +2,7 @@ import Figure from "@/components/landing/Figure";
 import Team from "@/components/landing/Team";
 import ContactForm from "@/components/landing/ContactForm";
 import EyeTracker from "@/components/landing/EyeTracker";
+import StickyCTA from "@/components/landing/StickyCTA";
 import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import { WORKERS } from "@/components/landing/workers";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
@@ -34,9 +35,15 @@ const STEPS = [
   { t: "Empieza a trabajar", d: "Y nosotros lo cuidamos y lo mejoramos con lo que preguntan tus clientes." },
 ];
 
-const DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+const NIGHT = [
+  ["23:48", "Toño", "tomó un pedido para mañana temprano"],
+  ["01:15", "Vale", "le respondió a un comprador por su envío"],
+  ["03:12", "Ramiro", "contestó una llamada y agendó una valoración"],
+  ["05:30", "Beto", "avisó que el arroz alcanza hasta el jueves"],
+  ["06:02", "Sofi", "confirmó las citas del día"],
+];
 
-const CUSTOM = ["Cobrar a quien está atrasado", "Responder reseñas", "Enviar cotizaciones", "Hacer seguimiento a clientes", "Confirmar entregas", "Lo que tú necesites"];
+const CUSTOM = ["Cobrar a quien está atrasado", "Responder reseñas", "Enviar cotizaciones", "Hacer seguimiento a clientes", "Confirmar entregas"];
 
 export default function Home() {
   return (
@@ -72,7 +79,7 @@ export default function Home() {
         <section id="hero" className="overflow-hidden">
           <div className={`${wrap} pt-12 sm:pt-20`}>
             <h1 className="display max-w-[14ch] text-[clamp(3rem,9vw,6rem)]">Trabajadores que no marcan salida.</h1>
-            <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="mt-6 flex flex-col gap-8">
               <p className="max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]">
                 Contrata trabajadores virtuales con IA que agendan, venden, contestan y administran por ti, las 24 horas, todos los días. Y si necesitas uno que no está aquí, te lo armamos.
               </p>
@@ -95,11 +102,11 @@ export default function Home() {
           </div>
 
           <div className={`${wrap} mt-10 sm:mt-14`}>
-            <div className="flex flex-wrap items-end sm:flex-nowrap sm:justify-between sm:gap-[1%] sm:border-b-[3px] sm:border-ink">
+            <div className="flex items-end border-b-[3px] border-ink sm:justify-between sm:gap-[1%]">
               {CAST.map(({ i, w, mood }) => {
                 const x = WORKERS[i];
                 return (
-                  <div key={x.id} className={`${w} w-1/3 border-b-[3px] border-ink px-3 sm:-mb-[3px] sm:border-b-0 sm:px-0 ${i > 2 ? "mt-6 sm:mt-0" : ""}`}>
+                  <div key={x.id} className={`${w} relative -mb-[3px] w-[19%] shrink-0 ${i > 0 ? "-ml-[2.4%] sm:ml-0" : ""}`} style={{ zIndex: 6 - Math.abs(i - 2.5) * 2 | 0 }}>
                     <Figure shape={x.shape} prop={x.prop} color={x.color} mood={mood} blinkDelay={i * 0.9} title={`${x.name}, ${x.role.toLowerCase()}`} />
                   </div>
                 );
@@ -131,18 +138,35 @@ export default function Home() {
         {/* 24/7 */}
         <section className="pt-24 sm:pt-32">
           <div className={wrap}>
-            <div className="rounded-[28px] bg-ink px-6 py-12 text-paper sm:px-12 sm:py-16">
-              <p className="display max-w-[20ch] text-[clamp(2rem,5vw,3.4rem)]">
-                No piden vacaciones, no llegan tarde y no se enferman los lunes.
-              </p>
-              <ul className="mt-10 grid grid-cols-7 gap-1.5 sm:gap-3" aria-label="Horario de trabajo">
-                {DAYS.map((d) => (
-                  <li key={d} className="rounded-[12px] bg-paper/10 px-1 py-3 text-center sm:py-5">
-                    <span className="block text-[13px] font-semibold sm:text-[15px]">{d}</span>
-                    <span className="mono mt-1 block text-[10px] text-sun sm:text-[12px]">24 h</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="grid gap-10 rounded-[28px] bg-mint px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+              <div>
+                <p className="display max-w-[18ch] text-[clamp(2rem,5vw,3.4rem)]">
+                  No piden vacaciones, no llegan tarde y no se enferman los lunes.
+                </p>
+                <div className="mt-10 flex w-full max-w-[22rem] items-end border-b-[3px] border-ink" aria-hidden>
+                  {[5, 1, 4].map((i, k) => (
+                    <div key={i} className={`-mb-[3px] w-1/3 ${k ? "-ml-[3%]" : ""}`}>
+                      <Figure shape={WORKERS[i].shape} prop={WORKERS[i].prop} color={WORKERS[i].color} mood="calm" blinkDelay={i * 1.3} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-[20px] bg-ink p-5 text-paper sm:p-7">
+                <p className="flex items-center justify-between text-[14px] font-semibold">
+                  Mientras dormías
+                  <span className="mono text-[10px] uppercase tracking-[0.1em] text-paper/70">Ejemplo</span>
+                </p>
+                <ul className="mono mt-4 space-y-3 text-[12.5px] leading-snug sm:text-[13px]">
+                  {NIGHT.map(([t, who, what]) => (
+                    <li key={t} className="grid grid-cols-[3.4rem_1fr] gap-3">
+                      <span className="text-sun">{t}</span>
+                      <span>
+                        <b className="font-bold">{who}</b> {what}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -159,14 +183,22 @@ export default function Home() {
                 Si en tu negocio hay una tarea que se repite, se la podemos dar a un trabajador virtual. Nos cuentas qué hace falta y lo armamos a la medida.
               </p>
               <ul className="mt-7 flex flex-wrap gap-2.5">
-                {CUSTOM.map((c, i) => (
-                  <li
-                    key={c}
-                    className={`rounded-full border-2 px-4 py-2 text-[15px] ${i === CUSTOM.length - 1 ? "border-ink bg-ink font-semibold text-paper" : "border-dashed border-ink/40"}`}
-                  >
+                {CUSTOM.map((c) => (
+                  <li key={c} className="rounded-full border-2 border-dashed border-ink/40 px-4 py-2 text-[15px]">
                     {c}
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={whatsappLink("Hola, necesito un trabajador virtual a la medida para mi negocio.")}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    Pedir el mío
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -219,7 +251,7 @@ export default function Home() {
             <div>
               <h2 className="display max-w-[12ch] text-[clamp(2.4rem,6vw,4.2rem)]">Cuéntanos qué necesitas.</h2>
               <p className="mt-4 max-w-[40ch] text-[1.1rem] leading-relaxed text-ink-soft">
-                Llenas esto, se abre WhatsApp y hablamos de tu negocio. Sin formularios eternos ni llamadas de venta.
+                Llenas esto, se abre WhatsApp y hablamos de tu negocio. Sin formularios eternos.
               </p>
               <div className="mt-10 hidden w-[70%] items-end gap-[2%] lg:flex" aria-hidden>
                 {[0, 3, 1].map((i) => (
@@ -245,18 +277,7 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* phone: the action stays under the thumb */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ground-deep bg-ground/95 p-3 backdrop-blur-md md:hidden">
-        <a
-          href={whatsappLink("Hola, quiero contratar un trabajador virtual para mi negocio.")}
-          target="_blank"
-          rel="noopener"
-          className="flex items-center justify-center gap-2.5 rounded-full bg-tomato-deep py-3.5 text-[16px] font-bold text-paper"
-        >
-          <WhatsAppIcon />
-          Contratar un trabajador
-        </a>
-      </div>
+      <StickyCTA />
     </>
   );
 }

@@ -17,9 +17,9 @@ OWN-WORLD: A cast of authored flat SVG figurines built from four shapes (circle,
 
 STORY: The owner meets the team, sees each worker's job and a sample chat, understands they work 24/7, sees a blank "yours" character promising any custom worker, learns how hiring works, and writes on WhatsApp.
 
-FIRST VIEWPORT: Headline + one line + tomato primary CTA "Contratar un trabajador" (WhatsApp) at top/left; the whole cast standing on one baseline, large, across the hero (desktop right/bottom, phone a tight cluster under the CTA). Phone: sticky bottom WhatsApp bar.
+FIRST VIEWPORT: Headline, one line, then tomato primary CTA "Contratar un trabajador" (WhatsApp) under it at left; the whole cast standing on one baseline, large, across the hero (desktop right/bottom, phone a tight cluster under the CTA). Phone: all six in one overlapping row; a bottom WhatsApp bar appears only once the hero CTA scrolls away.
 
-FORM: seed: none (pinned) — owner: "es mejor que sean como los dots de gpt no? que son como figuritas con personalidades y asi es mas facil que cualquier cliente no se sienta excluido"
+FORM: seed: seed:c35c555f7598edea — the dealt hand (turnero, then comanda) was overridden by the owner, whose words pin the world: "es mejor que sean como los dots de gpt no? que son como figuritas con personalidades y asi es mas facil que cualquier cliente no se sienta excluido"
 
 SIGNATURE: eyes track the pointer across the whole cast; picking a worker makes it hop forward and opens its role card and sample chat. Reduced motion: no tracking, no hop.
 

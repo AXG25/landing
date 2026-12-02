@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T20:50:34.819561+00:00",
+  "generatedAt": "2026-12-02T20:53:09.599486+00:00",
   "title": "Design System: AXG25",
   "extensions": {
     "colorMeta": {
@@ -380,7 +380,7 @@
     "dos": [
       "**Do** give every new worker one body shape from the four, one cast colour, one job prop, and the shared 3px ink stroke.",
       "**Do** keep the hire action tomato-deep, pill-shaped, with the WhatsApp glyph, and keep the phone sticky bar.",
-      "**Do** tint a worker's surfaces by mixing its colour into paper (22% panel, 35% bubble) rather than adding new hues.",
+      "**Do** let a cast colour own a whole region (worker panel, hours band) and mix it into paper only for small surfaces (35% bubble) rather than adding new hues.",
       "**Do** use the spring easing only for a figure physically stepping forward; UI chrome uses the 200ms lift.",
       "**Do** label every sample chat or demo as illustrative.",
       "**Do** honour reduced motion: no eye tracking, no blink, no hop."
