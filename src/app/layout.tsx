@@ -1,33 +1,27 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Martian_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const martian = Martian_Mono({
+  variable: "--font-martian",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "AXG25 — Automatización Inteligente para Tu Negocio",
+  title: "AXG25 — Agentes de IA que atienden tu WhatsApp",
   description:
-    "Deja de perder clientes, tiempo y dinero por procesos lentos. Automatiza tu operación con empleados digitales que trabajan 24/7 sin errores.",
-  keywords: [
-    "automatización",
-    "IA",
-    "inteligencia artificial",
-    "chatbot",
-    "n8n",
-    "productividad",
-  ],
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
+    "Agentes de IA para restaurantes, barberías, clínicas, odontologías y estudios de tatuaje: toman pedidos, agendan citas y resuelven dudas por WhatsApp. Nosotros los montamos y los mantenemos.",
+  keywords: ["agentes de IA", "WhatsApp", "agendar citas", "pedidos", "automatización", "Colombia"],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#d3d6d9",
 };
 
 export default function RootLayout({
@@ -36,12 +30,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0f] text-[#f1f5f9] overflow-x-hidden`}
-      >
+    <html lang="es">
+      <body className={`${archivo.variable} ${martian.variable} overflow-x-hidden`}>
         {children}
-        <Toaster />
       </body>
     </html>
   );
