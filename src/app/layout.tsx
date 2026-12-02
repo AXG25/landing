@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, Martian_Mono } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
-  axes: ["wdth"],
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
 });
 
 const martian = Martian_Mono({
@@ -14,14 +18,14 @@ const martian = Martian_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AXG25 — Agentes de IA que atienden tu WhatsApp",
+  title: "AXG25 — Trabajadores virtuales para tu negocio",
   description:
-    "Agentes de IA para restaurantes, barberías, clínicas, odontologías y estudios de tatuaje: toman pedidos, agendan citas y resuelven dudas por WhatsApp. Nosotros los montamos y los mantenemos.",
+    "Trabajadores virtuales con IA que agendan citas, toman pedidos, contestan llamadas, resuelven dudas y administran tu tienda e inventario, 24/7. Te armamos el que tu negocio necesite.",
   keywords: ["agentes de IA", "WhatsApp", "agendar citas", "pedidos", "automatización", "Colombia"],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d3d6d9",
+  themeColor: "#f5f6f8",
 };
 
 export default function RootLayout({
@@ -31,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${archivo.variable} ${martian.variable} overflow-x-hidden`}>
+      <body className={`${archivo.variable} ${bricolage.variable} ${martian.variable} overflow-x-hidden`}>
         {children}
       </body>
     </html>

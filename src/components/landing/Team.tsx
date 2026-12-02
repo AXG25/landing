@@ -1,0 +1,97 @@
+"use client";
+
+import { useState } from "react";
+import Figure from "./Figure";
+import { WORKERS } from "./workers";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { whatsappLink } from "@/lib/whatsapp";
+
+export default function Team() {
+  const [active, setActive] = useState(0);
+  const w = WORKERS[active];
+
+  return (
+    <div>
+      <div role="tablist" aria-label="Elige un trabajador" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-2 pt-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:px-0">
+        {WORKERS.map((x, i) => (
+          <button
+            key={x.id}
+            role="tab"
+            id={`tab-${x.id}`}
+            aria-selected={i === active}
+            aria-controls="worker-panel"
+            onClick={() => setActive(i)}
+            className="group flex w-24 shrink-0 flex-col items-center rounded-2xl pb-3 pt-1 transition-colors hover:bg-ground-deep sm:w-auto"
+          >
+            <span className="worker block w-20 sm:w-28" data-active={i === active}>
+              <Figure shape={x.shape} prop={x.prop} color={x.color} blinkDelay={i * 0.7} />
+            </span>
+            <span className={`display mt-1 text-[1.15rem] ${i === active ? "text-ink" : "text-ink-soft"}`}>{x.name}</span>
+            <span
+              aria-hidden
+              className={`mt-1.5 h-1 w-6 rounded-full transition-colors ${i === active ? "bg-ink" : "bg-transparent"}`}
+            />
+          </button>
+        ))}
+      </div>
+
+      <div
+        id="worker-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${w.id}`}
+        className="mt-6 grid gap-8 rounded-[28px] p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14"
+        style={{ background: `color-mix(in oklch, ${w.color} 22%, var(--paper))` }}
+      >
+        <div>
+          <p className="text-[15px] font-semibold text-ink-soft">{w.role}</p>
+          <h3 className="display mt-1 text-[clamp(2.4rem,6vw,3.8rem)]">{w.name}</h3>
+          <p className="mt-3 max-w-[32ch] text-[1.2rem] leading-snug">{w.trait}</p>
+          <ul className="mt-6 space-y-3">
+            {w.does.map((d) => (
+              <li key={d} className="flex gap-3 text-[16px] leading-snug">
+                <svg aria-hidden viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0">
+                  <circle cx="10" cy="10" r="9" fill={w.color} stroke="var(--ink)" strokeWidth="1.6" />
+                  <path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {d}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={whatsappLink(`Hola, me interesa un trabajador como ${w.name} (${w.role.toLowerCase()}) para mi negocio.`)}
+            target="_blank"
+            rel="noopener"
+            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <WhatsAppIcon className="size-[18px]" />
+            Quiero a {w.name}
+          </a>
+        </div>
+
+        <div className="self-end">
+          <div className="rounded-[22px] bg-paper p-4 shadow-[0_18px_40px_-18px_oklch(0.2_0.02_265/0.35)] sm:p-5">
+            <div className="flex items-center justify-between border-b border-ground-deep pb-3">
+              <p className="text-[14px] font-semibold">Chat de ejemplo</p>
+              <p className="mono text-[10px] uppercase tracking-[0.1em] text-ink-soft">Ilustrativo</p>
+            </div>
+            <ul key={w.id} className="mt-4 space-y-3">
+              {w.chat.map((c, j) => (
+                <li key={j} className={`flex ${c.from === "worker" ? "justify-start" : "justify-end"}`}>
+                  <p
+                    className={`max-w-[85%] rounded-[18px] px-4 py-2.5 text-[15px] leading-snug ${
+                      c.from === "worker" ? "rounded-bl-[6px] text-ink" : "rounded-br-[6px] bg-ground-deep"
+                    }`}
+                    style={c.from === "worker" ? { background: `color-mix(in oklch, ${w.color} 35%, var(--paper))` } : undefined}
+                  >
+                    {c.from === "worker" && <span className="mb-0.5 block text-[12px] font-bold">{w.name}</span>}
+                    {c.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

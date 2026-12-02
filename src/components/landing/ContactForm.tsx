@@ -3,14 +3,16 @@
 import { useState } from "react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { WORKERS } from "./workers";
 
-const TRADES = ["Restaurante", "Barbería", "Clínica", "Odontología", "Estudio de tatuaje", "Otro"];
+const ROLES = [...WORKERS.map((w) => w.role), "Uno a mi medida"];
 
+const label = "text-[14px] font-semibold text-ink";
 const field =
-  "mono w-full rounded-none border-0 border-b-2 border-[oklch(0.22_0.004_240/0.35)] bg-transparent px-0 py-2 text-[14px] text-paper-ink placeholder:text-[var(--paper-faint)] focus:border-signal focus:outline-none transition-colors";
+  "mt-2 w-full rounded-[14px] border-2 border-ground-deep bg-ground px-4 py-3 text-[16px] text-ink placeholder:text-ink-soft/70 transition-colors focus:border-cobalt focus:bg-paper focus:outline-none";
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", business: "", trade: "", need: "" });
+  const [form, setForm] = useState({ name: "", business: "", role: "", need: "" });
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [k]: e.target.value });
@@ -20,71 +22,64 @@ export default function ContactForm() {
     const msg = `Hola, vengo de la web de AXG25.
 
 *Nombre:* ${form.name}
-*Negocio:* ${form.business}${form.trade ? ` (${form.trade})` : ""}
+*Negocio:* ${form.business}
+*Trabajador que me interesa:* ${form.role || "No sé todavía"}
 *Lo que más tiempo me quita:* ${form.need}`;
     window.open(whatsappLink(msg), "_blank", "noopener");
   };
 
   return (
-    <form onSubmit={onSubmit} className="ticket px-6 pt-7 pb-12 sm:px-9 sm:pt-9">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="display text-[1.7rem] uppercase">Nueva comanda</p>
-        <p className="mono text-[11px] text-[var(--paper-faint)]">Para: AXG25</p>
-      </div>
-      <div className="dotted-rule my-5" />
-
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="rounded-[28px] bg-paper p-6 shadow-[0_24px_60px_-30px_oklch(0.2_0.02_265/0.4)] sm:p-9">
+      <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--paper-faint)]">Tu nombre</span>
-          <input required autoComplete="name" value={form.name} onChange={set("name")} className={field} placeholder="Ej: Tere Gómez" />
+          <span className={label}>Tu nombre</span>
+          <input required autoComplete="name" value={form.name} onChange={set("name")} className={field} placeholder="Tere Gómez" />
         </label>
         <label className="block">
-          <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--paper-faint)]">Tu negocio</span>
-          <input required autoComplete="organization" value={form.business} onChange={set("business")} className={field} placeholder="Ej: La Fonda de Tere" />
+          <span className={label}>Tu negocio</span>
+          <input required autoComplete="organization" value={form.business} onChange={set("business")} className={field} placeholder="La Fonda de Tere" />
         </label>
       </div>
 
-      <fieldset className="mt-7">
-        <legend className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--paper-faint)]">Tipo de negocio</legend>
+      <fieldset className="mt-6">
+        <legend className={label}>¿Qué trabajador te sirve? <span className="font-normal text-ink-soft">(opcional)</span></legend>
         <div className="mt-3 flex flex-wrap gap-2">
-          {TRADES.map((t) => (
-            <label key={t} className="cursor-pointer">
-              <input type="radio" name="trade" value={t} checked={form.trade === t} onChange={set("trade")} className="peer sr-only" />
-              <span className="mono inline-block rounded-[3px] border border-[oklch(0.22_0.004_240/0.35)] px-2.5 py-1.5 text-[11px] transition-colors hover:border-paper-ink peer-checked:border-paper-ink peer-checked:bg-paper-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
-                {t}
+          {ROLES.map((r) => (
+            <label key={r} className="cursor-pointer">
+              <input type="radio" name="role" value={r} checked={form.role === r} onChange={set("role")} className="peer sr-only" />
+              <span className="inline-block rounded-full border-2 border-ground-deep px-3.5 py-1.5 text-[14px] transition-colors hover:border-ink-soft peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt">
+                {r}
               </span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <label className="mt-7 block">
-        <span className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--paper-faint)]">¿Qué se te escapa hoy?</span>
+      <label className="mt-6 block">
+        <span className={label}>¿Qué te quita más tiempo hoy?</span>
         <textarea
           required
           rows={3}
           value={form.need}
           onChange={set("need")}
           className={`${field} resize-none`}
-          placeholder="Ej: Contesto WhatsApp entre cliente y cliente y se me pierden pedidos."
+          placeholder="Contesto WhatsApp entre cliente y cliente y se me pierden pedidos."
         />
       </label>
 
-      <div className="dotted-rule mt-8 mb-6" />
-
       <button
         type="submit"
-        className="group flex w-full items-center justify-center gap-3 rounded-[6px] bg-signal px-6 py-4 text-[17px] font-bold text-paper shadow-[0_6px_14px_oklch(0.47_0.19_27/0.3)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-signal-deep active:translate-y-px active:shadow-[0_2px_6px_oklch(0.47_0.19_27/0.3)]"
+        className="mt-7 flex w-full items-center justify-center gap-3 rounded-full bg-tomato-deep px-6 py-4 text-[17px] font-bold text-paper shadow-[0_10px_20px_-8px_oklch(0.53_0.2_30/0.55)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[oklch(0.46_0.19_30)] active:translate-y-0"
       >
         <WhatsAppIcon />
         Enviar por WhatsApp
       </button>
-      <p className="mono mt-4 text-center text-[11px] leading-relaxed text-[var(--paper-faint)]">
-        Se abre WhatsApp con tu mensaje listo; tú decides si lo envías.
-        <br />O escríbenos directo al{" "}
-        <a href={whatsappLink()} target="_blank" rel="noopener" className="text-paper-ink underline underline-offset-4 decoration-signal">
+      <p className="mt-4 text-center text-[14px] leading-relaxed text-ink-soft">
+        Se abre WhatsApp con tu mensaje listo; tú decides si lo envías. O escríbenos directo al{" "}
+        <a href={whatsappLink()} target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">
           {WHATSAPP_DISPLAY}
         </a>
+        .
       </p>
     </form>
   );
