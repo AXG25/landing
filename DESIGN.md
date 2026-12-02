@@ -106,7 +106,7 @@ components:
 
 **Creative North Star: "The Cast Photo"**
 
-AXG25 is drawn as a team you could hire: six flat SVG figurines, each a single geometric body (circle, squircle, pill, square) in its own saturated colour, standing on one ink baseline with white eyes that follow the pointer and blink. Everything else on the page exists to frame that cast. The ground is a cool, near-white paper; text is a deep blue-black ink; the only loud colours are the ones the workers wear, and the one action colour, tomato, belongs to hiring.
+AXG25 is drawn as a team you could hire: six plush toys, each a soft limbless body (sphere, rounded block, pill, onion) in its own saturated colour, with glossy bead eyes and one wearable that tells you who they are, floating together as a group. Everything else on the page exists to frame that cast. The ground is a cool, near-white paper; text is a deep blue-black ink; the only loud colours are the ones the workers wear, and the one action colour, tomato, belongs to hiring.
 
 The world is friendly and plainly made, never an office and never a glowing AI dashboard. Shapes are outlined in the same 3px ink stroke that draws the figurines, so a status dot, a step number and a character all read as the same hand. Depth is soft and rare: a tinted drop sits only under the hire action and the cards that hold a conversation.
 
@@ -115,7 +115,7 @@ The page is phone-first and roomy: one column of generous sections, big heavy di
 **Key Characteristics:**
 - A cast of six figurines, one colour and one job prop each, owns the identity.
 - Cool off-white ground, near-black ink, cast colours as region fills.
-- 3px ink outline is the shared drawing stroke for figures and small markers.
+- 3px ink outline is the shared drawing stroke for small markers.
 - Pill-shaped actions; tomato is reserved for the WhatsApp hire action.
 - Martian Mono appears only on chat and activity data.
 
@@ -134,8 +134,8 @@ A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
 ### Neutral
 - **Cool Ground** (ground): page background, idle field fill.
 - **Ground Deep** (ground-deep): hairline borders, idle chip and field strokes, customer chat bubbles, tab hover.
-- **Paper** (paper): form and chat cards, text on ink and tomato, figure eyes and props.
-- **Ink** (ink): text, figure outlines, secondary buttons, the 24/7 band, selected chips.
+- **Paper** (paper): form and chat cards, text on ink and tomato.
+- **Ink** (ink): text, secondary buttons, the 24/7 band, selected chips.
 - **Soft Ink** (ink-soft): supporting copy, nav links, captions.
 
 ### Named Rules
@@ -152,7 +152,7 @@ A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
 **Character:** A chunky, slightly eccentric grotesque at weight 800 with tight tracking gives the headlines the figurines' personality; Archivo keeps the Spanish copy plain and readable.
 
 ### Hierarchy
-- **Display** (800, clamp(3rem, 9vw, 6rem), 0.95): the hero headline only, max ~14ch, balanced wrap.
+- **Display** (800, clamp(3rem, 6.4vw, 4.9rem), 0.95): the hero headline only, max ~14ch, "Las 24 horas." on its own line.
 - **Headline** (800, clamp(2.4rem, 6vw, 4.2rem), 0.95): section titles, which end with a full stop.
 - **Title** (800, 1.6rem to 2rem): step titles, trade names, worker names.
 - **Body** (400, relaxed): supporting copy at one step, 1.1rem; the hero lead alone runs 1.15rem to 1.25rem. Soft ink, 30 to 48ch.
@@ -164,11 +164,11 @@ A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
 
 ## Layout
 
-A single centred container (max 76rem) with a 16px gutter on phones and 32px from sm up. Sections stack with 96px of top space on phones and 128 to 144px on wider screens. The hero puts headline, lead and CTA first, then the cast on one 3px ink baseline across the full container width (phones: a three-by-two cluster, each figure on its own baseline segment). Two-column splits appear only at lg (custom worker, contact). The worker tablist scrolls horizontally on phones and becomes a six-column grid from sm. On phones a sticky bottom bar keeps the hire action under the thumb, and the footer pads for it.
+A single centred container (max 76rem) with a 16px gutter on phones and 32px from sm up. Sections stack with 96px of top space on phones and 128 to 144px on wider screens. The hero puts headline, lead and CTA first; the cast floats beside them from lg up (a 1.08fr / 1fr split) and under them on smaller screens, always as two overlapping rows of three with the middle column dropped a little. Two-column splits appear only at lg (hero, custom worker, contact). The worker tablist scrolls horizontally on phones and becomes a six-column grid from sm. On phones a sticky bottom bar keeps the hire action under the thumb, and the footer pads for it.
 
 ## Elevation & Depth
 
-Mostly flat. Depth comes from paper cards sitting on the cool ground, and from a single soft ink-tinted drop shadow under elements that hold a conversation or an action. Figures carry their own flat ground-shadow ellipse.
+Mostly flat. Depth comes from paper cards sitting on the cool ground, and from a single soft ink-tinted drop shadow under elements that hold a conversation or an action. Figures carry their own modelled light and self-shadow from the render and float with no ground shadow.
 
 ### Shadow Vocabulary
 - **Hire glow** (`0 12px 24px -10px oklch(0.53 0.2 30 / 0.6)`): under the hero hire button; the form submit uses `0 10px 20px -8px` at 0.55.
@@ -180,7 +180,7 @@ Mostly flat. Depth comes from paper cards sitting on the cool ground, and from a
 
 ## Shapes
 
-Round and soft. Actions and chips are full pills; containers use large radii (28px panels, 22px chat card, 18px bubbles with one 6px tail corner, 14px fields, 12px tiles). Figure bodies are built from four shapes only: circle, squircle (rx 38), pill and square (rx 14), with rounded ink feet. The 3px ink stroke recurs on small markers: trade dots, step number circles, check marks, the cast baseline. A dashed stroke means "not yet made": the blank custom worker and the open custom-task chips.
+Round and soft. Actions and chips are full pills; containers use large radii (28px panels, 22px chat card, 18px bubbles with one 6px tail corner, 14px fields, 12px tiles). Figure bodies are soft plush volumes with no limbs or feet. The 3px ink stroke recurs on small markers: trade dots, step number circles, check marks. A dashed stroke means "not yet made": the blank custom worker and the open custom-task chips.
 
 ## Components
 
@@ -209,10 +209,9 @@ Round and soft. Actions and chips are full pills; containers use large radii (28
 - **Style:** sticky 64px bar on ground at 90% with blur and a ground-deep hairline; AXG25 wordmark set in display; links 15px medium soft ink, ink on hover, hidden below md; ink pill CTA always visible.
 
 ### Worker Figure (signature)
-A 140 by 164 SVG: ground-shadow ellipse, two rounded ink feet, one body shape in the worker colour with a 3px ink stroke, one job prop (calendar, notepad, bubble, headset, bag, boxes), and a `look` that gives each worker its own personality: eyes (round, lashes, lidded, small behind glasses, happy closed arcs), brows (thick, bushy, grey, one raised), hair or hat (ponytail with scrunchie, backwards cap, grey side tufts, curls, French beret), extras (round glasses, mustache, blush, beauty mark, pencil behind the ear), mouth (smile, grin, teeth, calm, talking, smirk), a tilt of up to 4 degrees, and outlined arms (wave, down, hand on hip, holding the prop). Open eyes track `--px`/`--py` and every eye blinks every 5.5s on a staggered delay. No two workers share the same combination; a new worker gets a new one. Hair is dark brown oklch(0.3 0.05 45), grey hair oklch(0.9 0.006 250), the beret near-black. The blank custom worker is a dashed paper squircle with a plus for a mouth.
+A transparent 480 by 480 WebP per worker in `public/workers/` (`<id>.webp`, plus `tuyo.webp`), rendered by `scripts/characters/render.cjs` from the three.js models in `scripts/characters/cast.js`: one camera and one crop for every figure, so they share a scale and can overlap freely. Each body is shell-rendered fur (26 shells, short dense pile, darker at the root) in the worker colour; hair, brows, hats and mustaches are shorter felt; eyes, glasses, headset band and pencil are glossy. Personality comes from the face and one wearable: Mafe (sun sphere, lashes, ponytail with tomato scrunchie, open smile, blush), Jhon Fredy (tomato block, wink, backwards cap with visor showing, toothy grin), Don Hernando (cobalt pill, round glasses, grey brows and side tufts, calm smile), Yuli (mint sphere, brown curls, headset with boom mic, one raised brow, talking smile, coral blush), Manuela (lilac onion, happy closed eyes, French beret, beauty mark, smirk), Don Jairo (tangerine block, arched grey brows, handlebar mustache, pencil behind the ear). No two share a shape-colour-wearable combination; a new worker gets a new one, rendered with the same script. The custom worker is an unpainted white plush block with a glossy tomato plus. Figures float with a 5s drift (4% rise, 1.5° tilt) on staggered delays.
 
-### Worker Tabs and Chat
-Tabs show each figure with its name; the selected one hops forward (translateY -14px, scale 1.06, 520ms spring) with a short ink underline bar. The panel below takes the worker colour at full strength and holds name, role, trait, check list and an ink "Quiero a ..." button, beside a paper chat card whose worker bubbles take the colour at 35% and customer bubbles take ground-deep. Reduced motion removes tracking, blinking and the hop.
+Tabs show each figure with its name; the selected one hops forward (translateY -14px, scale 1.06, 520ms spring) with a short ink underline bar. The panel below takes the worker colour at full strength and holds name, role, trait, check list and an ink "Quiero a ..." button, beside a paper chat card whose worker bubbles take the colour at 35% and customer bubbles take ground-deep. Reduced motion removes the drift and the hop.
 
 ## Do's and Don'ts
 
@@ -222,7 +221,7 @@ Tabs show each figure with its name; the selected one hops forward (translateY -
 - **Do** let a cast colour own a whole region (worker panel, hours band) and mix it into paper only for small surfaces (35% bubble) rather than adding new hues.
 - **Do** use the spring easing only for a figure physically stepping forward; UI chrome uses the 200ms lift.
 - **Do** label every sample chat or demo as illustrative.
-- **Do** honour reduced motion: no eye tracking, no blink, no hop.
+- **Do** honour reduced motion: no drift, no hop.
 
 ### Don't:
 - **Don't** use dark glowing gradients or an AI-dashboard look; the ground stays cool off-white.

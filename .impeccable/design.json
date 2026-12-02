@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T21:04:40.634545+00:00",
+  "generatedAt": "2026-12-02T21:33:25.804098+00:00",
   "title": "Design System: AXG25",
   "extensions": {
     "colorMeta": {
@@ -81,7 +81,7 @@
       },
       "tomato": {
         "role": "secondary",
-        "displayName": "Tomato (Toño)",
+        "displayName": "Tomato (Jhon Fredy)",
         "canonical": "oklch(0.62 0.21 30)",
         "tonalRamp": [
           "oklch(0.15 0.084 30)",
@@ -126,7 +126,7 @@
       },
       "sun": {
         "role": "secondary",
-        "displayName": "Sun (Sofi)",
+        "displayName": "Sun (Mafe)",
         "canonical": "oklch(0.86 0.17 90)",
         "tonalRamp": [
           "oklch(0.15 0.068 90)",
@@ -141,7 +141,7 @@
       },
       "cobalt": {
         "role": "secondary",
-        "displayName": "Cobalt (Lía)",
+        "displayName": "Cobalt (Don Hernando)",
         "canonical": "oklch(0.52 0.19 262)",
         "tonalRamp": [
           "oklch(0.15 0.076 262)",
@@ -156,7 +156,7 @@
       },
       "mint": {
         "role": "secondary",
-        "displayName": "Mint (Ramiro)",
+        "displayName": "Mint (Yuli)",
         "canonical": "oklch(0.82 0.12 165)",
         "tonalRamp": [
           "oklch(0.15 0.048 165)",
@@ -171,7 +171,7 @@
       },
       "lilac": {
         "role": "secondary",
-        "displayName": "Lilac (Vale)",
+        "displayName": "Lilac (Manuela)",
         "canonical": "oklch(0.74 0.12 300)",
         "tonalRamp": [
           "oklch(0.15 0.048 300)",
@@ -186,7 +186,7 @@
       },
       "tangerine": {
         "role": "secondary",
-        "displayName": "Tangerine (Beto)",
+        "displayName": "Tangerine (Don Jairo)",
         "canonical": "oklch(0.75 0.16 58)",
         "tonalRamp": [
           "oklch(0.15 0.064 58)",
@@ -265,14 +265,9 @@
         "purpose": "Button hover lift."
       },
       {
-        "name": "blink",
-        "value": "5.5s infinite, staggered delay",
-        "purpose": "Figure eyes."
-      },
-      {
-        "name": "eye-track",
-        "value": "pupil translate --px*3.2px, --py*2.6px, 120ms linear",
-        "purpose": "Pupils follow the pointer; off under reduced motion."
+        "name": "drift",
+        "value": "5s ease-in-out infinite: translateY(-4%) rotate(-1.5deg) at 50%, staggered delay",
+        "purpose": "Plush figures float; off under reduced motion."
       }
     ],
     "breakpoints": [
@@ -304,7 +299,7 @@
       "kind": "button",
       "refersTo": "button-ink",
       "description": "Every non-hire action: nav CTA, per-worker request.",
-      "html": "<a class=\"ds-btn-ink\" href=\"#\">Quiero a Sofi</a>",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Quiero a Mafe</a>",
       "css": ".ds-btn-ink{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;background:var(--ink,oklch(0.2 0.02 265));color:var(--paper,oklch(0.995 0.002 250));padding:12px 20px;font:600 15px Archivo,system-ui,sans-serif;text-decoration:none;transition:transform 200ms}.ds-btn-ink:hover{transform:translateY(-2px)}.ds-btn-ink:active{transform:none}.ds-btn-ink:focus-visible{outline:3px solid var(--cobalt,oklch(0.52 0.19 262));outline-offset:3px}"
     },
     {
@@ -334,24 +329,24 @@
       "name": "Worker Panel",
       "kind": "card",
       "description": "Selected worker's role card, tinted 22% of its colour into paper, with a sample chat card.",
-      "html": "<div class=\"ds-panel\"><p class=\"ds-panel-role\">Recepcionista</p><h3 class=\"ds-panel-name\">Sofi</h3><div class=\"ds-chat\"><p class=\"ds-chat-head\">Chat de ejemplo <span>Ilustrativo</span></p><p class=\"ds-bubble ds-bubble-c\">¿Tienen turno hoy?</p><p class=\"ds-bubble ds-bubble-w\"><b>Sofi</b>Hoy a las 4:00 pm. ¿Te lo separo?</p></div></div>",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-panel-role\">Recepcionista</p><h3 class=\"ds-panel-name\">Mafe</h3><div class=\"ds-chat\"><p class=\"ds-chat-head\">Chat de ejemplo <span>Ilustrativo</span></p><p class=\"ds-bubble ds-bubble-c\">¿Tienen turno hoy?</p><p class=\"ds-bubble ds-bubble-w\"><b>Mafe</b>Hoy a las 4:00 pm. ¿Te lo separo?</p></div></div>",
       "css": ".ds-panel{--w:var(--sun,oklch(0.86 0.17 90));border-radius:28px;padding:24px;background:color-mix(in oklch,var(--w) 22%,oklch(0.995 0.002 250));color:var(--ink,oklch(0.2 0.02 265));font-family:Archivo,system-ui,sans-serif}.ds-panel-role{margin:0;font-weight:600;font-size:15px;color:var(--ink-soft,oklch(0.42 0.02 265))}.ds-panel-name{margin:4px 0 16px;font:800 2.4rem/0.95 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-0.035em}.ds-chat{border-radius:22px;background:oklch(0.995 0.002 250);padding:16px;box-shadow:0 18px 40px -18px oklch(0.2 0.02 265/0.35);display:flex;flex-direction:column;gap:12px}.ds-chat-head{display:flex;justify-content:space-between;margin:0;padding-bottom:12px;border-bottom:1px solid oklch(0.93 0.008 250);font-weight:600;font-size:14px}.ds-chat-head span{font:400 10px 'Martian Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;color:oklch(0.42 0.02 265)}.ds-bubble{margin:0;max-width:85%;border-radius:18px;padding:10px 16px;font-size:15px;line-height:1.35}.ds-bubble b{display:block;font-size:12px}.ds-bubble-c{align-self:flex-end;border-bottom-right-radius:6px;background:oklch(0.93 0.008 250)}.ds-bubble-w{align-self:flex-start;border-bottom-left-radius:6px;background:color-mix(in oklch,var(--w) 35%,oklch(0.995 0.002 250))}"
     },
     {
       "name": "Worker Figure",
       "kind": "custom",
-      "description": "Signature figurine: one body shape in a cast colour, 3px ink stroke, white eyes, ink feet, job prop.",
-      "html": "<svg class=\"ds-figure\" viewBox=\"0 0 140 164\" role=\"img\" aria-label=\"Sofi, recepcionista\"><ellipse cx=\"70\" cy=\"156\" rx=\"40\" ry=\"5\" fill=\"oklch(0.2 0.02 265 / 0.12)\"/><rect x=\"44\" y=\"138\" width=\"16\" height=\"16\" rx=\"7\" fill=\"oklch(0.2 0.02 265)\"/><rect x=\"80\" y=\"138\" width=\"16\" height=\"16\" rx=\"7\" fill=\"oklch(0.2 0.02 265)\"/><circle cx=\"70\" cy=\"92\" r=\"52\" fill=\"oklch(0.86 0.17 90)\" stroke=\"oklch(0.2 0.02 265)\" stroke-width=\"3\"/><g class=\"ds-eye\"><ellipse cx=\"52\" cy=\"82\" rx=\"11\" ry=\"12.5\" fill=\"#fff\" stroke=\"oklch(0.2 0.02 265)\" stroke-width=\"3\"/><circle cx=\"52\" cy=\"83\" r=\"5.5\" fill=\"oklch(0.2 0.02 265)\"/></g><g class=\"ds-eye\"><ellipse cx=\"88\" cy=\"82\" rx=\"11\" ry=\"12.5\" fill=\"#fff\" stroke=\"oklch(0.2 0.02 265)\" stroke-width=\"3\"/><circle cx=\"88\" cy=\"83\" r=\"5.5\" fill=\"oklch(0.2 0.02 265)\"/></g><path d=\"M57 104q13 11 26 0\" fill=\"none\" stroke=\"oklch(0.2 0.02 265)\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>",
-      "css": ".ds-figure{width:140px;transition:transform 520ms cubic-bezier(0.34,1.56,0.64,1)}.ds-figure:hover{transform:translateY(-14px) scale(1.06)}.ds-eye{transform-box:fill-box;transform-origin:center;animation:ds-blink 5.5s infinite}@keyframes ds-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(0.08)}}@media (prefers-reduced-motion:reduce){.ds-figure,.ds-figure:hover{transition:none;transform:none}.ds-eye{animation:none}}"
+      "description": "Signature plush toy: a limbless fuzzy body in a cast colour, glossy bead eyes, one wearable (ponytail, cap, glasses, headset, beret, mustache). Transparent 480x480 WebP rendered offline from three.js (scripts/characters); figures float with a slow drift.",
+      "html": "<img class=\"ds-figure\" src=\"/workers/mafe.webp\" width=\"480\" height=\"480\" alt=\"Mafe, recepcionista\">",
+      "css": ".ds-figure{display:block;width:180px;height:auto;animation:ds-bob 5s ease-in-out infinite}@keyframes ds-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4%) rotate(-1.5deg)}}@media (prefers-reduced-motion:reduce){.ds-figure{animation:none}}"
     }
   ],
   "narrative": {
     "northStar": "The Cast Photo",
-    "overview": "**Creative North Star: \"The Cast Photo\"**\n\nAXG25 is drawn as a team you could hire: six flat SVG figurines, each a single geometric body (circle, squircle, pill, square) in its own saturated colour, standing on one ink baseline with white eyes that follow the pointer and blink. Everything else on the page exists to frame that cast. The ground is a cool, near-white paper; text is a deep blue-black ink; the only loud colours are the ones the workers wear, and the one action colour, tomato, belongs to hiring.\n\nThe world is friendly and plainly made, never an office and never a glowing AI dashboard. Shapes are outlined in the same 3px ink stroke that draws the figurines, so a status dot, a step number and a character all read as the same hand. Depth is soft and rare: a tinted drop sits only under the hire action and the cards that hold a conversation.\n\nThe page is phone-first and roomy: one column of generous sections, big heavy display type with tight tracking, and Spanish copy set in a calm grotesque.",
+    "overview": "**Creative North Star: \"The Cast Photo\"**\n\nAXG25 is drawn as a team you could hire: six plush toys, each a soft limbless body (sphere, rounded block, pill, onion) in its own saturated colour, with glossy bead eyes and one wearable that tells you who they are, floating together as a group. Everything else on the page exists to frame that cast. The ground is a cool, near-white paper; text is a deep blue-black ink; the only loud colours are the ones the workers wear, and the one action colour, tomato, belongs to hiring.\n\nThe world is friendly and plainly made, never an office and never a glowing AI dashboard. Shapes are outlined in the same 3px ink stroke that draws the figurines, so a status dot, a step number and a character all read as the same hand. Depth is soft and rare: a tinted drop sits only under the hire action and the cards that hold a conversation.\n\nThe page is phone-first and roomy: one column of generous sections, big heavy display type with tight tracking, and Spanish copy set in a calm grotesque.",
     "keyCharacteristics": [
       "A cast of six figurines, one colour and one job prop each, owns the identity.",
       "Cool off-white ground, near-black ink, cast colours as region fills.",
-      "3px ink outline is the shared drawing stroke for figures and small markers.",
+      "3px ink outline is the shared drawing stroke for small markers.",
       "Pill-shaped actions; tomato is reserved for the WhatsApp hire action.",
       "Martian Mono appears only on chat and activity data."
     ],
@@ -383,7 +378,7 @@
       "**Do** let a cast colour own a whole region (worker panel, hours band) and mix it into paper only for small surfaces (35% bubble) rather than adding new hues.",
       "**Do** use the spring easing only for a figure physically stepping forward; UI chrome uses the 200ms lift.",
       "**Do** label every sample chat or demo as illustrative.",
-      "**Do** honour reduced motion: no eye tracking, no blink, no hop."
+      "**Do** honour reduced motion: no drift, no hop."
     ],
     "donts": [
       "**Don't** use dark glowing gradients or an AI-dashboard look; the ground stays cool off-white.",

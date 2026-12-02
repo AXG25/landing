@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      canvas { display: block; }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import { CAST, stage, THREE } from "./cast.js";
+
+      // ?who=mafe,yuli&turn=0.2,-0.1&gap=2.6&w=800&h=900&ss=2&fov=24&ty=1.05&cy=1.6&cz=9
+      const q = new URLSearchParams(location.search);
+      const who = q.get("who").split(",");
+      const turns = (q.get("turn") || "").split(",").map(Number);
+      const gap = Number(q.get("gap") || 2.6);
+      const ss = Number(q.get("ss") || 2);
+      const W = Number(q.get("w") || 800) * ss;
+      const H = Number(q.get("h") || 900) * ss;
+
+      const { renderer, scene } = stage(W, H);
+      document.body.appendChild(renderer.domElement);
+
+      who.forEach((id, i) => {
+        const g = CAST[id]();
+        g.position.x = (i - (who.length - 1) / 2) * gap;
+        g.rotation.y = turns[i] || 0;
+        scene.add(g);
+      });
+
+      const cam = new THREE.PerspectiveCamera(Number(q.get("fov") || 24), W / H, 0.1, 100);
+      cam.position.set(0, Number(q.get("cy") || 1.6), Number(q.get("cz") || 9));
+      cam.lookAt(0, Number(q.get("ty") || 1.05), 0);
+
+      renderer.render(scene, cam);
+      renderer.render(scene, cam); // second pass settles transmission + shadows
+      window.png = renderer.domElement.toDataURL("image/png");
+      window.done = true;
+    </script>
+  </body>
+</html>

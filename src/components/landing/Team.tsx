@@ -26,7 +26,7 @@ export default function Team() {
             className="group flex min-w-24 shrink-0 flex-col items-center px-1 rounded-2xl pb-3 pt-1 transition-colors hover:bg-ground-deep sm:w-auto"
           >
             <span className="worker block w-20 sm:w-28" data-active={i === active}>
-              <Figure w={x} blinkDelay={i * 0.7} />
+              <Figure w={x} />
             </span>
             <span className={`display mt-1 whitespace-nowrap text-center text-[1.05rem] leading-tight sm:text-[1.15rem] ${i === active ? "text-ink" : "text-ink-soft"}`}>{x.name}</span>
             <span

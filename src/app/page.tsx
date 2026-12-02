@@ -1,23 +1,12 @@
 import Figure from "@/components/landing/Figure";
 import Team from "@/components/landing/Team";
 import ContactForm from "@/components/landing/ContactForm";
-import EyeTracker from "@/components/landing/EyeTracker";
 import StickyCTA from "@/components/landing/StickyCTA";
 import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import { WORKERS } from "@/components/landing/workers";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
-
-// hero cast: size + vertical offset per figure so the line-up feels like a group photo
-const CAST = [
-  { i: 0, w: "sm:w-[15%]" },
-  { i: 1, w: "sm:w-[17%]" },
-  { i: 2, w: "sm:w-[14%]" },
-  { i: 3, w: "sm:w-[16%]" },
-  { i: 4, w: "sm:w-[15%]" },
-  { i: 5, w: "sm:w-[16%]" },
-];
 
 const TRADES = [
   { name: "Restaurantes", line: "Pedidos y domicilios por WhatsApp, sin dejar la cocina.", color: "var(--tomato)" },
@@ -48,8 +37,6 @@ const CUSTOM = ["Cobrar a quien está atrasado", "Responder reseñas", "Enviar c
 export default function Home() {
   return (
     <>
-      <EyeTracker />
-
       <header className="sticky top-0 z-40 border-b border-ground-deep/80 bg-ground/90 backdrop-blur-md">
         <nav className={`${wrap} flex h-16 items-center justify-between`} aria-label="Principal">
           <a href="#inicio" className="display text-[1.6rem] tracking-[-0.04em]">
@@ -77,8 +64,11 @@ export default function Home() {
       <main id="inicio">
         {/* HERO */}
         <section id="hero" className="overflow-hidden">
-          <div className={`${wrap} pt-12 sm:pt-20`}>
-            <h1 className="display max-w-[14ch] text-[clamp(3rem,9vw,6rem)]">Refuerzos para tu equipo. Las 24 horas.</h1>
+          <div className={`${wrap} grid items-center gap-y-8 pt-12 sm:pt-20 lg:grid-cols-[1.08fr_1fr] lg:gap-x-4 lg:pb-6 lg:pt-14`}>
+            <div>
+            <h1 className="display max-w-[14ch] text-[clamp(3rem,6.4vw,4.9rem)]">
+              Refuerzos para tu equipo. <span className="block">Las 24 horas.</span>
+            </h1>
             <div className="mt-6 flex flex-col gap-8">
               <p className="max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]">
                 Trabajadores virtuales con IA que se encargan de lo repetitivo para que tú y tu gente se dediquen a atender bien. Y si necesitas uno que no está aquí, te lo armamos.
@@ -101,24 +91,16 @@ export default function Home() {
             </div>
           </div>
 
-          <div className={`${wrap} mt-10 sm:mt-14`}>
-            <div className="flex items-end border-b-[3px] border-ink sm:justify-between sm:gap-[1%]">
-              {CAST.map(({ i, w }) => {
-                const x = WORKERS[i];
-                return (
-                  <div key={x.id} className={`${w} relative -mb-[3px] w-[19%] shrink-0 ${i > 0 ? "-ml-[2.4%] sm:ml-0" : ""}`} style={{ zIndex: 6 - Math.abs(i - 2.5) * 2 | 0 }}>
-                    <Figure w={x} blinkDelay={i * 0.9} title={`${x.name}, ${x.role.toLowerCase()}`} />
+            {/* the cast floats as a group of two rows of three, beside the copy from lg up */}
+            <ul className="mx-auto flex w-full max-w-[34rem] flex-wrap justify-center lg:max-w-none" aria-label="El equipo">
+              {WORKERS.map((x, i) => (
+                <li key={x.id} className={`-mx-[1.5%] w-[36%] ${i >= 3 ? "-mt-[6%]" : ""}`}>
+                  <div className={i % 3 === 1 ? "translate-y-[9%]" : ""}>
+                    <Figure w={x} float delay={i * 0.85} title={`${x.name}, ${x.role.toLowerCase()}`} />
                   </div>
-                );
-              })}
-            </div>
-            <div className="mt-3 hidden justify-between text-[13px] font-semibold text-ink-soft sm:flex">
-              {CAST.map(({ i, w }) => (
-                <p key={i} className={`${w} text-center`}>
-                  {WORKERS[i].name} · {WORKERS[i].short}
-                </p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
@@ -144,10 +126,10 @@ export default function Home() {
                 <p className="mt-4 max-w-[40ch] text-[1.1rem] leading-relaxed">
                   No reemplazan a tu gente: le quitan lo repetitivo para que llegue descansada y atienda mejor. Lo que necesita criterio humano, se lo pasan a tu gente.
                 </p>
-                <div className="mt-10 flex w-full max-w-[22rem] items-end border-b-[3px] border-ink" aria-hidden>
+                <div className="mt-8 flex w-full max-w-[24rem]" aria-hidden>
                   {[5, 1, 4].map((i, k) => (
-                    <div key={i} className={`-mb-[3px] w-1/3 ${k ? "-ml-[3%]" : ""}`}>
-                      <Figure w={WORKERS[i]} blinkDelay={i * 1.3} />
+                    <div key={i} className={`w-[38%] ${k ? "-ml-[7%]" : ""}`}>
+                      <Figure w={WORKERS[i]} float delay={k * 1.3} />
                     </div>
                   ))}
                 </div>
@@ -176,7 +158,7 @@ export default function Home() {
         <section id="a-tu-medida" className="pt-24 sm:pt-36">
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20`}>
             <div className="mx-auto w-48 sm:w-64 lg:w-full">
-              <Figure blank title="Tu trabajador a la medida" />
+              <Figure blank float title="Tu trabajador a la medida" />
             </div>
             <div>
               <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">¿Y el tuyo?</h2>
@@ -254,10 +236,10 @@ export default function Home() {
               <p className="mt-4 max-w-[40ch] text-[1.1rem] leading-relaxed text-ink-soft">
                 Llenas esto, se abre WhatsApp y hablamos de tu negocio. Sin formularios eternos.
               </p>
-              <div className="mt-8 flex w-[60%] max-w-[18rem] items-end gap-[2%] lg:mt-10 lg:w-[70%] lg:max-w-none" aria-hidden>
-                {[0, 3, 1].map((i) => (
-                  <div key={i} className="w-1/3">
-                    <Figure w={WORKERS[i]} blinkDelay={i} />
+              <div className="mt-6 flex w-[72%] max-w-[22rem] lg:mt-8 lg:w-[80%] lg:max-w-[26rem]" aria-hidden>
+                {[0, 3, 1].map((i, k) => (
+                  <div key={i} className={`w-[38%] ${k ? "-ml-[7%]" : ""}`}>
+                    <Figure w={WORKERS[i]} float delay={k * 1.1} />
                   </div>
                 ))}
               </div>
