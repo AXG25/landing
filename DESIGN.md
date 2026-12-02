@@ -124,10 +124,10 @@ The page is phone-first and roomy: one column of generous sections, big heavy di
 A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
 
 ### Primary
-- **Hire Tomato** (tomato-deep): the WhatsApp hiring action, both the hero CTA, the phone sticky bar and the form submit. Darkens to **Tomato Press** (tomato-press) on hover. Plain **Tomato** (tomato) is Toño's body colour and the caret colour in fields.
+- **Hire Tomato** (tomato-deep): the WhatsApp hiring action, both the hero CTA, the phone sticky bar and the form submit. Darkens to **Tomato Press** (tomato-press) on hover. Plain **Tomato** (tomato) is Jhon Fredy's body colour and the caret colour in fields.
 
 ### Secondary
-- **The Cast** (sun, tomato, cobalt, mint, lilac, tangerine): one colour per worker, in that order (Sofi, Toño, Lía, Ramiro, Vale, Beto). They fill bodies, step numbers, trade dots, fill the selected worker's whole panel at full strength (paper text on cobalt), and are mixed into paper for chat bubbles (35%).
+- **The Cast** (sun, tomato, cobalt, mint, lilac, tangerine): one colour per worker, in that order (Mafe, Jhon Fredy, Don Hernando, Yuli, Manuela, Don Jairo). They fill bodies, step numbers, trade dots, fill the selected worker's whole panel at full strength (paper text on cobalt), and are mixed into paper for chat bubbles (35%).
 - **Focus Cobalt** (cobalt): also the focus outline and the focused field border.
 - **Sun** (sun): also text selection and the timestamps in the night log.
 
@@ -209,7 +209,7 @@ Round and soft. Actions and chips are full pills; containers use large radii (28
 - **Style:** sticky 64px bar on ground at 90% with blur and a ground-deep hairline; AXG25 wordmark set in display; links 15px medium soft ink, ink on hover, hidden below md; ink pill CTA always visible.
 
 ### Worker Figure (signature)
-A 140 by 164 SVG: ground-shadow ellipse, two rounded ink feet, one body shape in the worker colour with a 3px ink stroke, one job prop (calendar, notepad, bubble, headset, bag, boxes), two white eyes with ink pupils that track `--px`/`--py` and blink every 5.5s on a staggered delay, and a mood mouth (smile, grin, calm). The blank custom worker is a dashed paper squircle with a plus for a mouth.
+A 140 by 164 SVG: ground-shadow ellipse, two rounded ink feet, one body shape in the worker colour with a 3px ink stroke, one job prop (calendar, notepad, bubble, headset, bag, boxes), and a `look` that gives each worker its own personality: eyes (round, lashes, lidded, small behind glasses, happy closed arcs), brows (thick, bushy, grey, one raised), hair or hat (ponytail with scrunchie, backwards cap, grey side tufts, curls, French beret), extras (round glasses, mustache, blush, beauty mark, pencil behind the ear), mouth (smile, grin, teeth, calm, talking, smirk), a tilt of up to 4 degrees, and outlined arms (wave, down, hand on hip, holding the prop). Open eyes track `--px`/`--py` and every eye blinks every 5.5s on a staggered delay. No two workers share the same combination; a new worker gets a new one. Hair is dark brown oklch(0.3 0.05 45), grey hair oklch(0.9 0.006 250), the beret near-black. The blank custom worker is a dashed paper squircle with a plus for a mouth.
 
 ### Worker Tabs and Chat
 Tabs show each figure with its name; the selected one hops forward (translateY -14px, scale 1.06, 520ms spring) with a short ink underline bar. The panel below takes the worker colour at full strength and holds name, role, trait, check list and an ink "Quiero a ..." button, beside a paper chat card whose worker bubbles take the colour at 35% and customer bubbles take ground-deep. Reduced motion removes tracking, blinking and the hop.
@@ -230,3 +230,7 @@ Tabs show each figure with its name; the selected one hops forward (translateY -
 - **Don't** fill a non-hire button with tomato.
 - **Don't** set headings or section labels in Martian Mono.
 - **Don't** use grey or hard-offset shadows.
+
+## Voice guardrail
+
+Workers are presented as reinforcements for the business's people, never as better, cheaper or replacing human staff: a human employee reading the page must not feel attacked. Lines like "they never take vacations" are out; "your team rests, they cover the night" is in.

@@ -25,7 +25,7 @@ Leads arrive through the contact form, which opens WhatsApp with a prefilled mes
 - WhatsApp number for the contact form: +57 302 547 9797 (src/lib/whatsapp.ts).
 
 ## Brand Commitments
-Name: AXG25. No logo asset in the repo. Owner wants the workers presented as friendly characters with personalities (like little figures) so no customer feels excluded; explicitly not an office/corporate look. Voice: Spanish, direct, talks to an owner, not to a corporate buyer.
+Name: AXG25. No logo asset in the repo. Owner wants the workers presented as friendly characters with personalities (like little figures) so no customer feels excluded; explicitly not an office/corporate look. Workers carry Colombian names (Mafe, Jhon Fredy, Don Hernando, Yuli, Manuela, Don Jairo) and distinct looks; owner asked for glasses on the advisor and a French beret on the e-commerce worker. Voice: Spanish, direct, talks to an owner, not to a corporate buyer.
 
 ## Evidence on Hand
 None. The previous testimonials, client names and percentage results were invented and must not be reused. Do not fabricate clients, testimonials, metrics, logos or case studies.
@@ -35,3 +35,4 @@ None. The previous testimonials, client names and percentage results were invent
 2. Speak the owner's language: lost bookings, unanswered messages, no-shows, not "digital transformation".
 3. One action: start the WhatsApp conversation.
 4. Phone-first: the owner reads this between customers.
+5. Virtual workers support the business's people; never frame them as better than, cheaper than, or replacing human employees. Owner (2026-12-02): "si un trabajador ve la web se va a sentir atacado".

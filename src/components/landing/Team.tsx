@@ -10,7 +10,7 @@ export default function Team() {
   const [active, setActive] = useState(0);
   const w = WORKERS[active];
   // cobalt is too dark for ink text
-  const onDark = w.id === "lia";
+  const onDark = w.id === "hernando";
 
   return (
     <div>
@@ -26,9 +26,9 @@ export default function Team() {
             className="group flex w-24 shrink-0 flex-col items-center rounded-2xl pb-3 pt-1 transition-colors hover:bg-ground-deep sm:w-auto"
           >
             <span className="worker block w-20 sm:w-28" data-active={i === active}>
-              <Figure shape={x.shape} prop={x.prop} color={x.color} blinkDelay={i * 0.7} />
+              <Figure w={x} blinkDelay={i * 0.7} />
             </span>
-            <span className={`display mt-1 text-[1.15rem] ${i === active ? "text-ink" : "text-ink-soft"}`}>{x.name}</span>
+            <span className={`display mt-1 text-center text-[1.05rem] leading-tight sm:text-[1.15rem] ${i === active ? "text-ink" : "text-ink-soft"}`}>{x.name}</span>
             <span
               aria-hidden
               className={`mt-1.5 h-1 w-6 rounded-full transition-colors ${i === active ? "bg-ink" : "bg-transparent"}`}

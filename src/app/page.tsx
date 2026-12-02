@@ -11,12 +11,12 @@ const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
 
 // hero cast: size + vertical offset per figure so the line-up feels like a group photo
 const CAST = [
-  { i: 0, w: "sm:w-[15%]", mood: "grin" as const },
-  { i: 1, w: "sm:w-[17%]", mood: "smile" as const },
-  { i: 2, w: "sm:w-[14%]", mood: "calm" as const },
-  { i: 3, w: "sm:w-[16%]", mood: "grin" as const },
-  { i: 4, w: "sm:w-[15%]", mood: "smile" as const },
-  { i: 5, w: "sm:w-[16%]", mood: "calm" as const },
+  { i: 0, w: "sm:w-[15%]" },
+  { i: 1, w: "sm:w-[17%]" },
+  { i: 2, w: "sm:w-[14%]" },
+  { i: 3, w: "sm:w-[16%]" },
+  { i: 4, w: "sm:w-[15%]" },
+  { i: 5, w: "sm:w-[16%]" },
 ];
 
 const TRADES = [
@@ -36,11 +36,11 @@ const STEPS = [
 ];
 
 const NIGHT = [
-  ["23:48", "Toño", "tomó un pedido para mañana temprano"],
-  ["01:15", "Vale", "le respondió a un comprador por su envío"],
-  ["03:12", "Ramiro", "contestó una llamada y agendó una valoración"],
-  ["05:30", "Beto", "avisó que el arroz alcanza hasta el jueves"],
-  ["06:02", "Sofi", "confirmó las citas del día"],
+  ["23:48", "Jhon Fredy", "tomó un pedido para mañana temprano"],
+  ["01:15", "Manuela", "le respondió a un comprador por su envío"],
+  ["03:12", "Yuli", "contestó una llamada y agendó una valoración"],
+  ["05:30", "Don Jairo", "avisó que el arroz alcanza hasta el jueves"],
+  ["06:02", "Mafe", "confirmó las citas del día para el equipo"],
 ];
 
 const CUSTOM = ["Cobrar a quien está atrasado", "Responder reseñas", "Enviar cotizaciones", "Hacer seguimiento a clientes", "Confirmar entregas"];
@@ -78,10 +78,10 @@ export default function Home() {
         {/* HERO */}
         <section id="hero" className="overflow-hidden">
           <div className={`${wrap} pt-12 sm:pt-20`}>
-            <h1 className="display max-w-[14ch] text-[clamp(3rem,9vw,6rem)]">Trabajadores que no marcan salida.</h1>
+            <h1 className="display max-w-[14ch] text-[clamp(3rem,9vw,6rem)]">Refuerzos para tu equipo. Las 24 horas.</h1>
             <div className="mt-6 flex flex-col gap-8">
               <p className="max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]">
-                Contrata trabajadores virtuales con IA que agendan, venden, contestan y administran por ti, las 24 horas, todos los días. Y si necesitas uno que no está aquí, te lo armamos.
+                Trabajadores virtuales con IA que se encargan de lo repetitivo para que tú y tu gente se dediquen a atender bien. Y si necesitas uno que no está aquí, te lo armamos.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
@@ -103,11 +103,11 @@ export default function Home() {
 
           <div className={`${wrap} mt-10 sm:mt-14`}>
             <div className="flex items-end border-b-[3px] border-ink sm:justify-between sm:gap-[1%]">
-              {CAST.map(({ i, w, mood }) => {
+              {CAST.map(({ i, w }) => {
                 const x = WORKERS[i];
                 return (
                   <div key={x.id} className={`${w} relative -mb-[3px] w-[19%] shrink-0 ${i > 0 ? "-ml-[2.4%] sm:ml-0" : ""}`} style={{ zIndex: 6 - Math.abs(i - 2.5) * 2 | 0 }}>
-                    <Figure shape={x.shape} prop={x.prop} color={x.color} mood={mood} blinkDelay={i * 0.9} title={`${x.name}, ${x.role.toLowerCase()}`} />
+                    <Figure w={x} blinkDelay={i * 0.9} title={`${x.name}, ${x.role.toLowerCase()}`} />
                   </div>
                 );
               })}
@@ -127,7 +127,7 @@ export default function Home() {
           <div className={wrap}>
             <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Conoce al equipo.</h2>
             <p className="mt-4 max-w-[48ch] text-[1.1rem] leading-relaxed text-ink-soft">
-              Cada uno tiene su oficio y lo hace bien. Toca a uno para ver qué hace y cómo le habla a tus clientes.
+              Cada uno le ayuda a tu equipo con un oficio distinto. Toca a uno para ver qué hace y cómo le habla a tus clientes.
             </p>
             <div className="mt-8">
               <Team />
@@ -140,20 +140,21 @@ export default function Home() {
           <div className={wrap}>
             <div className="grid gap-10 rounded-[28px] bg-mint px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:items-end">
               <div>
-                <p className="display max-w-[18ch] text-[clamp(2rem,5vw,3.4rem)]">
-                  No piden vacaciones, no llegan tarde y no se enferman los lunes.
+                <p className="display max-w-[16ch] text-[clamp(2rem,5vw,3.4rem)]">Tu equipo descansa. Ellos cubren la noche.</p>
+                <p className="mt-4 max-w-[40ch] text-[1.1rem] leading-relaxed">
+                  No reemplazan a tu gente: le quitan lo repetitivo para que llegue descansada y atienda mejor. Lo que necesita criterio humano, se lo pasan a ellos.
                 </p>
                 <div className="mt-10 flex w-full max-w-[22rem] items-end border-b-[3px] border-ink" aria-hidden>
                   {[5, 1, 4].map((i, k) => (
                     <div key={i} className={`-mb-[3px] w-1/3 ${k ? "-ml-[3%]" : ""}`}>
-                      <Figure shape={WORKERS[i].shape} prop={WORKERS[i].prop} color={WORKERS[i].color} mood="calm" blinkDelay={i * 1.3} />
+                      <Figure w={WORKERS[i]} blinkDelay={i * 1.3} />
                     </div>
                   ))}
                 </div>
               </div>
               <div className="rounded-[20px] bg-ink p-5 text-paper sm:p-7">
                 <p className="flex items-center justify-between text-[14px] font-semibold">
-                  Mientras dormías
+                  Mientras tu equipo descansaba
                   <span className="mono text-[10px] uppercase tracking-[0.1em] text-paper/70">Ejemplo</span>
                 </p>
                 <ul className="mono mt-4 space-y-3 text-[12.5px] leading-snug sm:text-[13px]">
@@ -175,7 +176,7 @@ export default function Home() {
         <section id="a-tu-medida" className="pt-24 sm:pt-36">
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20`}>
             <div className="mx-auto w-48 sm:w-64 lg:w-full">
-              <Figure shape="squircle" prop="plus" color="var(--paper)" mood="smile" title="Tu trabajador a la medida" />
+              <Figure blank title="Tu trabajador a la medida" />
             </div>
             <div>
               <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">¿Y el tuyo?</h2>
@@ -256,7 +257,7 @@ export default function Home() {
               <div className="mt-10 hidden w-[70%] items-end gap-[2%] lg:flex" aria-hidden>
                 {[0, 3, 1].map((i) => (
                   <div key={i} className="w-1/3">
-                    <Figure shape={WORKERS[i].shape} prop={WORKERS[i].prop} color={WORKERS[i].color} mood="grin" blinkDelay={i} />
+                    <Figure w={WORKERS[i]} blinkDelay={i} />
                   </div>
                 ))}
               </div>
