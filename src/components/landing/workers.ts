@@ -41,11 +41,11 @@ export const WORKERS: Worker[] = [
     prop: "calendar",
     color: "var(--sun)",
     look: { eyes: "lashes", hair: "ponytail", blush: true, mouth: "grin", tilt: 0, left: "wave", right: "hold" },
-    trait: "Nunca se le olvida una cita.",
+    trait: "Saluda a cada cliente por su nombre.",
     does: ["Muestra los horarios libres y separa la cita", "Confirma y manda recordatorio antes", "Reprograma o cancela sin que tengas que soltar lo que estás haciendo"],
     chat: [
-      { from: "cliente", text: "¿Tienen turno hoy en la tarde para corte y barba?" },
-      { from: "worker", text: "Hoy a las 4:00 pm con Andrés. ¿Te lo separo? Te escribo una hora antes para recordarte." },
+      { from: "cliente", text: "Hola, soy Camilo. ¿Tienen turno hoy en la tarde para corte y barba?" },
+      { from: "worker", text: "¡Hola, Camilo! Hoy a las 4:00 pm hay espacio con Andrés. ¿Te lo separo? Una horita antes te escribo para recordarte." },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const WORKERS: Worker[] = [
     prop: "notepad",
     color: "var(--tomato)",
     look: { eyes: "lidded", brows: "thick", hair: "cap", mouth: "teeth", tilt: -4, left: "down", right: "hold" },
-    trait: "Suma rápido y no se equivoca de dirección.",
+    trait: "Le dice “vecino” a todo el mundo.",
     does: ["Muestra la carta y explica cada plato", "Arma el pedido, suma el total y pide la dirección", "Se lo pasa listo a tu cocina o a tu equipo"],
     chat: [
       { from: "cliente", text: "¿Me mandan 2 bandejas paisas a la 43 con 10?" },
@@ -73,7 +73,7 @@ export const WORKERS: Worker[] = [
     prop: "bubble",
     color: "var(--cobalt)",
     look: { eyes: "small", brows: "grey", hair: "tufts", glasses: true, mouth: "calm", tilt: 2, left: "none", right: "none" },
-    trait: "Paciencia infinita para la misma pregunta.",
+    trait: "Explica las cosas dos veces, y con gusto.",
     does: ["Precios, horarios, ubicación y formas de pago", "Preguntas antes de un tatuaje o un tratamiento", "Si no sabe algo, le pasa la conversación a tu equipo"],
     chat: [
       { from: "cliente", text: "¿Cuánto vale línea fina en el antebrazo, unos 12 cm?" },
@@ -93,7 +93,7 @@ export const WORKERS: Worker[] = [
     does: ["Atiende llamadas con voz natural", "Agenda, toma recados o resuelve la duda", "Si es algo delicado, te pasa la llamada a ti"],
     chat: [
       { from: "cliente", text: "(llamada) Buenas, ¿atienden urgencias odontológicas hoy?" },
-      { from: "worker", text: "Sí señora, tenemos espacio a las 6:30 pm. ¿Se la reservo a su nombre?" },
+      { from: "worker", text: "¡Claro que sí, señora! Le tengo espacio hoy a las 6:30 pm. ¿Se lo reservo a su nombre?" },
     ],
   },
   {
@@ -109,7 +109,7 @@ export const WORKERS: Worker[] = [
     does: ["Responde a compradores y sigue pedidos", "Actualiza productos, precios y estados", "Avisa de pagos, envíos y devoluciones"],
     chat: [
       { from: "cliente", text: "Pagué ayer y no me ha llegado la guía de envío." },
-      { from: "worker", text: "Tu pedido ya salió. La guía es la 70012345; llega mañana antes de las 6 pm." },
+      { from: "worker", text: "¡Ya va en camino! Tu guía es la 70012345 y llega mañana antes de las 6 pm. Gracias por comprarnos." },
     ],
   },
   {
@@ -121,7 +121,7 @@ export const WORKERS: Worker[] = [
     prop: "boxes",
     color: "var(--tangerine)",
     look: { eyes: "round", brows: "bushy", mustache: true, pencil: true, mouth: "smile", tilt: 0, left: "down", right: "hold" },
-    trait: "Sabe cuánto queda de todo. Siempre.",
+    trait: "Cuenta las cajas dos veces antes de avisar.",
     does: ["Descuenta lo que se vende en tiempo real", "Te avisa antes de que algo se acabe", "Te arma la lista de compras"],
     chat: [
       { from: "worker", text: "Quedan 6 bolsas de arroz: alcanza hasta el jueves. ¿Le agrego 20 al pedido del proveedor?" },

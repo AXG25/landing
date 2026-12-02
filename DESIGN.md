@@ -155,9 +155,9 @@ A quiet ink-on-paper base carrying six saturated cast colours, one per worker.
 - **Display** (800, clamp(3rem, 9vw, 6rem), 0.95): the hero headline only, max ~14ch, balanced wrap.
 - **Headline** (800, clamp(2.4rem, 6vw, 4.2rem), 0.95): section titles, which end with a full stop.
 - **Title** (800, 1.6rem to 2rem): step titles, trade names, worker names.
-- **Body** (400, 1.05 to 1.25rem, relaxed): lead and supporting copy in soft ink, 30 to 48ch.
+- **Body** (400, relaxed): supporting copy at one step, 1.1rem; the hero lead alone runs 1.15rem to 1.25rem. Soft ink, 30 to 48ch.
 - **Label** (600, 14 to 15px): form labels, role lines, button text (buttons go to 700 at 16 to 17px).
-- **Data** (Martian Mono, 10 to 12px, tabular): chat card annotation and the night activity log.
+- **Data** (Martian Mono, 12 to 13px, tabular): chat card annotation and the night activity log.
 
 ### Named Rules
 **The Mono Is Data Rule.** Martian Mono marks machine activity (chat, schedule) and nothing else; it never sets headings or labels for sections.
@@ -233,4 +233,4 @@ Tabs show each figure with its name; the selected one hops forward (translateY -
 
 ## Voice guardrail
 
-Workers are presented as reinforcements for the business's people, never as better, cheaper or replacing human staff: a human employee reading the page must not feel attacked. Lines like "they never take vacations" are out; "your team rests, they cover the night" is in.
+Workers are presented as reinforcements for the business's people, never as better, cheaper or replacing human staff: a human employee reading the page must not feel attacked. Lines like "they never take vacations", "never forgets" or "never makes mistakes" are out, and traits are personality quirks (greets everyone by name, calls everyone "vecino"), not superiority claims; "your team rests, they cover the night" is in.

@@ -76,7 +76,7 @@ export default function ContactForm() {
       </button>
       <p className="mt-4 text-center text-[14px] leading-relaxed text-ink-soft">
         Se abre WhatsApp con tu mensaje listo; tú decides si lo envías. O escríbenos directo al{" "}
-        <a href={whatsappLink()} target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">
+        <a href={whatsappLink()} target="_blank" rel="noopener" className="whitespace-nowrap font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">
           {WHATSAPP_DISPLAY}
         </a>
         .

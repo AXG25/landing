@@ -23,12 +23,12 @@ export default function Team() {
             aria-selected={i === active}
             aria-controls="worker-panel"
             onClick={() => setActive(i)}
-            className="group flex w-24 shrink-0 flex-col items-center rounded-2xl pb-3 pt-1 transition-colors hover:bg-ground-deep sm:w-auto"
+            className="group flex min-w-24 shrink-0 flex-col items-center px-1 rounded-2xl pb-3 pt-1 transition-colors hover:bg-ground-deep sm:w-auto"
           >
             <span className="worker block w-20 sm:w-28" data-active={i === active}>
               <Figure w={x} blinkDelay={i * 0.7} />
             </span>
-            <span className={`display mt-1 text-center text-[1.05rem] leading-tight sm:text-[1.15rem] ${i === active ? "text-ink" : "text-ink-soft"}`}>{x.name}</span>
+            <span className={`display mt-1 whitespace-nowrap text-center text-[1.05rem] leading-tight sm:text-[1.15rem] ${i === active ? "text-ink" : "text-ink-soft"}`}>{x.name}</span>
             <span
               aria-hidden
               className={`mt-1.5 h-1 w-6 rounded-full transition-colors ${i === active ? "bg-ink" : "bg-transparent"}`}
@@ -47,7 +47,7 @@ export default function Team() {
         <div>
           <h3 className="display text-[clamp(2.4rem,6vw,3.8rem)]">
             {w.name}
-            <span className="mt-2 block font-[family-name:var(--font-archivo)] text-[1.05rem] font-semibold tracking-normal">{w.role}</span>
+            <span className="mt-2 block font-[family-name:var(--font-archivo)] text-[1.1rem] font-semibold tracking-normal">{w.role}</span>
           </h3>
           <p className="mt-3 max-w-[32ch] text-[1.2rem] leading-snug">{w.trait}</p>
           <ul className="mt-6 space-y-3">
@@ -76,7 +76,7 @@ export default function Team() {
           <div className="rounded-[22px] bg-paper p-4 shadow-[0_18px_40px_-18px_oklch(0.2_0.02_265/0.35)] sm:p-5">
             <div className="flex items-center justify-between border-b border-ground-deep pb-3">
               <p className="text-[14px] font-semibold">Chat de ejemplo</p>
-              <p className="mono text-[10px] uppercase tracking-[0.1em] text-ink-soft">Ilustrativo</p>
+              <p className="mono text-[12px] uppercase tracking-[0.08em] text-ink-soft">Ilustrativo</p>
             </div>
             <ul key={w.id} className="mt-4 space-y-3">
               {w.chat.map((c, j) => (

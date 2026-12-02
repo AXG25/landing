@@ -142,7 +142,7 @@ export default function Home() {
               <div>
                 <p className="display max-w-[16ch] text-[clamp(2rem,5vw,3.4rem)]">Tu equipo descansa. Ellos cubren la noche.</p>
                 <p className="mt-4 max-w-[40ch] text-[1.1rem] leading-relaxed">
-                  No reemplazan a tu gente: le quitan lo repetitivo para que llegue descansada y atienda mejor. Lo que necesita criterio humano, se lo pasan a ellos.
+                  No reemplazan a tu gente: le quitan lo repetitivo para que llegue descansada y atienda mejor. Lo que necesita criterio humano, se lo pasan a tu gente.
                 </p>
                 <div className="mt-10 flex w-full max-w-[22rem] items-end border-b-[3px] border-ink" aria-hidden>
                   {[5, 1, 4].map((i, k) => (
@@ -155,7 +155,7 @@ export default function Home() {
               <div className="rounded-[20px] bg-ink p-5 text-paper sm:p-7">
                 <p className="flex items-center justify-between text-[14px] font-semibold">
                   Mientras tu equipo descansaba
-                  <span className="mono text-[10px] uppercase tracking-[0.1em] text-paper/70">Ejemplo</span>
+                  <span className="mono text-[12px] uppercase tracking-[0.08em] text-paper/75">Ejemplo</span>
                 </p>
                 <ul className="mono mt-4 space-y-3 text-[12.5px] leading-snug sm:text-[13px]">
                   {NIGHT.map(([t, who, what]) => (
@@ -180,7 +180,7 @@ export default function Home() {
             </div>
             <div>
               <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">¿Y el tuyo?</h2>
-              <p className="mt-4 max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft">
+              <p className="mt-4 max-w-[46ch] text-[1.1rem] leading-relaxed text-ink-soft">
                 Si en tu negocio hay una tarea que se repite, se la podemos dar a un trabajador virtual. Nos cuentas qué hace falta y lo armamos a la medida.
               </p>
               <ul className="mt-7 flex flex-wrap gap-2.5">
@@ -216,7 +216,7 @@ export default function Home() {
                     <span aria-hidden className="size-3.5 shrink-0 rounded-full border-2 border-ink" style={{ background: t.color }} />
                     {t.name}
                   </p>
-                  <p className="pl-[1.625rem] text-[1.05rem] text-ink-soft sm:pl-0">{t.line}</p>
+                  <p className="pl-[1.625rem] text-[1.1rem] text-ink-soft sm:pl-0">{t.line}</p>
                 </li>
               ))}
             </ul>
@@ -235,7 +235,7 @@ export default function Home() {
                   </span>
                   <div>
                   <h3 className="display text-[1.6rem] sm:mt-5">{s.t}</h3>
-                  <p className="mt-2 max-w-[30ch] text-[1.05rem] leading-relaxed text-ink-soft">{s.d}</p>
+                  <p className="mt-2 max-w-[30ch] text-[1.1rem] leading-relaxed text-ink-soft">{s.d}</p>
                   </div>
                 </li>
               ))}
@@ -254,7 +254,7 @@ export default function Home() {
               <p className="mt-4 max-w-[40ch] text-[1.1rem] leading-relaxed text-ink-soft">
                 Llenas esto, se abre WhatsApp y hablamos de tu negocio. Sin formularios eternos.
               </p>
-              <div className="mt-10 hidden w-[70%] items-end gap-[2%] lg:flex" aria-hidden>
+              <div className="mt-8 flex w-[60%] max-w-[18rem] items-end gap-[2%] lg:mt-10 lg:w-[70%] lg:max-w-none" aria-hidden>
                 {[0, 3, 1].map((i) => (
                   <div key={i} className="w-1/3">
                     <Figure w={WORKERS[i]} blinkDelay={i} />
