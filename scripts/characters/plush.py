@@ -3,16 +3,19 @@
 Needs Blender as a Python module (Python 3.11):
     python3.11 -m venv .bvenv && .bvenv/bin/pip install bpy
 Run:
-    .bvenv/bin/python scripts/characters/plush.py <out-dir> [name ...] [--samples N] [--size PX]
+    .bvenv/bin/python scripts/characters/plush.py <out-dir> [name ...] [--samples N] [--size PX] [--feet-only]
 Names: mafe jhon fernando yuli manuela jairo tuyo (portraits), hero (the group shot).
-Writes transparent PNGs; scripts/characters/pack.cjs turns them into the site's WebPs.
+Writes transparent PNGs plus <name>.feet.json (where each figure meets the floor, for the page's CSS
+shadows; --feet-only skips the render); scripts/characters/pack.cjs turns them into the site's assets.
 Blender axes: Z up, the camera looks along +Y, so a character's face points to -Y.
 """
+import json
 import math
 import sys
 
 import bpy  # noqa: I001  (bmesh and mathutils only load after bpy)
 import bmesh
+from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Euler, Matrix, Vector
 
 
@@ -37,6 +40,7 @@ PAL = {
     "capblue": "#1f4fe0",
     "pencil": "#ffc928",
     "pink": "#ff8fa3",
+    "charcoal": "#666a78",
 }
 
 # ---------------------------------------------------------------- scene
@@ -261,7 +265,7 @@ def give(o, m):
     return o
 
 
-def fur(o, color, length=0.024, density=1.0, children=90, radius=0.0026, bare=(), curl=0.0, clump=0.0):
+def fur(o, color, length=0.024, density=1.0, children=90, radius=0.0026, bare=(), curl=0.0, clump=0.0, seed=0):
     """Particle hair over a mesh; `bare` = [(point, radius)] spots left hairless (eyes etc)."""
     mat = dyed(color)
     give(o, mat)
@@ -276,6 +280,7 @@ def fur(o, color, length=0.024, density=1.0, children=90, radius=0.0026, bare=()
             vg.add([v.index], w, "REPLACE")
     o.modifiers.new("fur", "PARTICLE_SYSTEM")
     ps = o.particle_systems[-1]
+    ps.seed = seed  # another seed moves a parting that lands somewhere ugly
     if bare:
         ps.vertex_group_density = ps.vertex_group_length = "fur"
     s = ps.settings
@@ -504,9 +509,10 @@ def tuyo(root):
     eyes = eye_pair(body, 0.3, 1.15)
     # the plus stands on top like a toy's tag: on the face it reads as a mouth or a patch
     t, _ = top(body, 0, -0.28)  # toward the front edge, or the top's far side hides it
-    fur(body, PAL["white"], bare=[(p, 0.08) for p, _ in eyes] + [(t, 0.1)])
+    # dark grey so it stands off the pale page (the fur shader darkens it further at the roots)
+    fur(body, PAL["charcoal"], bare=[(p, 0.08) for p, _ in eyes] + [(t, 0.1)], seed=7)
     for i, (p, n) in enumerate(eyes):
-        bead(f"tuyo_eye{i}", root, p, n, 0.1)
+        bead(f"tuyo_eye{i}", root, p, n, 0.11)
     for i, (sx, sz) in enumerate(((0.46, 0.15), (0.15, 0.46))):
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
@@ -514,7 +520,7 @@ def tuyo(root):
         b = o.modifiers.new("bevel", "BEVEL")
         b.width, b.segments = 0.035, 4
         b.use_clamp_overlap = False
-        give(o, gloss(PAL["cobalt"], 0.12))  # not tomato: a red plus on white reads as the Red Cross emblem
+        give(o, gloss(PAL["sun"], 0.12))  # sun pops on charcoal; never tomato on white (the Red Cross emblem)
 
 
 CAST = {"mafe": mafe, "jhon": jhon, "fernando": fernando, "yuli": yuli, "manuela": manuela, "jairo": jairo, "tuyo": tuyo}
@@ -560,7 +566,28 @@ def hero(out, size, samples):
 SHOTS = {"hero": hero}
 
 
+def feet():
+    """Per figure: [x, y, width] of where its body meets the floor, as fractions of the frame (y from the top)."""
+    sc = bpy.context.scene
+    bpy.context.view_layer.update()
+    out = {}
+    for root in (o for o in sc.objects if o.type == "EMPTY" and o.parent is None):
+        meshes = [o for o in root.children_recursive if o.type == "MESH"]
+        z = min((o.matrix_world @ Vector(c)).z for o in meshes for c in o.bound_box)
+        body = next(o for o in meshes if o.name.split(".")[0] == root.name)  # the body blob shares the figure's name
+        xs = [(body.matrix_world @ Vector(c)).x for c in body.bound_box]
+        at = lambda x: world_to_camera_view(sc, sc.camera, Vector((x, root.location.y, z)))
+        c, a, b = at(root.location.x), at(min(xs)), at(max(xs))
+        out[root.name] = [round(c.x, 4), round(1 - c.y, 4), round(b.x - a.x, 4)]
+    return out
+
+
 def render(path):
+    with open(path[:-4] + ".feet.json", "w") as f:
+        json.dump(feet(), f)
+    if FEET_ONLY:
+        print("feet", path, flush=True)
+        return
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     print("rendered", path, flush=True)
@@ -570,7 +597,8 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     opt = lambda k, d: int(args[args.index(k) + 1]) if k in args else d
     samples, size = opt("--samples", 128), opt("--size", 1000)
-    pos = [a for i, a in enumerate(args) if not a.startswith("--") and not (i and args[i - 1].startswith("--"))]
+    FEET_ONLY = "--feet-only" in args
+    pos = [a for i, a in enumerate(args) if not a.startswith("--") and not (i and args[i - 1] in ("--samples", "--size"))]
     out, names = pos[0], pos[1:] or [*CAST, *SHOTS]
     for n in names:
         _mats.clear()

@@ -25,7 +25,7 @@ export default function StickyCTA() {
         target="_blank"
         rel="noopener"
         tabIndex={show ? 0 : -1}
-        className="flex items-center justify-center gap-2.5 rounded-full bg-tomato-deep py-3.5 text-[16px] font-bold text-paper"
+        className="flex items-center justify-center gap-2.5 rounded-full bg-tomato-deep py-3.5 text-[16px] font-bold text-paper transition-transform duration-150 active:scale-[0.97]"
       >
         <WhatsAppIcon />
         Contratar un helper

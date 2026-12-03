@@ -88,7 +88,7 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* the cast: plush figures drift a little, each on its own beat */
+/* the cast: plush figures drift a little, each on its own beat, over a floor shadow that stays put */
 @keyframes bob {
   0%,
   100% {
@@ -119,6 +119,86 @@ textarea {
   animation: drift 8s ease-in-out infinite;
 }
 
+/* the floor shadow: dark under the figure, smaller and fainter as it rises */
+.floor {
+  position: absolute;
+  aspect-ratio: 4.5 / 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(0.2 0.02 265 / 0.42), oklch(0.2 0.02 265 / 0.16) 60%, transparent);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+@keyframes floor-bob {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+}
+
+@keyframes floor-drift {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+}
+
+/* grows in as the cast arrives, then follows the group's drift */
+@keyframes floor-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.floor-bob {
+  animation: floor-bob 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.floor-drift {
+  animation:
+    floor-in 1100ms var(--ease-out) 150ms both,
+    floor-drift 8s ease-in-out 1250ms infinite;
+}
+
+/* the hero's arrival, the page's one authored moment: copy focuses in line by line, the cast settles from above */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(10px);
+  }
+}
+
+.arrive {
+  animation: arrive 800ms var(--ease-out) both;
+  animation-delay: var(--a, 0ms);
+}
+
+@keyframes arrive-cast {
+  from {
+    opacity: 0;
+    transform: translateY(-7%) scale(0.97);
+    filter: blur(12px);
+  }
+}
+
+.arrive-cast {
+  animation: arrive-cast 1100ms var(--ease-out) 150ms both;
+}
+
 .worker {
   transition: transform 520ms var(--ease-spring);
 }
@@ -127,14 +207,151 @@ textarea {
   transform: translateY(-14px) scale(1.06);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bob,
-  .drift {
-    animation: none;
+@media (hover: hover) {
+  .group:hover .worker:not([data-active="true"]) {
+    transform: translateY(-6px);
   }
-  .worker,
-  .worker[data-active="true"] {
-    transition: none;
+}
+
+/* sample chat: messages arrive in order, with the helper typing before each reply */
+.chat[data-armed] .bubble,
+.chat[data-armed] .typing {
+  opacity: 0;
+}
+
+.chat[data-play] .bubble {
+  animation: bubble-in 420ms var(--ease-out) var(--t) both;
+}
+
+.chat[data-play] .typing {
+  animation: typing-life 800ms linear calc(var(--t) - 800ms) both;
+}
+
+.typing i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.45;
+  animation: typing-dot 900ms ease-in-out infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
     transform: none;
   }
 }
+
+@keyframes typing-life {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* scroll-armed lists (Play.tsx): hidden only once JS has armed them, played once seen */
+.play[data-armed]:not([data-play]) > * {
+  opacity: 0;
+}
+
+/* the night log writes itself line by line */
+.log[data-play] > li {
+  animation: log-line 600ms var(--ease-out) calc(var(--i) * 380ms + 150ms) both;
+}
+
+@keyframes log-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* the four steps come in as one list */
+.steps[data-play] > li {
+  animation: rise-in 700ms var(--ease-out) calc(var(--i) * 90ms) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* reduced motion: nothing moves or blurs; sequences that carry meaning still fade in, in order */
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .drift,
+  .floor-bob,
+  .floor-drift,
+  .typing i {
+    animation: none;
+  }
+  .worker,
+  .worker[data-active="true"],
+  .group:hover .worker:not([data-active="true"]) {
+    transition: none;
+    transform: none;
+  }
+  .arrive,
+  .arrive-cast {
+    animation: fade-in 400ms ease-out both;
+  }
+  .chat .typing {
+    display: none;
+  }
+  .chat[data-play] .bubble {
+    animation: fade-in 250ms ease-out calc(var(--t) * 0.5) both;
+  }
+  .log[data-play] > li {
+    animation: fade-in 250ms ease-out calc(var(--i) * 300ms) both;
+  }
+  .steps[data-play] > li {
+    animation: fade-in 300ms ease-out both;
+  }
+}
+

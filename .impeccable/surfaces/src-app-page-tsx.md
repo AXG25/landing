@@ -21,6 +21,6 @@ FIRST VIEWPORT: Headline, one line, then tomato primary CTA "Contratar un helper
 
 FORM: seed: seed:c35c555f7598edea — the dealt hand (turnero, then comanda) was overridden by the owner, whose words pin the world: "es mejor que sean como los dots de gpt no? que son como figuritas con personalidades y asi es mas facil que cualquier cliente no se sienta excluido"
 
-SIGNATURE: the plush cast drifts gently (the group shot only lifts; portraits each on their own beat); picking a worker makes it hop forward and opens its role card and sample chat. Reduced motion: no drift, no hop.
+SIGNATURE: the plush cast floats over soft floor shadows that shrink as each figure rises (the group shot only lifts; portraits each on their own beat). The hero arrives once (headline out of blur, cast dropping in); picking a worker makes it hop forward and replays its sample chat with a typing indicator; the night log writes itself line by line. Reduced motion: no float, hop, blur or dots; sequences fade in order.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

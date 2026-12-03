@@ -69,7 +69,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-7 flex w-full items-center justify-center gap-3 rounded-full bg-tomato-deep px-6 py-4 text-[17px] font-bold text-paper shadow-[0_10px_20px_-8px_oklch(0.53_0.2_30/0.55)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[oklch(0.46_0.19_30)] active:translate-y-0"
+        className="mt-7 flex w-full items-center justify-center gap-3 rounded-full bg-tomato-deep px-6 py-4 text-[17px] font-bold text-paper shadow-[0_10px_20px_-8px_oklch(0.53_0.2_30/0.55)] transition-[background-color,translate,scale] duration-200 hover:-translate-y-0.5 hover:bg-[oklch(0.46_0.19_30)] active:translate-y-0 active:scale-[0.97]"
       >
         <WhatsAppIcon />
         Enviar por WhatsApp

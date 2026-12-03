@@ -1,6 +1,8 @@
 import Figure from "@/components/landing/Figure";
 import Team from "@/components/landing/Team";
 import ContactForm from "@/components/landing/ContactForm";
+import Play from "@/components/landing/Play";
+import feet from "@/components/landing/feet.json";
 import StickyCTA from "@/components/landing/StickyCTA";
 import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import { WORKERS } from "@/components/landing/workers";
@@ -52,7 +54,7 @@ export default function Home() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[14px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[14px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
             >
               <WhatsAppIcon className="size-4" />
               Escríbenos
@@ -66,20 +68,22 @@ export default function Home() {
         <section id="hero" className="overflow-hidden">
           <div className={`${wrap} grid items-center gap-y-8 pt-12 sm:pt-20 lg:grid-cols-[1.08fr_1fr] lg:gap-x-4 lg:pb-6 lg:pt-14`}>
             <div>
+            {/* the arrival: the headline focuses in, then the copy, while the cast settles over its shadows */}
             <h1 className="display max-w-[14ch] text-[clamp(3rem,6.4vw,4.9rem)]">
-              Refuerzos para tu equipo. <span className="block">Las 24 horas.</span>
+              <span className="arrive block">Refuerzos para tu equipo.</span>
+              <span className="arrive block" style={{ "--a": "140ms" } as React.CSSProperties}>Las 24 horas.</span>
             </h1>
             <div className="mt-6 flex flex-col gap-8">
-              <p className="max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]">
+              <p className="arrive max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]" style={{ "--a": "280ms" } as React.CSSProperties}>
                 Helpers: asistentes con IA que se encargan de lo repetitivo para que tú y tu gente se dediquen a atender bien. Y si necesitas uno que no está aquí, te lo armamos.
               </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="arrive flex flex-wrap items-center gap-x-6 gap-y-4" style={{ "--a": "380ms" } as React.CSSProperties}>
                 <a
                   id="cta-hero"
                   href={whatsappLink("Hola, quiero contratar un helper para mi negocio.")}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-3 rounded-full bg-tomato-deep px-7 py-4 text-[17px] font-bold text-paper shadow-[0_12px_24px_-10px_oklch(0.53_0.2_30/0.6)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[oklch(0.46_0.19_30)]"
+                  className="inline-flex items-center gap-3 rounded-full bg-tomato-deep px-7 py-4 text-[17px] font-bold text-paper shadow-[0_12px_24px_-10px_oklch(0.53_0.2_30/0.6)] transition-[translate,scale,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[oklch(0.46_0.19_30)] active:translate-y-0 active:scale-[0.97]"
                 >
                   <WhatsAppIcon />
                   Contratar un helper
@@ -91,17 +95,24 @@ export default function Home() {
             </div>
           </div>
 
-            {/* the whole cast in one studio render (scripts/characters/plush.py → hero), beside the copy from lg up */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/workers/hero.webp"
-              width={1200}
-              height={698}
-              fetchPriority="high"
-              draggable={false}
-              className="drift mx-auto block h-auto w-full max-w-[34rem] select-none lg:max-w-none"
-              alt={`El equipo: ${WORKERS.map((x) => `${x.name}, ${x.role.toLowerCase()}`).join("; ")}.`}
-            />
+            {/* the whole cast in one studio render (scripts/characters/plush.py → hero), beside the copy from lg up;
+                the front row's floor shadows (measured by plush.py) stay put while the group floats */}
+            <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
+              {Object.entries(feet.hero).map(([n, [x, y, width]]) => (
+                <span key={n} aria-hidden className="floor floor-drift" style={{ left: `${x}%`, top: `${y + 6.5}%`, width: `${width * 0.85}%` }} />
+              ))}
+              <div className="arrive-cast relative">
+                <img
+                  src="/workers/hero.webp"
+                  width={feet.heroSize[0]}
+                  height={feet.heroSize[1]}
+                  fetchPriority="high"
+                  draggable={false}
+                  className="drift block h-auto w-full select-none"
+                  alt={`El equipo: ${WORKERS.map((x) => `${x.name}, ${x.role.toLowerCase()}`).join("; ")}.`}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -140,16 +151,17 @@ export default function Home() {
                   Mientras tu equipo descansaba
                   <span className="mono text-[12px] uppercase tracking-[0.08em] text-paper/75">Ejemplo</span>
                 </p>
-                <ul className="mono mt-4 space-y-3 text-[12.5px] leading-snug sm:text-[13px]">
-                  {NIGHT.map(([t, who, what]) => (
-                    <li key={t} className="grid grid-cols-[3.4rem_1fr] gap-3">
+                {/* the night writes itself, line by line, once it scrolls into view */}
+                <Play as="ul" className="log mono mt-4 space-y-3 text-[12.5px] leading-snug sm:text-[13px]">
+                  {NIGHT.map(([t, who, what], i) => (
+                    <li key={t} className="grid grid-cols-[3.4rem_1fr] gap-3" style={{ "--i": i } as React.CSSProperties}>
                       <span className="text-sun">{t}</span>
                       <span>
                         <b className="font-bold">{who}</b> {what}
                       </span>
                     </li>
                   ))}
-                </ul>
+                </Play>
               </div>
             </div>
           </div>
@@ -177,7 +189,7 @@ export default function Home() {
                     href={whatsappLink("Hola, necesito un helper a la medida para mi negocio.")}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                   >
                     <WhatsAppIcon className="size-4" />
                     Pedir el mío
@@ -210,9 +222,9 @@ export default function Home() {
         <section id="como-funciona" className="pt-24 sm:pt-36">
           <div className={wrap}>
             <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Así lo contratas.</h2>
-            <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            <Play as="ol" className="steps mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {STEPS.map((s, i) => (
-                <li key={s.t} className="grid grid-cols-[3rem_1fr] gap-x-4 sm:block">
+                <li key={s.t} className="grid grid-cols-[3rem_1fr] gap-x-4 sm:block" style={{ "--i": i } as React.CSSProperties}>
                   <span className="display flex size-12 items-center justify-center rounded-full border-[3px] border-ink text-[1.4rem]" style={{ background: WORKERS[i].color }}>
                     {i + 1}
                   </span>
@@ -222,7 +234,7 @@ export default function Home() {
                   </div>
                 </li>
               ))}
-            </ol>
+            </Play>
             <p className="mt-12 text-[14px] text-ink-soft">
               Los construimos con n8n, modelos de OpenAI y WhatsApp, en servidores propios. Tú no tienes que aprender nada de eso.
             </p>

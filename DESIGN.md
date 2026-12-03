@@ -168,12 +168,13 @@ A single centred container (max 76rem) with a 16px gutter on phones and 32px fro
 
 ## Elevation & Depth
 
-Mostly flat. Depth comes from paper cards sitting on the cool ground, and from a single soft ink-tinted drop shadow under elements that hold a conversation or an action. Figures carry their own modelled light and self-shadow from the render and float with no ground shadow.
+Mostly flat. Depth comes from paper cards sitting on the cool ground, and from a single soft ink-tinted drop shadow under elements that hold a conversation or an action. Figures carry their own modelled light and self-shadow from the render; a floating figure also casts a soft floor shadow a little below it, so it reads as hovering, not standing.
 
 ### Shadow Vocabulary
 - **Hire glow** (`0 12px 24px -10px oklch(0.53 0.2 30 / 0.6)`): under the hero hire button; the form submit uses `0 10px 20px -8px` at 0.55.
 - **Chat lift** (`0 18px 40px -18px oklch(0.2 0.02 265 / 0.35)`): the sample chat card.
 - **Form lift** (`0 24px 60px -30px oklch(0.2 0.02 265 / 0.4)`): the contact form card.
+- **Floor shadow** (radial ellipse, 4.5:1, ink at 0.42 fading to 0.16, 3px blur): under every floating figure, placed from `feet.json` (where `plush.py` measured each figure's base) and dropped a few percent below it. It shrinks to 80% and fades to 55% as the figure rises, on the same clock as the float.
 
 ### Named Rules
 **The Soft Ink Shadow Rule.** Shadows are diffuse, negative-spread, and tinted with ink or tomato, never grey and never hard-offset.
@@ -209,9 +210,12 @@ Round and soft. Actions and chips are full pills; containers use large radii (28
 - **Style:** sticky 64px bar on ground at 90% with blur and a ground-deep hairline; AXG25 wordmark set in display; links 15px medium soft ink, ink on hover, hidden below md; ink pill CTA always visible.
 
 ### Worker Figure (signature)
-A transparent 480 by 480 WebP per worker in `public/workers/` (`<id>.webp`, plus `tuyo.webp`) and one group shot, `hero.webp`, all rendered in Blender Cycles by `scripts/characters/plush.py` and packed by `scripts/characters/pack.cjs`. The portraits share one camera and one crop, so they keep a common scale and can overlap freely. Bodies carry particle fur (short dense pile, darker at the root, bare only right under the eyes); hair, brows, caps and mustaches are shorter felt; eyes, glasses, headset band and pencil are glossy. Studio light: a big soft key from the upper left, a warm rim behind. Faces stay minimal, like a toy: two black bead eyes and at most brows, a wink or closed lids, no mouth. Personality comes from that and one wearable: Mafe (sun ball, lashes, brown felt hair with a bun and tomato scrunchie), Jhon (tomato block, wink, blue felt baseball cap with the visor turned a little to the side), Fernando (cobalt pill, round glasses, white brows and mustache), Yuli (mint ball, brown curls, headset with boom mic, one raised brow), Manuela (lilac pear, sleepy closed eyes, black French beret, beauty mark), Jairo (tangerine pill, white brows, brown handlebar mustache, pencil). No two share a shape-colour-wearable combination; a new worker gets a new one, rendered with the same script. The custom worker is an unpainted white plush block with a glossy cobalt plus (never red: a red plus on white is the Red Cross emblem). Portraits float with a 5s drift (4% rise, 1.5° tilt) on staggered delays; the group shot only lifts (1.5%, 8s), never tilts.
+A transparent 480 by 480 WebP per worker in `public/workers/` (`<id>.webp`, plus `tuyo.webp`) and one group shot, `hero.webp`, all rendered in Blender Cycles by `scripts/characters/plush.py` and packed by `scripts/characters/pack.cjs`. The portraits share one camera and one crop, so they keep a common scale and can overlap freely. Bodies carry particle fur (short dense pile, darker at the root, bare only right under the eyes); hair, brows, caps and mustaches are shorter felt; eyes, glasses, headset band and pencil are glossy. Studio light: a big soft key from the upper left, a warm rim behind. Faces stay minimal, like a toy: two black bead eyes and at most brows, a wink or closed lids, no mouth. Personality comes from that and one wearable: Mafe (sun ball, lashes, brown felt hair with a bun and tomato scrunchie), Jhon (tomato block, wink, blue felt baseball cap with the visor turned a little to the side), Fernando (cobalt pill, round glasses, white brows and mustache), Yuli (mint ball, brown curls, headset with boom mic, one raised brow), Manuela (lilac pear, sleepy closed eyes, black French beret, beauty mark), Jairo (tangerine pill, white brows, brown handlebar mustache, pencil). No two share a shape-colour-wearable combination; a new worker gets a new one, rendered with the same script. The custom worker ("Tuyo") is a dark grey plush block (`#666a78` fur) with plain bead eyes and a sun-yellow beveled plus standing on top of its head, so it stands out on the light ground (never a red plus: on a light block it reads as the Red Cross emblem). Portraits float with a 5s drift (4% rise, 1.5° tilt) on staggered delays; the group shot only lifts (1.5%, 8s), never tilts. Yuli is the favicon: `pack.cjs` trims her portrait to `src/app/icon.png` (192px, transparent) and `apple-icon.png` (180px, on the ground colour, since iOS fills transparency with black).
 
 Tabs show each figure with its name; the selected one hops forward (translateY -14px, scale 1.06, 520ms spring) with a short ink underline bar. The panel below takes the worker colour at full strength and holds name, role, trait, check list and an ink "Quiero a ..." button, beside a paper chat card whose worker bubbles take the colour at 35% and customer bubbles take ground-deep. Reduced motion removes the drift and the hop.
+
+### Motion
+One authored moment, then quiet: on load the headline rises out of a 10px blur line by line (800ms, 140ms apart), the lead and CTA follow, and the cast drops in from above (1.1s) while its floor shadows grow under it. After that, motion only answers attention: the sample chat replays when first seen and on every tab change (customer message, then three bouncing dots in the worker's colour for 0.8s, then the reply springs up from its tail); the night log writes itself line by line (clip-path wipe, 380ms apart); the four steps rise in a 90ms stagger. All of these are armed only after hydration and fire once, on 30% visibility, so a page without JS shows everything. Every button presses to 0.97 on active. Reduced motion: no float, blur, hop or dots; the arrival is a 400ms fade, chat messages fade in order, log lines fade in order, steps simply fade.
 
 ## Do's and Don'ts
 
@@ -221,7 +225,7 @@ Tabs show each figure with its name; the selected one hops forward (translateY -
 - **Do** let a cast colour own a whole region (worker panel, hours band) and mix it into paper only for small surfaces (35% bubble) rather than adding new hues.
 - **Do** use the spring easing only for a figure physically stepping forward; UI chrome uses the 200ms lift.
 - **Do** label every sample chat or demo as illustrative.
-- **Do** honour reduced motion: no drift, no hop.
+- **Do** honour reduced motion: no drift, no hop, no blur; sequences that carry meaning still fade in, in order.
 
 ### Don't:
 - **Don't** use dark glowing gradients or an AI-dashboard look; the ground stays cool off-white.

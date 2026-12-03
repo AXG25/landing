@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T06:01:34.138312+00:00",
+  "generatedAt": "2026-12-03T16:28:40.408683+00:00",
   "title": "Design System: AXG25",
   "extensions": {
     "colorMeta": {
@@ -243,9 +243,9 @@
         "purpose": "Contact form card."
       },
       {
-        "name": "figure-ground",
-        "value": "ellipse fill oklch(0.2 0.02 265 / 0.12)",
-        "purpose": "Flat ground shadow drawn inside each figure SVG."
+        "name": "floor",
+        "value": "radial ellipse 4.5:1, oklch(0.2 0.02 265 / 0.42) to 0.16, blur 3px",
+        "purpose": "Floor shadow under each floating figure, placed from feet.json; shrinks and fades as the figure rises."
       }
     ],
     "motion": [
@@ -273,6 +273,26 @@
         "name": "drift",
         "value": "8s ease-in-out infinite: translateY(-1.5%) at 50%",
         "purpose": "The hero group shot lifts without tilting; off under reduced motion."
+      },
+      {
+        "name": "arrive",
+        "value": "800ms ease-out: from translateY(0.35em) blur(10px), lines 140ms apart; cast 1.1s from translateY(-7%) scale(0.97)",
+        "purpose": "The one load moment: hero headline, lead, CTA and cast."
+      },
+      {
+        "name": "chat-replay",
+        "value": "typing dots 0.8s then bubble-in 420ms per reply",
+        "purpose": "Sample chat replays on first view and each tab change."
+      },
+      {
+        "name": "log-line",
+        "value": "clip-path wipe 600ms, 380ms apart",
+        "purpose": "Night log writes itself once seen."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) on active",
+        "purpose": "Every button."
       }
     ],
     "breakpoints": [
@@ -340,7 +360,7 @@
     {
       "name": "Worker Figure",
       "kind": "custom",
-      "description": "Signature plush toy: a limbless fuzzy body in a cast colour, glossy bead eyes, one wearable (ponytail, cap, glasses, headset, beret, mustache). Real particle fur, rendered offline in Blender Cycles (scripts/characters/plush.py, packed by pack.cjs) to transparent 480x480 WebP portraits plus one group shot (hero.webp); portraits float with a slow drift.",
+      "description": "Signature plush toy: a limbless fuzzy body in a cast colour, glossy bead eyes, one wearable (ponytail, cap, glasses, headset, beret, mustache). Real particle fur, rendered offline in Blender Cycles (scripts/characters/plush.py, packed by pack.cjs) to transparent 480x480 WebP portraits plus one group shot (hero.webp); portraits float with a slow drift over a soft floor shadow. The custom worker is a dark grey block with a sun-yellow plus on top. Yuli is the favicon.",
       "html": "<img class=\"ds-figure\" src=\"/workers/mafe.webp\" width=\"480\" height=\"480\" alt=\"Mafe, recepcionista\">",
       "css": ".ds-figure{display:block;width:180px;height:auto;animation:ds-bob 5s ease-in-out infinite}@keyframes ds-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4%) rotate(-1.5deg)}}@media (prefers-reduced-motion:reduce){.ds-figure{animation:none}}"
     }
@@ -383,7 +403,7 @@
       "**Do** let a cast colour own a whole region (worker panel, hours band) and mix it into paper only for small surfaces (35% bubble) rather than adding new hues.",
       "**Do** use the spring easing only for a figure physically stepping forward; UI chrome uses the 200ms lift.",
       "**Do** label every sample chat or demo as illustrative.",
-      "**Do** honour reduced motion: no drift, no hop."
+      "**Do** honour reduced motion: no drift, no hop, no blur; sequences that carry meaning still fade in, in order."
     ],
     "donts": [
       "**Don't** use dark glowing gradients or an AI-dashboard look; the ground stays cool off-white.",

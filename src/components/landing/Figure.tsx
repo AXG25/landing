@@ -1,19 +1,26 @@
 import type { Worker } from "./workers";
+import feet from "./feet.json";
+
+type Foot = [number, number, number];
+const FEET = feet as unknown as Record<string, Foot>;
 
 // Plush renders from scripts/characters (480×480 crop, transparent, shared camera so scale matches).
-export default function Figure({ w, blank, float, delay = 0, className = "", title }: { w?: Worker; blank?: boolean; float?: boolean; delay?: number; className?: string; title?: string }) {
-  const src = blank ? "/workers/tuyo.webp" : `/workers/${w!.id}.webp`;
+// A floating figure casts a floor shadow where plush.py measured its base; the shadow shrinks as it rises.
+export default function Figure({ w, blank, float, delay = 0, title }: { w?: Worker; blank?: boolean; float?: boolean; delay?: number; title?: string }) {
+  const id = blank ? "tuyo" : w!.id;
+  const [x, y, width] = FEET[id];
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt={title ?? ""}
-      width={480}
-      height={480}
-      decoding="async"
-      draggable={false}
-      className={`block h-auto w-full select-none ${float ? "bob" : ""} ${className}`}
-      style={float ? ({ "--d": `${-delay}s` } as React.CSSProperties) : undefined}
-    />
+    <span className="relative block" style={float ? ({ "--d": `${-delay}s` } as React.CSSProperties) : undefined}>
+      {float && <span aria-hidden className="floor floor-bob" style={{ left: `${x}%`, top: `${y + 8}%`, width: `${width * 0.85}%` }} />}
+      <img
+        src={`/workers/${id}.webp`}
+        alt={title ?? ""}
+        width={480}
+        height={480}
+        decoding="async"
+        draggable={false}
+        className={`relative block h-auto w-full select-none ${float ? "bob" : ""}`}
+      />
+    </span>
   );
 }
