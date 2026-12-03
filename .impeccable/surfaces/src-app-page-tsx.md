@@ -17,10 +17,10 @@ OWN-WORLD: A cast of original plush toys: limbless fuzzy bodies (ball, rounded b
 
 STORY: The owner meets the team, sees each worker's job and a sample chat, understands they work 24/7, sees a blank "yours" character promising any custom worker, learns how hiring works, and writes on WhatsApp.
 
-FIRST VIEWPORT: Headline, one line, then tomato primary CTA "Contratar un helper" (WhatsApp) under it at left; the whole cast as one studio group shot (three behind, three in front), large: beside the copy from lg up, under the CTA on phones. A bottom WhatsApp bar appears only once the hero CTA scrolls away.
+FIRST VIEWPORT: Headline, one line, then tomato primary CTA "Contratar un helper" (WhatsApp) under it at left; the whole cast as one studio group shot (three behind, three in front), layered per figure, large: beside the copy from lg up, under the CTA on phones. A bottom WhatsApp bar appears only once the hero CTA scrolls away.
 
 FORM: seed: seed:c35c555f7598edea — the dealt hand (turnero, then comanda) was overridden by the owner, whose words pin the world: "es mejor que sean como los dots de gpt no? que son como figuritas con personalidades y asi es mas facil que cualquier cliente no se sienta excluido"
 
-SIGNATURE: the plush cast floats over soft floor shadows that shrink as each figure rises (the group shot only lifts; portraits each on their own beat). The hero arrives once (headline out of blur, cast dropping in); picking a worker makes it hop forward and replays its sample chat with a typing indicator; the night log writes itself line by line. Reduced motion: no float, hop, blur or dots; sequences fade in order.
+SIGNATURE: the plush cast floats over soft floor shadows that shrink as each figure rises (every figure, the hero's six included, on its own uneven beat). The hero arrives once (headline out of blur, cast dropping in); picking a worker makes it hop forward and replays its sample chat with a typing indicator; the night log writes itself line by line. Reduced motion: no float, hop, blur or dots; sequences fade in order.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

@@ -104,21 +104,6 @@ textarea {
   animation-delay: var(--d, 0s);
 }
 
-/* the group shot only lifts, no tilt: a whole photo rocking reads as a glitch */
-@keyframes drift {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-1.5%);
-  }
-}
-
-.drift {
-  animation: drift 8s ease-in-out infinite;
-}
-
 /* the floor shadow: dark under the figure, smaller and fainter as it rises */
 .floor {
   position: absolute;
@@ -142,35 +127,14 @@ textarea {
   }
 }
 
-@keyframes floor-drift {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(0.9);
-    opacity: 0.75;
-  }
-}
-
-/* grows in as the cast arrives, then follows the group's drift */
-@keyframes floor-in {
-  from {
-    transform: scale(0.4);
-    opacity: 0;
-  }
-}
-
 .floor-bob {
   animation: floor-bob 5s ease-in-out infinite;
   animation-delay: var(--d, 0s);
 }
 
-.floor-drift {
-  animation:
-    floor-in 1100ms var(--ease-out) 150ms both,
-    floor-drift 8s ease-in-out 1250ms infinite;
+/* the hero's shadows fade in under the cast as it arrives */
+.cast-floor {
+  animation: fade-in 900ms var(--ease-out) 450ms both;
 }
 
 /* the hero's arrival, the page's one authored moment: copy focuses in line by line, the cast settles from above */
@@ -325,9 +289,7 @@ textarea {
 /* reduced motion: nothing moves or blurs; sequences that carry meaning still fade in, in order */
 @media (prefers-reduced-motion: reduce) {
   .bob,
-  .drift,
   .floor-bob,
-  .floor-drift,
   .typing i {
     animation: none;
   }

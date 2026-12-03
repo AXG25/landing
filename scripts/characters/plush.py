@@ -4,7 +4,7 @@ Needs Blender as a Python module (Python 3.11):
     python3.11 -m venv .bvenv && .bvenv/bin/pip install bpy
 Run:
     .bvenv/bin/python scripts/characters/plush.py <out-dir> [name ...] [--samples N] [--size PX] [--feet-only]
-Names: mafe jhon fernando yuli manuela jairo tuyo (portraits), hero (the group shot).
+Names: mafe jhon fernando yuli manuela jairo tuyo (portraits), hero (the group shot), cast (the group shot, one layer per figure).
 Writes transparent PNGs plus <name>.feet.json (where each figure meets the floor, for the page's CSS
 shadows; --feet-only skips the render); scripts/characters/pack.cjs turns them into the site's assets.
 Blender axes: Z up, the camera looks along +Y, so a character's face points to -Y.
@@ -552,18 +552,32 @@ HERO = [("mafe", (-2.15, 0.7, 1.75), 18), ("fernando", (0.05, 1.0, 1.6), 0), ("m
         ("yuli", (-2.2, -0.5, 0.0), 14), ("jhon", (0.0, -0.9, -0.15), -4), ("jairo", (2.3, -0.45, 0.05), -14)]
 
 
-def hero(out, size, samples):
+def hero_scene(size, samples):
     reset(size, size, samples)
     DETAIL["hair"] = 0.45
-    for n, loc, turn in HERO:
-        place(n, loc, turn)
+    roots = [place(n, loc, turn) for n, loc, turn in HERO]
     target = Vector((0.05, 0, 1.8))
     studio(target, 1.5)
     camera((0.1, -13.5, 2.8), target, 56)
+    return roots
+
+
+def hero(out, size, samples):
+    hero_scene(size, samples)
     render(f"{out}/hero.png")
 
 
-SHOTS = {"hero": hero}
+# the hero group as one transparent layer per figure (same camera and light), so the site can float each on its own beat
+def cast(out, size, samples):
+    roots = hero_scene(size, samples)
+    for root in roots:
+        for r in roots:
+            for o in [r, *r.children_recursive]:
+                o.hide_render = r is not root
+        render(f"{out}/cast-{root.name}.png")
+
+
+SHOTS = {"hero": hero, "cast": cast}
 
 
 def feet():

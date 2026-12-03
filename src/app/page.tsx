@@ -34,6 +34,10 @@ const NIGHT = [
   ["06:02", "Mafe", "confirmó las citas del día para el equipo"],
 ];
 
+// seconds into the 5s float where each hero figure starts: uneven, so no two neighbours rise together
+const BEAT: Record<string, number> = { mafe: 0.4, fernando: 2.9, manuela: 1.6, yuli: 3.7, jhon: 1.1, jairo: 4.4 };
+const beat = (n: string) => ({ "--d": `${-BEAT[n]}s` }) as React.CSSProperties;
+
 const CUSTOM = ["Cobrar a quien está atrasado", "Responder reseñas", "Enviar cotizaciones", "Hacer seguimiento a clientes", "Confirmar entregas"];
 
 export default function Home() {
@@ -95,22 +99,33 @@ export default function Home() {
             </div>
           </div>
 
-            {/* the whole cast in one studio render (scripts/characters/plush.py → hero), beside the copy from lg up;
-                the front row's floor shadows (measured by plush.py) stay put while the group floats */}
+            {/* the cast's group shot, one layer per figure (scripts/characters/plush.py → cast), each floating on its own beat;
+                the front row's floor shadows (measured by plush.py) stay on the floor and breathe with their figure */}
             <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
-              {Object.entries(feet.hero).map(([n, [x, y, width]]) => (
-                <span key={n} aria-hidden className="floor floor-drift" style={{ left: `${x}%`, top: `${y + 6.5}%`, width: `${width * 0.85}%` }} />
-              ))}
-              <div className="arrive-cast relative">
-                <img
-                  src="/workers/hero.webp"
-                  width={feet.heroSize[0]}
-                  height={feet.heroSize[1]}
-                  fetchPriority="high"
-                  draggable={false}
-                  className="drift block h-auto w-full select-none"
-                  alt={`El equipo: ${WORKERS.map((x) => `${x.name}, ${x.role.toLowerCase()}`).join("; ")}.`}
-                />
+              <div aria-hidden className="cast-floor absolute inset-0">
+                {Object.entries(feet.hero).map(([n, [x, y, width]]) => (
+                  <span key={n} className="floor floor-bob" style={{ left: `${x}%`, top: `${y + 6.5}%`, width: `${width * 0.85}%`, ...beat(n) }} />
+                ))}
+              </div>
+              <div
+                role="img"
+                aria-label={`El equipo: ${WORKERS.map((x) => `${x.name}, ${x.role.toLowerCase()}`).join("; ")}.`}
+                className="arrive-cast relative"
+                style={{ aspectRatio: `${feet.heroSize[0]} / ${feet.heroSize[1]}` }}
+              >
+                {Object.entries(feet.cast).map(([n, [left, top, width, w, h]]) => (
+                  <img
+                    key={n}
+                    src={`/workers/cast-${n}.webp`}
+                    alt=""
+                    width={w}
+                    height={h}
+                    fetchPriority="high"
+                    draggable={false}
+                    className="bob absolute h-auto select-none"
+                    style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, ...beat(n) }}
+                  />
+                ))}
               </div>
             </div>
           </div>

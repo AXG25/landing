@@ -1,7 +1,7 @@
 // Turns plush.py's renders into the site's assets.
 // Usage: node scripts/characters/pack.cjs <render-dir>
 // - public/workers/<name>.webp: portraits sharing one square crop (the union of their bounds), so scale matches
-// - public/workers/hero.webp: the group shot, trimmed to its bounds
+// - public/workers/cast-<name>.webp: the group shot, one trimmed layer per figure, placed by feet.json "cast"
 // - src/components/landing/feet.json: where each figure meets the floor, in % of its image, for the CSS shadows
 // - src/app/icon.png + apple-icon.png: the favicon, Yuli
 const fs = require("fs");
@@ -12,6 +12,7 @@ const SRC = process.argv[2];
 const ROOT = path.resolve(__dirname, "../..");
 const OUT = path.join(ROOT, "public/workers");
 const PORTRAITS = ["mafe", "jhon", "fernando", "yuli", "manuela", "jairo", "tuyo"];
+const CAST = ["mafe", "fernando", "manuela", "yuli", "jhon", "jairo"]; // back row first, so the front row stacks on top
 const HERO_FRONT = ["yuli", "jhon", "jairo"]; // the back row's floor sits behind the front row
 const GROUND = "#f3f5f8"; // --ground
 
@@ -53,16 +54,29 @@ const toBox = ([x, y, w], W, H, box) => [((x * W - box.left) / box.width) * 100,
     feet[n] = toBox(feetOf(n)[n], u.w, u.h, crop);
   }
 
-  const h = await bounds(path.join(SRC, "hero.png"));
+  // hero: the group shot as one layer per figure (plush.py cast), placed in the box their union fills at 1200px wide
+  const lb = await Promise.all(CAST.map((n) => bounds(path.join(SRC, `cast-${n}.png`))));
+  const h = lb.reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1), w: b.w, h: b.h }));
   const pad = 16;
   const box = { left: Math.max(0, h.x0 - pad), top: Math.max(0, h.y0 - pad) };
   box.width = Math.min(h.w - box.left, h.x1 - h.x0 + 2 * pad);
   box.height = Math.min(h.h - box.top, h.y1 - h.y0 + 2 * pad);
-  await webp(sharp(path.join(SRC, "hero.png")).extract(box).resize({ width: 1200, kernel: "lanczos3" }), path.join(OUT, "hero.webp"));
-  const hf = feetOf("hero");
+  const k = 1200 / box.width;
+  feet.cast = {};
+  for (const [i, n] of CAST.entries()) {
+    const b = lb[i];
+    const ext = { left: Math.max(0, b.x0 - 4), top: Math.max(0, b.y0 - 4) };
+    ext.width = Math.min(b.w - ext.left, b.x1 - b.x0 + 9);
+    ext.height = Math.min(b.h - ext.top, b.y1 - b.y0 + 9);
+    const [pw, ph] = [Math.round(ext.width * k), Math.round(ext.height * k)];
+    await webp(sharp(path.join(SRC, `cast-${n}.png`)).extract(ext).resize(pw, ph, { kernel: "lanczos3" }), path.join(OUT, `cast-${n}.webp`));
+    // [left, top, width] in % of the box, then the layer's pixel size
+    feet.cast[n] = [((ext.left - box.left) / box.width) * 100, ((ext.top - box.top) / box.height) * 100, (ext.width / box.width) * 100].map((v) => +v.toFixed(2)).concat(pw, ph);
+  }
+  const hf = feetOf("cast-mafe");
   for (const n of HERO_FRONT) feet.hero[n] = toBox(hf[n], h.w, h.h, box);
-  const meta = await sharp(path.join(OUT, "hero.webp")).metadata();
-  feet.heroSize = [meta.width, meta.height];
+  feet.heroSize = [1200, Math.round(box.height * k)];
+  const meta = { width: 1200, height: feet.heroSize[1] };
   fs.writeFileSync(path.join(ROOT, "src/components/landing/feet.json"), JSON.stringify(feet, null, 2) + "\n");
 
   // favicon: Yuli trimmed to her own bounds, square, a little margin
