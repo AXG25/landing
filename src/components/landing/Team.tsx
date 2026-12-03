@@ -14,7 +14,7 @@ export default function Team() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Elige un trabajador" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-2 pt-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:px-0">
+      <div role="tablist" aria-label="Elige un helper" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-2 pt-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:px-0">
         {WORKERS.map((x, i) => (
           <button
             key={x.id}
@@ -62,7 +62,7 @@ export default function Team() {
             ))}
           </ul>
           <a
-            href={whatsappLink(`Hola, me interesa un trabajador como ${w.name} (${w.role.toLowerCase()}) para mi negocio.`)}
+            href={whatsappLink(`Hola, me interesa un helper como ${w.name} (${w.role.toLowerCase()}) para mi negocio.`)}
             target="_blank"
             rel="noopener"
             className={`mt-8 inline-flex items-center gap-2.5 rounded-full px-5 py-3 ${onDark ? "bg-paper text-ink" : "bg-ink text-paper"} text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0`}

@@ -17,7 +17,7 @@ OWN-WORLD: A cast of original plush toys: limbless fuzzy bodies (ball, rounded b
 
 STORY: The owner meets the team, sees each worker's job and a sample chat, understands they work 24/7, sees a blank "yours" character promising any custom worker, learns how hiring works, and writes on WhatsApp.
 
-FIRST VIEWPORT: Headline, one line, then tomato primary CTA "Contratar un trabajador" (WhatsApp) under it at left; the whole cast as one studio group shot (three behind, three in front), large: beside the copy from lg up, under the CTA on phones. A bottom WhatsApp bar appears only once the hero CTA scrolls away.
+FIRST VIEWPORT: Headline, one line, then tomato primary CTA "Contratar un helper" (WhatsApp) under it at left; the whole cast as one studio group shot (three behind, three in front), large: beside the copy from lg up, under the CTA on phones. A bottom WhatsApp bar appears only once the hero CTA scrolls away.
 
 FORM: seed: seed:c35c555f7598edea — the dealt hand (turnero, then comanda) was overridden by the owner, whose words pin the world: "es mejor que sean como los dots de gpt no? que son como figuritas con personalidades y asi es mas facil que cualquier cliente no se sienta excluido"
 

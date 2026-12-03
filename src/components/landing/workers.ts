@@ -27,7 +27,7 @@ export const WORKERS: Worker[] = [
   {
     id: "jhon",
     name: "Jhon",
-    role: "Toma pedidos",
+    role: "Pedidos",
     short: "Pedidos",
     color: "var(--tomato)",
     trait: "Le dice “vecino” a todo el mundo.",
@@ -53,7 +53,7 @@ export const WORKERS: Worker[] = [
   {
     id: "yuli",
     name: "Yuli",
-    role: "Contesta llamadas",
+    role: "Telefonista",
     short: "Llamadas",
     color: "var(--mint)",
     trait: "Contesta al primer timbre, también a las 3 a. m.",
@@ -66,7 +66,7 @@ export const WORKERS: Worker[] = [
   {
     id: "manuela",
     name: "Manuela",
-    role: "Administra tu tienda online",
+    role: "Tendera",
     short: "Tienda online",
     color: "var(--lilac)",
     trait: "Tiene la tienda al día, hasta de madrugada.",
@@ -79,7 +79,7 @@ export const WORKERS: Worker[] = [
   {
     id: "jairo",
     name: "Jairo",
-    role: "Controla tu inventario",
+    role: "Bodeguero",
     short: "Inventario",
     color: "var(--tangerine)",
     trait: "Cuenta las cajas dos veces antes de avisar.",

@@ -18,9 +18,9 @@ const martian = Martian_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AXG25 — Trabajadores virtuales para tu negocio",
+  title: "AXG25 — Helpers con IA para tu negocio",
   description:
-    "Trabajadores virtuales con IA que agendan citas, toman pedidos, contestan llamadas, resuelven dudas y administran tu tienda e inventario, 24/7. Te armamos el que tu negocio necesite.",
+    "Helpers: asistentes con IA que agendan citas, toman pedidos, contestan llamadas, resuelven dudas y administran tu tienda e inventario, 24/7. Te armamos el que tu negocio necesite.",
   keywords: ["agentes de IA", "WhatsApp", "agendar citas", "pedidos", "automatización", "Colombia"],
 };
 

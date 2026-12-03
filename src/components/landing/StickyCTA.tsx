@@ -21,14 +21,14 @@ export default function StickyCTA() {
       aria-hidden={!show}
     >
       <a
-        href={whatsappLink("Hola, quiero contratar un trabajador virtual para mi negocio.")}
+        href={whatsappLink("Hola, quiero contratar un helper para mi negocio.")}
         target="_blank"
         rel="noopener"
         tabIndex={show ? 0 : -1}
         className="flex items-center justify-center gap-2.5 rounded-full bg-tomato-deep py-3.5 text-[16px] font-bold text-paper"
       >
         <WhatsAppIcon />
-        Contratar un trabajador
+        Contratar un helper
       </a>
     </div>
   );

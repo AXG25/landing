@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T05:50:47.635832+00:00",
+  "generatedAt": "2026-12-03T06:01:34.138312+00:00",
   "title": "Design System: AXG25",
   "extensions": {
     "colorMeta": {
@@ -296,7 +296,7 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The WhatsApp hire action; the only tomato fill on the page.",
-      "html": "<a class=\"ds-btn-hire\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z\"/></svg>Contratar un trabajador</a>",
+      "html": "<a class=\"ds-btn-hire\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z\"/></svg>Contratar un helper</a>",
       "css": ".ds-btn-hire{display:inline-flex;align-items:center;gap:12px;border-radius:9999px;background:var(--tomato-deep,oklch(0.53 0.2 30));color:var(--paper,oklch(0.995 0.002 250));padding:16px 28px;font:700 17px Archivo,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 24px -10px oklch(0.53 0.2 30/0.6);transition:transform 200ms,background-color 200ms}.ds-btn-hire:hover{transform:translateY(-2px);background:oklch(0.46 0.19 30)}.ds-btn-hire:active{transform:none}.ds-btn-hire:focus-visible{outline:3px solid var(--cobalt,oklch(0.52 0.19 262));outline-offset:3px}"
     },
     {
@@ -320,7 +320,7 @@
       "kind": "chip",
       "refersTo": "chip-choice",
       "description": "Radio chip for picking a worker role; selected fills ink.",
-      "html": "<span class=\"ds-chip\">Recepcionista</span> <span class=\"ds-chip ds-chip-on\">Toma pedidos</span>",
+      "html": "<span class=\"ds-chip\">Recepcionista</span> <span class=\"ds-chip ds-chip-on\">Pedidos</span>",
       "css": ".ds-chip{display:inline-block;border:2px solid var(--ground-deep,oklch(0.93 0.008 250));border-radius:9999px;padding:6px 14px;font:400 14px Archivo,system-ui,sans-serif;color:var(--ink,oklch(0.2 0.02 265));transition:border-color 150ms}.ds-chip:hover{border-color:var(--ink-soft,oklch(0.42 0.02 265))}.ds-chip-on{background:var(--ink,oklch(0.2 0.02 265));border-color:var(--ink,oklch(0.2 0.02 265));color:var(--paper,oklch(0.995 0.002 250))}"
     },
     {

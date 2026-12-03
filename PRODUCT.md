@@ -13,7 +13,7 @@ Owners and managers of small businesses, first of all local service businesses: 
 AXG25 is an automation agency: it builds and runs virtual workers (AI agents) for small businesses. The landing page exists to get the owner to start a WhatsApp conversation to book a call. Success is a qualified WhatsApp message.
 
 ## Positioning
-AXG25 sells virtual workers: AI agents that work 24/7, each built to the job the business needs (any process can be automated on request), set up and maintained by the agency so the owner never has to learn the software. Owner's words (2026-12-02): "puedo automatizar lo que sea que el cliente necesite, le puedo hacer el trabajador virtual que necesite".
+AXG25 sells virtual workers, called **helpers** on the page ("un helper", "los helpers"; owner's choice, 2026-12-03): AI agents that work 24/7, each built to the job the business needs (any process can be automated on request), set up and maintained by the agency so the owner never has to learn the software. Owner's words (2026-12-02): "puedo automatizar lo que sea que el cliente necesite, le puedo hacer el trabajador virtual que necesite".
 
 ## Operating Context
 Leads arrive through the contact form, which opens WhatsApp with a prefilled message (name, business, biggest time/money loss). Automations are built with n8n, OpenAI models, and Evolution API (WhatsApp), hosted on the agency's own VPS.

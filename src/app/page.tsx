@@ -71,18 +71,18 @@ export default function Home() {
             </h1>
             <div className="mt-6 flex flex-col gap-8">
               <p className="max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]">
-                Trabajadores virtuales con IA que se encargan de lo repetitivo para que tú y tu gente se dediquen a atender bien. Y si necesitas uno que no está aquí, te lo armamos.
+                Helpers: asistentes con IA que se encargan de lo repetitivo para que tú y tu gente se dediquen a atender bien. Y si necesitas uno que no está aquí, te lo armamos.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   id="cta-hero"
-                  href={whatsappLink("Hola, quiero contratar un trabajador virtual para mi negocio.")}
+                  href={whatsappLink("Hola, quiero contratar un helper para mi negocio.")}
                   target="_blank"
                   rel="noopener"
                   className="inline-flex items-center gap-3 rounded-full bg-tomato-deep px-7 py-4 text-[17px] font-bold text-paper shadow-[0_12px_24px_-10px_oklch(0.53_0.2_30/0.6)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[oklch(0.46_0.19_30)]"
                 >
                   <WhatsAppIcon />
-                  Contratar un trabajador
+                  Contratar un helper
                 </a>
                 <a href="#equipo" className="text-[16px] font-semibold underline decoration-2 underline-offset-[6px] decoration-ink/30 transition-colors hover:decoration-ink">
                   Conoce al equipo
@@ -159,12 +159,12 @@ export default function Home() {
         <section id="a-tu-medida" className="pt-24 sm:pt-36">
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20`}>
             <div className="mx-auto w-48 sm:w-64 lg:w-full">
-              <Figure blank float title="Tu trabajador a la medida" />
+              <Figure blank float title="Tu helper a la medida" />
             </div>
             <div>
               <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">¿Y el tuyo?</h2>
               <p className="mt-4 max-w-[46ch] text-[1.1rem] leading-relaxed text-ink-soft">
-                Si en tu negocio hay una tarea que se repite, se la podemos dar a un trabajador virtual. Nos cuentas qué hace falta y lo armamos a la medida.
+                Si en tu negocio hay una tarea que se repite, se la podemos dar a un helper. Nos cuentas qué hace falta y lo armamos a la medida.
               </p>
               <ul className="mt-7 flex flex-wrap gap-2.5">
                 {CUSTOM.map((c) => (
@@ -174,7 +174,7 @@ export default function Home() {
                 ))}
                 <li>
                   <a
-                    href={whatsappLink("Hola, necesito un trabajador virtual a la medida para mi negocio.")}
+                    href={whatsappLink("Hola, necesito un helper a la medida para mi negocio.")}
                     target="_blank"
                     rel="noopener"
                     className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5"
@@ -253,7 +253,7 @@ export default function Home() {
       <footer className="border-t border-ground-deep pb-28 pt-10 md:pb-10">
         <div className={`${wrap} flex flex-col gap-3 text-[14px] text-ink-soft sm:flex-row sm:items-center sm:justify-between`}>
           <p>
-            <span className="display text-[1.2rem] text-ink">AXG25</span> · Trabajadores virtuales con IA · © 2026
+            <span className="display text-[1.2rem] text-ink">AXG25</span> · Helpers con IA · © 2026
           </p>
           <a href={whatsappLink()} target="_blank" rel="noopener" className="font-semibold text-ink hover:underline underline-offset-4">
             WhatsApp {WHATSAPP_DISPLAY}

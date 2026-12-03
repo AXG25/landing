@@ -23,7 +23,7 @@ export default function ContactForm() {
 
 *Nombre:* ${form.name}
 *Negocio:* ${form.business}
-*Trabajador que me interesa:* ${form.role || "No sé todavía"}
+*Helper que me interesa:* ${form.role || "No sé todavía"}
 *Lo que más tiempo me quita:* ${form.need}`;
     window.open(whatsappLink(msg), "_blank", "noopener");
   };
@@ -42,7 +42,7 @@ export default function ContactForm() {
       </div>
 
       <fieldset className="mt-6">
-        <legend className={label}>¿Qué trabajador te sirve? <span className="font-normal text-ink-soft">(opcional)</span></legend>
+        <legend className={label}>¿Qué helper te sirve? <span className="font-normal text-ink-soft">(opcional)</span></legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {ROLES.map((r) => (
             <label key={r} className="cursor-pointer">
