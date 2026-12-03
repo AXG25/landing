@@ -25,10 +25,10 @@ const STEPS = [
 ];
 
 const NIGHT = [
-  ["23:48", "Jhon Fredy", "tomó un pedido para mañana temprano"],
+  ["23:48", "Jhon", "tomó un pedido para mañana temprano"],
   ["01:15", "Manuela", "le respondió a un comprador por su envío"],
   ["03:12", "Yuli", "contestó una llamada y agendó una valoración"],
-  ["05:30", "Don Jairo", "avisó que el arroz alcanza hasta el jueves"],
+  ["05:30", "Jairo", "avisó que el arroz alcanza hasta el jueves"],
   ["06:02", "Mafe", "confirmó las citas del día para el equipo"],
 ];
 

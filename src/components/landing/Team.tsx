@@ -10,7 +10,7 @@ export default function Team() {
   const [active, setActive] = useState(0);
   const w = WORKERS[active];
   // cobalt is too dark for ink text
-  const onDark = w.id === "hernando";
+  const onDark = w.id === "fernando";
 
   return (
     <div>

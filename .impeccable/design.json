@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T01:13:02.191777+00:00",
+  "generatedAt": "2026-12-03T05:50:47.635832+00:00",
   "title": "Design System: AXG25",
   "extensions": {
     "colorMeta": {
@@ -81,7 +81,7 @@
       },
       "tomato": {
         "role": "secondary",
-        "displayName": "Tomato (Jhon Fredy)",
+        "displayName": "Tomato (Jhon)",
         "canonical": "oklch(0.62 0.21 30)",
         "tonalRamp": [
           "oklch(0.15 0.084 30)",
@@ -141,7 +141,7 @@
       },
       "cobalt": {
         "role": "secondary",
-        "displayName": "Cobalt (Don Hernando)",
+        "displayName": "Cobalt (Fernando)",
         "canonical": "oklch(0.52 0.19 262)",
         "tonalRamp": [
           "oklch(0.15 0.076 262)",
@@ -186,7 +186,7 @@
       },
       "tangerine": {
         "role": "secondary",
-        "displayName": "Tangerine (Don Jairo)",
+        "displayName": "Tangerine (Jairo)",
         "canonical": "oklch(0.75 0.16 58)",
         "tonalRamp": [
           "oklch(0.15 0.064 58)",

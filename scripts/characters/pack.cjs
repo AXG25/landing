@@ -8,7 +8,7 @@ const sharp = require("sharp");
 
 const SRC = process.argv[2];
 const OUT = path.resolve(__dirname, "../../public/workers");
-const PORTRAITS = ["mafe", "jhon-fredy", "hernando", "yuli", "manuela", "jairo", "tuyo"];
+const PORTRAITS = ["mafe", "jhon", "fernando", "yuli", "manuela", "jairo", "tuyo"];
 
 async function bounds(file) {
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

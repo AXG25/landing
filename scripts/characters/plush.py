@@ -4,7 +4,7 @@ Needs Blender as a Python module (Python 3.11):
     python3.11 -m venv .bvenv && .bvenv/bin/pip install bpy
 Run:
     .bvenv/bin/python scripts/characters/plush.py <out-dir> [name ...] [--samples N] [--size PX]
-Names: mafe jhon-fredy hernando yuli manuela jairo tuyo (portraits), hero (the group shot).
+Names: mafe jhon fernando yuli manuela jairo tuyo (portraits), hero (the group shot).
 Writes transparent PNGs; scripts/characters/pack.cjs turns them into the site's WebPs.
 Blender axes: Z up, the camera looks along +Y, so a character's face points to -Y.
 """
@@ -239,6 +239,16 @@ def arc_pts(R, a0, a1, n=24, cx=0.0, cz=0.0):
     return [(cx + R * math.cos(a0 + (a1 - a0) * i / n), 0, cz + R * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
 
 
+def crown(name, src, parent, cut, grow=(1.08, 1.08, 1.2)):
+    """The part of src above z = cut, puffed out from its vertical axis: a hat that fits the head it sits on."""
+    bm = bmesh.new()
+    bm.from_mesh(src.data)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, cut), plane_no=(0, 0, 1), clear_inner=True)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * grow[0], v.co.y * grow[1], cut + (v.co.z - cut) * grow[2]))
+    return mesh_obj(name, bm, parent)
+
+
 def cyl(name, parent, r1, r2, d, **kw):
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=r1, radius2=r2, depth=d)
@@ -369,7 +379,7 @@ def mafe(root):
         lash(f"mafe_lash{i}", root, p, n, -1 if i == 0 else 1, 0.12)
 
 
-def jhon_fredy(root):
+def jhon(root):
     body = blob("jhon", [("CUBE", (0, 0, 0.95), 0.75, 0.42, 0.32, 0.36)], root)
     eyes = eye_pair(body, 0.33, 1.1)
     t, _ = top(body)
@@ -378,25 +388,29 @@ def jhon_fredy(root):
     closed("jhon_wink", root, *eyes[0], 0.11, up=True, out=0.08)
     bead("jhon_eye", root, *eyes[1], 0.11)
     for i, s in enumerate((-1, 1)):
-        p, n = front(body, s * 0.34, 1.36 + (0.1 if s < 0 else 0))
+        p, n = front(body, s * 0.34, 1.29 + (0.07 if s < 0 else 0))
         lobe(f"jhon_brow{i}", root, p, n, (0.14, 0.06, 0.05), roll=-0.25 if s < 0 else 0.08, color=PAL["ink"])
-    # cap worn backwards and turned to the side so the visor reads
-    dome = sphere("jhon_cap", root, r=1.0, cut=0.0, loc=(0, 0.05, t.z - 0.3), scale=(0.86, 0.82, 0.62))
-    felt(dome, PAL["capblue"])
-    visor = cyl("jhon_visor", root, 0.48, 0.48, 0.05, loc=(1.02, 0.28, t.z - 0.26), rot=(0.05, 0.16, 0), scale=(1, 0.8, 1), subsurf=1)
-    felt(visor, PAL["capblue"])
-    button = sphere("jhon_button", root, r=0.08, loc=(0, 0.05, t.z + 0.32))
+    # a cap that fits the block head, visor forward and turned a little to his left
+    cut = t.z - 0.26
+    cap = crown("jhon_cap", body, root, cut)
+    felt(cap, PAL["capblue"], length=0.016)
+    yaw = 0.6
+    d = Vector((math.sin(yaw), -math.cos(yaw), 0))
+    rim, _ = hit(body, Vector((0, 0, cut + 0.05)) + d * 6, -d)
+    visor = cyl("jhon_visor", root, 0.56, 0.56, 0.045, loc=rim + d * 0.08, rot=(0.16, 0, yaw), scale=(1.2, 1, 1), subsurf=1)
+    felt(visor, PAL["capblue"], length=0.008)
+    button = sphere("jhon_button", root, r=0.075, loc=(0, 0, cut + (t.z - cut) * 1.2 + 0.03))
     felt(button, PAL["capblue"])
 
 
-def hernando(root):
-    body = blob("hernando", [("BALL", (0, 0, 0.9), 1.05), ("BALL", (0, 0, 1.62), 0.86)], root)
+def fernando(root):
+    body = blob("fernando", [("BALL", (0, 0, 0.9), 1.05), ("BALL", (0, 0, 1.62), 0.86)], root)
     eyes = eye_pair(body, 0.27, 1.62)
     stache = [front(body, s * 0.15, 1.3) for s in (-1, 1)]
     brows = [front(body, s * 0.28, 1.92) for s in (-1, 1)]
     fur(body, PAL["cobalt"], bare=[(p, 0.1) for p, _ in eyes])
     for i, (p, n) in enumerate(eyes):
-        bead(f"hernando_eye{i}", root, p, n, 0.095)
+        bead(f"fernando_eye{i}", root, p, n, 0.095)
     # glasses: one rigid frame floating in front of the face
     y = min(p.y for p, _ in eyes) - 0.12
     z = eyes[0][0].z
@@ -408,9 +422,9 @@ def hernando(root):
         arm = cyl(f"arm{i}", root, 0.02, 0.02, 0.7, loc=(s * 0.5, y + 0.33, z + 0.02), rot=(math.pi / 2, 0, s * 0.35))
         give(arm, ink)
         p, n = brows[i]
-        lobe(f"hernando_brow{i}", root, p, n, (0.19, 0.08, 0.08), roll=s * 0.2, color=PAL["grey"])
+        lobe(f"fernando_brow{i}", root, p, n, (0.19, 0.08, 0.08), roll=s * 0.2, color=PAL["grey"])
         p, n = stache[i]
-        lobe(f"hernando_stache{i}", root, p, n, (0.24, 0.1, 0.11), roll=s * -0.25, color=PAL["grey"])
+        lobe(f"fernando_stache{i}", root, p, n, (0.24, 0.1, 0.11), roll=s * -0.25, color=PAL["grey"])
 
 
 def yuli(root):
@@ -503,8 +517,8 @@ def tuyo(root):
         give(o, gloss(PAL["cobalt"], 0.12))  # not tomato: a red plus on white reads as the Red Cross emblem
 
 
-CAST = {"mafe": mafe, "jhon-fredy": jhon_fredy, "hernando": hernando, "yuli": yuli, "manuela": manuela, "jairo": jairo, "tuyo": tuyo}
-TURN = {"mafe": -16, "jhon-fredy": 14, "hernando": -12, "yuli": 16, "manuela": -14, "jairo": 12, "tuyo": -10}
+CAST = {"mafe": mafe, "jhon": jhon, "fernando": fernando, "yuli": yuli, "manuela": manuela, "jairo": jairo, "tuyo": tuyo}
+TURN = {"mafe": -16, "jhon": 14, "fernando": -12, "yuli": 16, "manuela": -14, "jairo": 12, "tuyo": -10}
 
 
 def place(name, loc=(0, 0, 0), turn=None, scale=1.0):
@@ -528,8 +542,8 @@ def portrait(name, out, size, samples):
 
 
 # the hero group: three behind and higher, three in front, all turned a little toward the middle
-HERO = [("mafe", (-2.15, 0.7, 1.75), 18), ("hernando", (0.05, 1.0, 1.6), 0), ("manuela", (2.2, 0.7, 1.75), -18),
-        ("yuli", (-2.2, -0.5, 0.0), 14), ("jhon-fredy", (0.0, -0.9, -0.15), -4), ("jairo", (2.3, -0.45, 0.05), -14)]
+HERO = [("mafe", (-2.15, 0.7, 1.75), 18), ("fernando", (0.05, 1.0, 1.6), 0), ("manuela", (2.2, 0.7, 1.75), -18),
+        ("yuli", (-2.2, -0.5, 0.0), 14), ("jhon", (0.0, -0.9, -0.15), -4), ("jairo", (2.3, -0.45, 0.05), -14)]
 
 
 def hero(out, size, samples):

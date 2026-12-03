@@ -25,8 +25,8 @@ export const WORKERS: Worker[] = [
     ],
   },
   {
-    id: "jhon-fredy",
-    name: "Jhon Fredy",
+    id: "jhon",
+    name: "Jhon",
     role: "Toma pedidos",
     short: "Pedidos",
     color: "var(--tomato)",
@@ -38,8 +38,8 @@ export const WORKERS: Worker[] = [
     ],
   },
   {
-    id: "hernando",
-    name: "Don Hernando",
+    id: "fernando",
+    name: "Fernando",
     role: "Asesor",
     short: "Asesor",
     color: "var(--cobalt)",
@@ -78,7 +78,7 @@ export const WORKERS: Worker[] = [
   },
   {
     id: "jairo",
-    name: "Don Jairo",
+    name: "Jairo",
     role: "Controla tu inventario",
     short: "Inventario",
     color: "var(--tangerine)",
