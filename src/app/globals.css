@@ -104,6 +104,21 @@ textarea {
   animation-delay: var(--d, 0s);
 }
 
+/* the group shot only lifts, no tilt: a whole photo rocking reads as a glitch */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5%);
+  }
+}
+
+.drift {
+  animation: drift 8s ease-in-out infinite;
+}
+
 .worker {
   transition: transform 520ms var(--ease-spring);
 }
@@ -113,7 +128,8 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bob {
+  .bob,
+  .drift {
     animation: none;
   }
   .worker,

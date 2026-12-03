@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T21:33:25.804098+00:00",
+  "generatedAt": "2026-12-03T01:13:02.191777+00:00",
   "title": "Design System: AXG25",
   "extensions": {
     "colorMeta": {
@@ -265,9 +265,14 @@
         "purpose": "Button hover lift."
       },
       {
-        "name": "drift",
+        "name": "bob",
         "value": "5s ease-in-out infinite: translateY(-4%) rotate(-1.5deg) at 50%, staggered delay",
-        "purpose": "Plush figures float; off under reduced motion."
+        "purpose": "Plush portraits float; off under reduced motion."
+      },
+      {
+        "name": "drift",
+        "value": "8s ease-in-out infinite: translateY(-1.5%) at 50%",
+        "purpose": "The hero group shot lifts without tilting; off under reduced motion."
       }
     ],
     "breakpoints": [
@@ -335,14 +340,14 @@
     {
       "name": "Worker Figure",
       "kind": "custom",
-      "description": "Signature plush toy: a limbless fuzzy body in a cast colour, glossy bead eyes, one wearable (ponytail, cap, glasses, headset, beret, mustache). Transparent 480x480 WebP rendered offline from three.js (scripts/characters); figures float with a slow drift.",
+      "description": "Signature plush toy: a limbless fuzzy body in a cast colour, glossy bead eyes, one wearable (ponytail, cap, glasses, headset, beret, mustache). Real particle fur, rendered offline in Blender Cycles (scripts/characters/plush.py, packed by pack.cjs) to transparent 480x480 WebP portraits plus one group shot (hero.webp); portraits float with a slow drift.",
       "html": "<img class=\"ds-figure\" src=\"/workers/mafe.webp\" width=\"480\" height=\"480\" alt=\"Mafe, recepcionista\">",
       "css": ".ds-figure{display:block;width:180px;height:auto;animation:ds-bob 5s ease-in-out infinite}@keyframes ds-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4%) rotate(-1.5deg)}}@media (prefers-reduced-motion:reduce){.ds-figure{animation:none}}"
     }
   ],
   "narrative": {
     "northStar": "The Cast Photo",
-    "overview": "**Creative North Star: \"The Cast Photo\"**\n\nAXG25 is drawn as a team you could hire: six plush toys, each a soft limbless body (sphere, rounded block, pill, onion) in its own saturated colour, with glossy bead eyes and one wearable that tells you who they are, floating together as a group. Everything else on the page exists to frame that cast. The ground is a cool, near-white paper; text is a deep blue-black ink; the only loud colours are the ones the workers wear, and the one action colour, tomato, belongs to hiring.\n\nThe world is friendly and plainly made, never an office and never a glowing AI dashboard. Shapes are outlined in the same 3px ink stroke that draws the figurines, so a status dot, a step number and a character all read as the same hand. Depth is soft and rare: a tinted drop sits only under the hire action and the cards that hold a conversation.\n\nThe page is phone-first and roomy: one column of generous sections, big heavy display type with tight tracking, and Spanish copy set in a calm grotesque.",
+    "overview": "**Creative North Star: \"The Cast Photo\"**\n\nAXG25 is drawn as a team you could hire: six plush toys with real fur, each a soft limbless body (ball, rounded block, pill, stacked ball) in its own saturated colour, with glossy bead eyes and one wearable that tells you who they are, posed together in one studio shot. Everything else on the page exists to frame that cast. The ground is a cool, near-white paper; text is a deep blue-black ink; the only loud colours are the ones the workers wear, and the one action colour, tomato, belongs to hiring.\n\nThe world is friendly and plainly made, never an office and never a glowing AI dashboard. Shapes are outlined in the same 3px ink stroke that draws the figurines, so a status dot, a step number and a character all read as the same hand. Depth is soft and rare: a tinted drop sits only under the hire action and the cards that hold a conversation.\n\nThe page is phone-first and roomy: one column of generous sections, big heavy display type with tight tracking, and Spanish copy set in a calm grotesque.",
     "keyCharacteristics": [
       "A cast of six figurines, one colour and one job prop each, owns the identity.",
       "Cool off-white ground, near-black ink, cast colours as region fills.",

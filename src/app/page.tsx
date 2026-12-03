@@ -91,16 +91,17 @@ export default function Home() {
             </div>
           </div>
 
-            {/* the cast floats as a group of two rows of three, beside the copy from lg up */}
-            <ul className="mx-auto flex w-full max-w-[34rem] flex-wrap justify-center lg:max-w-none" aria-label="El equipo">
-              {WORKERS.map((x, i) => (
-                <li key={x.id} className={`-mx-[1.5%] w-[36%] ${i >= 3 ? "-mt-[6%]" : ""}`}>
-                  <div className={i % 3 === 1 ? "translate-y-[9%]" : ""}>
-                    <Figure w={x} float delay={i * 0.85} title={`${x.name}, ${x.role.toLowerCase()}`} />
-                  </div>
-                </li>
-              ))}
-            </ul>
+            {/* the whole cast in one studio render (scripts/characters/plush.py → hero), beside the copy from lg up */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/workers/hero.webp"
+              width={1200}
+              height={698}
+              fetchPriority="high"
+              draggable={false}
+              className="drift mx-auto block h-auto w-full max-w-[34rem] select-none lg:max-w-none"
+              alt={`El equipo: ${WORKERS.map((x) => `${x.name}, ${x.role.toLowerCase()}`).join("; ")}.`}
+            />
           </div>
         </section>
 
