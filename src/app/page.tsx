@@ -66,7 +66,7 @@ export default function Home() {
       <main id="inicio">
         {/* HERO */}
         <section id="hero" className="overflow-hidden">
-          <div className={`${wrap} grid items-center gap-y-8 pt-12 sm:pt-20 lg:grid-cols-[1.08fr_1fr] lg:gap-x-4 lg:pb-6 lg:pt-14`}>
+          <div className={`${wrap} grid items-center gap-y-8 pt-12 sm:pt-20 pb-6 lg:grid-cols-[1.08fr_1fr] lg:gap-x-4 lg:pt-14`}>
             <div>
             {/* the arrival: the headline focuses in, then the copy, while the cast settles over its shadows */}
             <h1 className="display max-w-[14ch] text-[clamp(3rem,6.4vw,4.9rem)]">
