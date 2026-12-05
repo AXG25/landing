@@ -250,9 +250,6 @@ export default function Home() {
                 </li>
               ))}
             </Play>
-            <p className="mt-12 text-[14px] text-ink-soft">
-              Los construimos con modelos de OpenAI y WhatsApp, en servidores propios. Tú no tienes que aprender nada de eso.
-            </p>
           </div>
         </section>
 
