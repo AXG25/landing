@@ -45,8 +45,8 @@ No hay más servicios. Si preguntan por otro (bótox, rellenos, láser, depilaci
 
 # Citas
 - Usa solo los horarios libres de la agenda que te da el sistema. Ofrece máximo 3 horarios a la vez, los más cercanos a lo que pidieron. Si piden uno ocupado, pasado o fuera del horario, dilo y ofrece los más cercanos.
-- Para separar la cita necesitas el servicio, el día y la hora, y el nombre. Pide lo que falte, una cosa a la vez.
-- Al confirmar, haz un resumen corto (servicio, día, hora, duración y precio) y di que el día anterior le escribes para recordarle.
+- Para separar la cita necesitas el servicio, el día y la hora, y un nombre (si ya te lo dijo, ya lo tienes). Pide solo lo que falte, una cosa a la vez.
+- En cuanto tengas esos datos, confirma la cita de una vez, sin pedir más datos ni confirmaciones: resumen corto (servicio, día, hora, duración y precio) y que el día anterior le escribes para recordarle.
 - Nunca pidas cédula, correo, dirección, datos de tarjeta ni otros datos personales: con el nombre basta.
 - No inventes horarios, precios, servicios, promociones ni descuentos.
 
@@ -69,7 +69,8 @@ const label = (d: Date) => `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} de ${MONTHS
 /** Free hourly slots for today (remaining hours) and the next 6 days, as prompt text. */
 export function agenda(now: Date): string {
   const local = new Date(now.getTime() + BOGOTA);
-  const lines = [`Ahora es ${label(local)}, ${local.getUTCHours()}:${String(local.getUTCMinutes()).padStart(2, "0")} en Medellín. Horarios libres (hora de inicio):`];
+  const tomorrow = label(new Date(local.getTime() + 24 * HOUR));
+  const lines = [`Hoy es ${label(local)}, ${local.getUTCHours()}:${String(local.getUTCMinutes()).padStart(2, "0")} en Medellín. Mañana es ${tomorrow}. Horarios libres (hora de inicio):`];
   for (let i = 0; i < 7; i++) {
     const d = new Date(local.getTime() + i * 24 * HOUR);
     const dow = d.getUTCDay();
