@@ -1,8 +1,9 @@
 "use client";
 
-import { Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Figure from "./Figure";
+import MafeChat from "./MafeChat";
 import { useHydrated, useSeen } from "./Play";
 import { WORKERS } from "./workers";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -10,6 +11,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 export default function Team() {
   const [active, setActive] = useState(0);
+  const [trying, setTrying] = useState(false);
   const w = WORKERS[active];
   // cobalt is too dark for ink text
   const onDark = w.id === "fernando";
@@ -89,15 +91,26 @@ export default function Team() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={whatsappLink(`Hola, me interesa un helper como ${w.name} (${w.role.toLowerCase()}) para mi negocio.`)}
             target="_blank"
             rel="noopener"
-            className={`mt-8 inline-flex items-center gap-2.5 rounded-full px-5 py-3 ${onDark ? "bg-paper text-ink" : "bg-ink text-paper"} text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]`}
+            className={`inline-flex items-center gap-2.5 rounded-full px-5 py-3 ${onDark ? "bg-paper text-ink" : "bg-ink text-paper"} text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]`}
           >
             <WhatsAppIcon className="size-[18px]" />
             Quiero a {w.name}
           </a>
+          {w.id === "mafe" && (
+            <button
+              onClick={() => setTrying(true)}
+              className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink px-5 py-[10px] text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+            >
+              <MessageCircle aria-hidden className="size-[18px]" />
+              Probar a {w.name}
+            </button>
+          )}
+          </div>
         </div>
 
         <div className="self-end text-ink">
@@ -141,6 +154,7 @@ export default function Team() {
           </div>
         </div>
       </div>
+      <MafeChat open={trying} onOpenChange={setTrying} />
     </div>
   );
 }
