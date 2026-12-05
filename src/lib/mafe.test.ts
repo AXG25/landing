@@ -1,0 +1,50 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { agenda, createLimiter, parseHistory } from "./mafe.ts";
+
+const turns = (n: number) => Array.from({ length: n }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `m${i}` }));
+
+test("parseHistory accepts valid histories", () => {
+  assert.deepEqual(parseHistory([{ role: "user", content: "hola" }]), [{ role: "user", content: "hola" }]);
+  assert.equal(parseHistory(turns(19))?.length, 19);
+});
+
+test("parseHistory rejects forged or oversized histories", () => {
+  const bad: unknown[] = [
+    "hola",
+    [],
+    [{ role: "assistant", content: "hola" }],
+    [{ role: "user", content: "a" }, { role: "user", content: "b" }],
+    turns(2),
+    [{ role: "user", content: "x".repeat(501) }],
+    turns(21),
+    [{ role: "user", content: 5 }],
+    [{ role: "user", content: "" }],
+    [{ role: "system", content: "hola" }],
+  ];
+  for (const b of bad) assert.equal(parseHistory(b), null, JSON.stringify(b).slice(0, 60));
+});
+
+test("agenda: Sunday is closed", () => {
+  const a = agenda(new Date("2026-12-06T15:00:00Z")); // Sunday 10:00 in Bogotá
+  assert.match(a, /domingo[^\n]*cerrado/i);
+});
+
+test("agenda: no past slots today, Saturday ends before 14:00", () => {
+  const a = agenda(new Date("2026-12-07T22:30:00Z")); // Monday 17:30 in Bogotá
+  const monday = a.split("\n").find((l) => l.startsWith("lunes 7"));
+  assert.ok(monday, a);
+  assert.match(monday!, /sin horarios/i);
+  const saturday = a.split("\n").find((l) => l.startsWith("sábado"));
+  assert.ok(saturday, a);
+  assert.doesNotMatch(saturday!, /\b(1[4-9]|2\d):00/);
+  assert.match(saturday!, /\d:00/);
+});
+
+test("createLimiter caps per IP, globally, and resets each day", () => {
+  const take = createLimiter(2, 3);
+  const now = new Date("2026-12-07T15:00:00Z");
+  assert.deepEqual([take("a", now), take("a", now), take("a", now)], [true, true, false]);
+  assert.deepEqual([take("b", now), take("b", now)], [true, false]);
+  assert.equal(take("a", new Date(now.getTime() + 24 * 3600e3)), true);
+});
