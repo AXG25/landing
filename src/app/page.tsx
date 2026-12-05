@@ -79,7 +79,7 @@ export default function Home() {
             </h1>
             <div className="mt-6 flex flex-col gap-8">
               <p className="arrive max-w-[46ch] text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]" style={{ "--a": "280ms" } as React.CSSProperties}>
-                Helpers: asistentes con IA que se encargan de lo repetitivo para que tú y tu gente se dediquen a atender bien. Y si necesitas uno que no está aquí, te lo armamos.
+                Helpers: asistentes con IA que se encargan de lo repetitivo para que tú y tu gente se puedan concentrar en lo realmente importante. Y si necesitas uno que no está aquí, te lo armamos.
               </p>
               <div className="arrive flex flex-wrap items-center gap-x-6 gap-y-4" style={{ "--a": "380ms" } as React.CSSProperties}>
                 <a
@@ -251,7 +251,7 @@ export default function Home() {
               ))}
             </Play>
             <p className="mt-12 text-[14px] text-ink-soft">
-              Los construimos con n8n, modelos de OpenAI y WhatsApp, en servidores propios. Tú no tienes que aprender nada de eso.
+              Los construimos con modelos de OpenAI y WhatsApp, en servidores propios. Tú no tienes que aprender nada de eso.
             </p>
           </div>
         </section>

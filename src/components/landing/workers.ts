@@ -4,6 +4,7 @@ export type Worker = {
   role: string;
   short: string;
   color: string; // css var
+  call?: true; // the sample is a phone call, not a chat
   trait: string;
   does: string[];
   // synthetic sample, labelled "Ilustrativo" where shown
@@ -30,11 +31,11 @@ export const WORKERS: Worker[] = [
     role: "Pedidos",
     short: "Pedidos",
     color: "var(--tomato)",
-    trait: "Le dice “vecino” a todo el mundo.",
+    trait: "Toma un pedido completo en menos de un minuto, y no se le olvida ni la salsa.",
     does: ["Muestra la carta y explica cada plato", "Arma el pedido, suma el total y pide la dirección", "Se lo pasa listo a tu cocina o a tu equipo"],
     chat: [
       { from: "cliente", text: "¿Me mandan 2 bandejas paisas a la 43 con 10?" },
-      { from: "worker", text: "¡Listo, vecino! Son $76.000 con domicilio. ¿Con jugo de mora o gaseosa?" },
+      { from: "worker", text: "¡Listo! 2 bandejas paisas, $76.000 con domicilio, llegan en unos 35 minutos. ¿Con jugo de mora o gaseosa?" },
     ],
   },
   {
@@ -44,10 +45,10 @@ export const WORKERS: Worker[] = [
     short: "Asesor",
     color: "var(--cobalt)",
     trait: "Explica las cosas dos veces, y con gusto.",
-    does: ["Precios, horarios, ubicación y formas de pago", "Preguntas antes de un tatuaje o un tratamiento", "Si no sabe algo, le pasa la conversación a tu equipo"],
+    does: ["Precios, horarios, ubicación y formas de pago", "Lo que hay que saber antes de un servicio: cómo prepararse, cuánto dura y qué cuidados tener", "Si no sabe algo, le pasa la conversación a tu equipo"],
     chat: [
-      { from: "cliente", text: "¿Cuánto vale línea fina en el antebrazo, unos 12 cm?" },
-      { from: "worker", text: "Depende del detalle; es una sesión de unas 3 horas. ¿Me manda su referencia y le cotizo?" },
+      { from: "cliente", text: "¿Cuánto vale una rosa a color en el antebrazo, de unos 12 cm?" },
+      { from: "worker", text: "Desde $350.000, en una sola sesión de unas 3 horas. ¿Me manda su referencia y le doy el precio exacto?" },
     ],
   },
   {
@@ -56,10 +57,11 @@ export const WORKERS: Worker[] = [
     role: "Telefonista",
     short: "Llamadas",
     color: "var(--mint)",
+    call: true,
     trait: "Contesta al primer timbre, también a las 3 a. m.",
     does: ["Atiende llamadas con voz natural", "Agenda, toma recados o resuelve la duda", "Si es algo delicado, te pasa la llamada a ti"],
     chat: [
-      { from: "cliente", text: "(llamada) Buenas, ¿atienden urgencias odontológicas hoy?" },
+      { from: "cliente", text: "Buenas, ¿atienden urgencias odontológicas hoy?" },
       { from: "worker", text: "¡Claro que sí, señora! Le tengo espacio hoy a las 6:30 pm. ¿Se lo reservo a su nombre?" },
     ],
   },
@@ -82,7 +84,7 @@ export const WORKERS: Worker[] = [
     role: "Bodeguero",
     short: "Inventario",
     color: "var(--tangerine)",
-    trait: "Cuenta las cajas dos veces antes de avisar.",
+    trait: "Cuenta las cajas dos veces antes de avisar que algo se va a acabar.",
     does: ["Descuenta lo que se vende en tiempo real", "Te avisa antes de que algo se acabe", "Te arma la lista de compras"],
     chat: [
       { from: "worker", text: "Quedan 6 bolsas de arroz: alcanza hasta el jueves. ¿Le agrego 20 al pedido del proveedor?" },

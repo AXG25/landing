@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import Figure from "./Figure";
 import { useHydrated, useSeen } from "./Play";
 import { WORKERS } from "./workers";
@@ -15,6 +16,18 @@ export default function Team() {
   // the sample chat replays when first seen and on every tab change: messages in order, "typing" before each reply
   const [chatRef, seen] = useSeen<HTMLDivElement>();
   const armed = useHydrated();
+  // mobile: our own always-visible scroll track (native overlay scrollbars hide), so it's clear more helpers sit off-screen
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState({ w: 1, x: 0 }); // thumb width and offset, as fractions of the track
+  const measure = () => {
+    const t = tabsRef.current;
+    if (t) setBar({ w: t.clientWidth / t.scrollWidth, x: t.scrollLeft / t.scrollWidth });
+  };
+  useEffect(() => {
+    measure();
+    addEventListener("resize", measure);
+    return () => removeEventListener("resize", measure);
+  }, []);
   // seconds after the chat is seen that each message lands; a reply waits longer (the typing dots fill the gap)
   const times: number[] = [];
   for (const c of w.chat) {
@@ -24,7 +37,7 @@ export default function Team() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Elige un helper" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-2 pt-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:px-0">
+      <div ref={tabsRef} onScroll={measure} role="tablist" aria-label="Elige un helper" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-2 pt-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:px-0">
         {WORKERS.map((x, i) => (
           <button
             key={x.id}
@@ -46,6 +59,11 @@ export default function Team() {
           </button>
         ))}
       </div>
+      {bar.w < 1 && (
+        <div aria-hidden className="relative mt-1 h-1.5 rounded-full bg-ground-deep sm:hidden">
+          <span className="absolute inset-y-0 rounded-full bg-ink-soft" style={{ left: `${bar.x * 100}%`, width: `${bar.w * 100}%` }} />
+        </div>
+      )}
 
       <div
         id="worker-panel"
@@ -85,14 +103,17 @@ export default function Team() {
         <div className="self-end text-ink">
           <div ref={chatRef} className="rounded-[22px] bg-paper p-4 shadow-[0_18px_40px_-18px_oklch(0.2_0.02_265/0.35)] sm:p-5">
             <div className="flex items-center justify-between border-b border-ground-deep pb-3">
-              <p className="text-[14px] font-semibold">Chat de ejemplo</p>
+              <p className="flex items-center gap-2 text-[14px] font-semibold">
+                {w.call && <Phone aria-hidden className="size-4" />}
+                {w.call ? "Llamada de ejemplo" : "Chat de ejemplo"}
+              </p>
               <p className="mono text-[12px] uppercase tracking-[0.08em] text-ink-soft">Ilustrativo</p>
             </div>
             <ul key={w.id} className="chat mt-4 space-y-3" data-armed={armed || undefined} data-play={seen || undefined}>
               {w.chat.map((c, j) => (
                 <li
                   key={j}
-                  className={`grid ${c.from === "worker" ? "justify-items-start" : "justify-items-end"}`}
+                  className={`grid ${c.from === "worker" || w.call ? "justify-items-start" : "justify-items-end"}`}
                   style={{ "--t": `${times[j]}s` } as React.CSSProperties}
                 >
                   {c.from === "worker" && (
@@ -104,14 +125,15 @@ export default function Team() {
                       <i /> <i /> <i />
                     </span>
                   )}
+                  {/* a call reads as a transcript: both voices on the left, named, quoted, no bubble tails */}
                   <p
-                    className={`bubble max-w-[85%] rounded-[18px] px-4 py-2.5 text-[15px] leading-snug [grid-area:1/1] ${
-                      c.from === "worker" ? "origin-bottom-left rounded-bl-[6px] text-ink" : "origin-bottom-right rounded-br-[6px] bg-ground-deep"
+                    className={`bubble rounded-[18px] px-4 py-2.5 text-[15px] leading-snug [grid-area:1/1] ${w.call ? "w-full" : "max-w-[85%]"} ${
+                      c.from === "worker" ? `origin-bottom-left text-ink ${w.call ? "" : "rounded-bl-[6px]"}` : `bg-ground-deep ${w.call ? "origin-bottom-left" : "origin-bottom-right rounded-br-[6px]"}`
                     }`}
                     style={c.from === "worker" ? { background: `color-mix(in oklch, ${w.color} 35%, var(--paper))` } : undefined}
                   >
-                    {c.from === "worker" && <span className="mb-0.5 block text-[12px] font-bold">{w.name}</span>}
-                    {c.text}
+                    {(c.from === "worker" || w.call) && <span className="mb-0.5 block text-[12px] font-bold">{c.from === "worker" ? w.name : "Cliente"}</span>}
+                    {w.call ? `“${c.text}”` : c.text}
                   </p>
                 </li>
               ))}
