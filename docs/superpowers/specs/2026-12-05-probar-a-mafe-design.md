@@ -1,6 +1,6 @@
 # Probar a Mafe: chat de prueba con IA
 
-Fecha: 2026-12-05. Estado: borrador para aprobar.
+Fecha: 2026-12-05. Estado: aprobado por el dueño (2026-12-05), con el cambio del cierre.
 
 ## Para qué
 
@@ -63,7 +63,6 @@ Primero Mafe; después los demás helpers con el mismo armazón.
    - Tope global de 1.000 mensajes al día para todo el sitio (≈ US$0,40/día como máximo).
    - Contadores en memoria: hay una sola instancia en PM2.
      `shortcut: se reinician al reiniciar la app; pasar a Redis/BD si hay varias instancias.`
-3. **Navegador:** contador visible "Te quedan N mensajes".
 
 ### El negocio de ejemplo (decisión de Claude, se puede cambiar)
 
@@ -99,8 +98,10 @@ inventada de los próximos 7 días (algunos horarios ocupados), para que "¿mañ
   antes de un peeling?".
 - Aviso pequeño: "Negocio de ejemplo. No se agenda nada real. No compartas datos
   personales."
-- Al llegar a 10 mensajes, o al pedirlo: tarjeta de cierre "¿Te imaginas a Mafe
-  atendiendo en tu negocio?" con el botón de WhatsApp.
+- Sin contador de mensajes visible (decisión del dueño).
+- Al llegar a 10 mensajes: el campo de texto se cierra y aparece una tarjeta de cierre,
+  "Agenda una llamada con nosotros y construimos tu Mafe a la medida de tu negocio",
+  con el botón de WhatsApp.
 
 ### Privacidad
 
@@ -108,9 +109,11 @@ No se guardan las conversaciones. Solo se cuentan mensajes por IP en memoria.
 
 ### Despliegue
 
-- El dueño crea el secreto `ANTHROPIC_API_KEY` en GitHub (Settings → Secrets → Actions).
-- `deploy.yml` lo pasa a PM2 al reiniciar (`--update-env`) y `pm2 save` lo conserva.
-- La clave nunca va en el código ni en el chat.
+- Toda la configuración la hace Claude (decisión del dueño). Lo único que hace el dueño es
+  escribir la clave en dos formularios, nunca en el chat ni en el código:
+  1. El formulario seguro de esta sesión (para probar aquí; Claude nunca ve la clave).
+  2. El secreto `ANTHROPIC_API_KEY` de GitHub (Settings → Secrets and variables → Actions).
+- `deploy.yml` pasa ese secreto a PM2 al reiniciar (`--update-env`) y `pm2 save` lo conserva.
 
 ### Pruebas
 
