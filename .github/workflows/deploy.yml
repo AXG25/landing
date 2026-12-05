@@ -65,10 +65,10 @@ jobs:
             rm -f deploy.tar.gz
             echo "After extract:"
             ls -la .next/standalone/server.js
+            # Mafe's demo chat: Next's standalone server loads this file at start; root-only
+            (umask 077; printf 'ANTHROPIC_API_KEY=%s\n' '${{ secrets.ANTHROPIC_API_KEY }}' > .next/standalone/.env.production.local)
             echo "Restarting PM2..."
-            # Mafe's demo chat reads it; --update-env hands it to the app, pm2 save keeps it across reboots
-            export ANTHROPIC_API_KEY='${{ secrets.ANTHROPIC_API_KEY }}'
-            pm2 restart ecosystem.config.js --env production --update-env || pm2 start ecosystem.config.js --env production --update-env
+            pm2 restart ecosystem.config.js --env production || pm2 start ecosystem.config.js --env production
             pm2 save
             echo "Done!"
           EOF
