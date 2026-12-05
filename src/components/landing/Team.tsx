@@ -91,23 +91,26 @@ export default function Team() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
           <a
             href={whatsappLink(`Hola, me interesa un helper como ${w.name} (${w.role.toLowerCase()}) para mi negocio.`)}
             target="_blank"
             rel="noopener"
-            className={`inline-flex items-center gap-2.5 rounded-full px-5 py-3 ${onDark ? "bg-paper text-ink" : "bg-ink text-paper"} text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]`}
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-3 sm:gap-2.5 sm:px-5 ${onDark ? "bg-paper text-ink" : "bg-ink text-paper"} text-[14px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] sm:text-[15px]`}
           >
-            <WhatsAppIcon className="size-[18px]" />
+            <WhatsAppIcon className="size-4 sm:size-[18px]" />
             Quiero a {w.name}
           </a>
           {w.demo && (
             <button
               onClick={() => setTrying(w.id)}
-              className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink px-5 py-[10px] text-[15px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-ink px-3.5 py-[10px] text-[14px] font-semibold sm:gap-2.5 sm:px-5 sm:text-[15px] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
             >
-              <MessageCircle aria-hidden className="size-[18px]" />
-              Probar a {w.name}
+              <MessageCircle aria-hidden className="size-4 sm:size-[18px]" />
+              {/* phones: just "Probar", so it fits beside "Quiero a …" */}
+              <span>
+                Probar<span className="max-sm:sr-only"> a {w.name}</span>
+              </span>
             </button>
           )}
           </div>
