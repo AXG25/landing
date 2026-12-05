@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { createLimiter, parseHistory } from "@/lib/demo";
+import { FERNANDO_SYSTEM, fernandoContext } from "@/lib/fernando";
 import { JHON_SYSTEM, jhonContext } from "@/lib/jhon";
 import { MAFE_SYSTEM, agenda } from "@/lib/mafe";
 
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
 const DEMOS: Record<string, { system: string; context: (now: Date) => string; fallback: string }> = {
   mafe: { system: MAFE_SYSTEM, context: agenda, fallback: "Con eso no te puedo ayudar, pero con gusto te ayudo con tu cita 😊" },
   jhon: { system: JHON_SYSTEM, context: jhonContext, fallback: "Con eso no te puedo ayudar, pero con gusto te tomo el pedido 🍕" },
+  fernando: { system: FERNANDO_SYSTEM, context: fernandoContext, fallback: "Con eso no le puedo ayudar, pero con gusto le resuelvo cualquier duda sobre su tatuaje 😊" },
 };
 
 const take = createLimiter(30, 1000); // shared by all helpers

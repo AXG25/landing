@@ -1,3 +1,4 @@
+import { FERNANDO_GREETING } from "@/lib/fernando";
 import { JHON_GREETING } from "@/lib/jhon";
 import { MAFE_GREETING } from "@/lib/mafe";
 
@@ -60,6 +61,11 @@ export const WORKERS: Worker[] = [
     short: "Asesor",
     color: "var(--cobalt)",
     trait: "Explica las cosas dos veces, y con gusto.",
+    demo: {
+      place: "Aguja Azul Tattoo",
+      greeting: FERNANDO_GREETING,
+      suggestions: ["¿Cuánto vale un tatuaje pequeño?", "¿Cómo me preparo para mi primer tatuaje?", "¿Cómo cuido un tatuaje nuevo?"],
+    },
     does: ["Precios, horarios, ubicación y formas de pago", "Lo que hay que saber antes de un servicio: cómo prepararse, cuánto dura y qué cuidados tener", "Si no sabe algo, le pasa la conversación a tu equipo"],
     chat: [
       { from: "cliente", text: "¿Cuánto vale una rosa a color en el antebrazo, de unos 12 cm?" },

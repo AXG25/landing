@@ -104,7 +104,7 @@ export default function Team() {
           {w.demo && (
             <button
               onClick={() => setTrying(w.id)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-ink px-3.5 py-[10px] text-[14px] font-semibold sm:gap-2.5 sm:px-5 sm:text-[15px] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 ${onDark ? "border-paper" : "border-ink"} px-3.5 py-[10px] text-[14px] font-semibold sm:gap-2.5 sm:px-5 sm:text-[15px] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]`}
             >
               <MessageCircle aria-hidden className="size-4 sm:size-[18px]" />
               {/* phones: just "Probar", so it fits beside "Quiero a …" */}

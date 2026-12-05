@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createLimiter, parseHistory } from "./demo.ts";
+import { fernandoContext } from "./fernando.ts";
 import { jhonContext } from "./jhon.ts";
 import { agenda } from "./mafe.ts";
 
@@ -59,4 +60,13 @@ test("jhonContext: open, closed, last order and Tuesday promo", () => {
   assert.match(at("2026-12-06T03:30:00Z"), /recibiendo pedidos/); // 10:30 p. m., last order
   assert.match(at("2026-12-08T14:00:00Z"), /cerrados: abrimos hoy/); // Tuesday 9:00 a. m.
   assert.match(at("2026-12-08T14:00:00Z"), /aplica el 2x1 en pizzas medianas/);
+});
+
+test("fernandoContext: open hours, after closing, Saturday night and Sunday", () => {
+  const at = (iso: string) => fernandoContext(new Date(iso));
+  assert.match(at("2026-12-05T20:00:00Z"), /abierto/); // Saturday 3:00 p. m.
+  assert.match(at("2026-12-05T00:30:00Z"), /cerrado: abre mañana/); // Friday 7:30 p. m.
+  assert.match(at("2026-12-06T01:00:00Z"), /cerrado: abre el lunes/); // Saturday 8:00 p. m.
+  assert.match(at("2026-12-06T15:00:00Z"), /cerrado: abre mañana lunes/); // Sunday 10:00 a. m.
+  assert.match(at("2026-12-07T13:00:00Z"), /cerrado: abre hoy/); // Monday 8:00 a. m.
 });
