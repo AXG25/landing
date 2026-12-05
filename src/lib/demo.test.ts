@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { agenda, createLimiter, parseHistory } from "./mafe.ts";
+import { createLimiter, parseHistory } from "./demo.ts";
+import { jhonContext } from "./jhon.ts";
+import { agenda } from "./mafe.ts";
 
 const turns = (n: number) => Array.from({ length: n }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `m${i}` }));
 
@@ -47,4 +49,14 @@ test("createLimiter caps per IP, globally, and resets each day", () => {
   assert.deepEqual([take("a", now), take("a", now), take("a", now)], [true, true, false]);
   assert.deepEqual([take("b", now), take("b", now)], [true, false]);
   assert.equal(take("a", new Date(now.getTime() + 24 * 3600e3)), true);
+});
+
+test("jhonContext: open, closed, last order and Tuesday promo", () => {
+  const at = (iso: string) => jhonContext(new Date(iso));
+  assert.match(at("2026-12-05T20:00:00Z"), /recibiendo pedidos/); // Saturday 3:00 p. m.
+  assert.match(at("2026-12-05T20:00:00Z"), /no aplica el 2x1/);
+  assert.match(at("2026-12-06T03:45:00Z"), /cerrados: abrimos mañana/); // Saturday 10:45 p. m.
+  assert.match(at("2026-12-06T03:30:00Z"), /recibiendo pedidos/); // 10:30 p. m., last order
+  assert.match(at("2026-12-08T14:00:00Z"), /cerrados: abrimos hoy/); // Tuesday 9:00 a. m.
+  assert.match(at("2026-12-08T14:00:00Z"), /aplica el 2x1 en pizzas medianas/);
 });

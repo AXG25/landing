@@ -1,13 +1,24 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { MAFE_SYSTEM, agenda, createLimiter, parseHistory } from "@/lib/mafe";
+import { createLimiter, parseHistory } from "@/lib/demo";
+import { JHON_SYSTEM, jhonContext } from "@/lib/jhon";
+import { MAFE_SYSTEM, agenda } from "@/lib/mafe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const take = createLimiter(30, 1000);
+// the helpers you can try; the system prompts never reach the browser
+const DEMOS: Record<string, { system: string; context: (now: Date) => string; fallback: string }> = {
+  mafe: { system: MAFE_SYSTEM, context: agenda, fallback: "Con eso no te puedo ayudar, pero con gusto te ayudo con tu cita 😊" },
+  jhon: { system: JHON_SYSTEM, context: jhonContext, fallback: "Con eso no te puedo ayudar, pero con gusto te tomo el pedido 🍕" },
+};
+
+const take = createLimiter(30, 1000); // shared by all helpers
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY
 
-export async function POST(req: Request) {
+export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!Object.hasOwn(DEMOS, id)) return Response.json({ error: "not found" }, { status: 404 });
+  const demo = DEMOS[id];
   const body = await req.json().catch(() => null);
   const messages = parseHistory(body?.messages);
   if (!messages) return Response.json({ error: "invalid" }, { status: 400 });
@@ -21,8 +32,8 @@ export async function POST(req: Request) {
     max_tokens: 400,
     thinking: { type: "disabled" },
     system: [
-      { type: "text", text: MAFE_SYSTEM },
-      { type: "text", text: agenda(new Date()) },
+      { type: "text", text: demo.system },
+      { type: "text", text: demo.context(new Date()) },
     ],
     messages,
   });
@@ -33,7 +44,7 @@ export async function POST(req: Request) {
     next = await events.next();
   } catch (err) {
     // no conversation content in logs, only the failure
-    console.error("mafe:", err instanceof Anthropic.APIError ? `${err.status} ${err.name}` : err);
+    console.error(`demo ${id}:`, err instanceof Anthropic.APIError ? `${err.status} ${err.name}` : err);
     const code = err instanceof Anthropic.APIError ? err.status : undefined;
     return Response.json({ error: "unavailable", code, type: err instanceof Error ? err.name : undefined }, { status: 503 });
   }
@@ -51,10 +62,10 @@ export async function POST(req: Request) {
               sent = true;
             }
           }
-          if (!sent) controller.enqueue(encoder.encode("Con eso no te puedo ayudar, pero con gusto te ayudo con tu cita 😊"));
+          if (!sent) controller.enqueue(encoder.encode(demo.fallback));
           controller.close();
         } catch (err) {
-          console.error("mafe:", err instanceof Anthropic.APIError ? `${err.status} ${err.name}` : err);
+          console.error(`demo ${id}:`, err instanceof Anthropic.APIError ? `${err.status} ${err.name}` : err);
           controller.error(err);
         }
       },

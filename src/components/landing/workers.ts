@@ -1,3 +1,6 @@
+import { JHON_GREETING } from "@/lib/jhon";
+import { MAFE_GREETING } from "@/lib/mafe";
+
 export type Worker = {
   id: string;
   name: string;
@@ -9,6 +12,8 @@ export type Worker = {
   does: string[];
   // synthetic sample, labelled "Ilustrativo" where shown
   chat: { from: "cliente" | "worker"; text: string }[];
+  // live demo ("Probar a …"): served by /api/demo/<id>
+  demo?: { place: string; greeting: string; suggestions: string[] };
 };
 
 export const WORKERS: Worker[] = [
@@ -19,6 +24,11 @@ export const WORKERS: Worker[] = [
     short: "Recepcionista",
     color: "var(--sun)",
     trait: "Saluda a cada cliente por su nombre.",
+    demo: {
+      place: "Piel Serena",
+      greeting: MAFE_GREETING,
+      suggestions: ["¿Qué servicios tienen?", "Quiero agendar una limpieza facial", "¿Qué debo hacer antes de un peeling?"],
+    },
     does: ["Muestra los horarios libres y separa la cita", "Confirma y manda recordatorio antes", "Reprograma o cancela sin que tengas que soltar lo que estás haciendo"],
     chat: [
       { from: "cliente", text: "Hola, soy Camilo. ¿Tienen turno hoy en la tarde para corte y barba?" },
@@ -32,6 +42,11 @@ export const WORKERS: Worker[] = [
     short: "Pedidos",
     color: "var(--tomato)",
     trait: "Toma un pedido completo en menos de un minuto, y no se le olvida ni la salsa.",
+    demo: {
+      place: "Horno Rojo Pizzería",
+      greeting: JHON_GREETING,
+      suggestions: ["¿Qué pizzas tienen?", "Quiero una familiar a domicilio", "¿Cuánto cuesta el domicilio?"],
+    },
     does: ["Muestra la carta y explica cada plato", "Arma el pedido, suma el total y pide la dirección", "Se lo pasa listo a tu cocina o a tu equipo"],
     chat: [
       { from: "cliente", text: "¿Me mandan 2 bandejas paisas a la 43 con 10?" },

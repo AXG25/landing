@@ -5,16 +5,15 @@ import { ArrowUp } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import Figure from "./Figure";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { WORKERS } from "./workers";
-import { MAFE_GREETING, type Turn } from "@/lib/mafe";
+import type { Worker } from "./workers";
+import type { Turn } from "@/lib/demo";
 import { whatsappLink } from "@/lib/whatsapp";
 
-const mafe = WORKERS[0];
 const MAX = 10; // visitor messages; the server enforces the same cap
-const SUGGESTIONS = ["¿Qué servicios tienen?", "Quiero agendar una limpieza facial", "¿Qué debo hacer antes de un peeling?"];
-const tint = `color-mix(in oklch, ${mafe.color} 35%, var(--paper))`;
 
-export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+/** Live demo chat with a helper that has `demo` set. */
+export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { demo: NonNullable<Worker["demo"]> }; open: boolean; onOpenChange: (open: boolean) => void }) {
+  const tint = `color-mix(in oklch, ${w.color} 35%, var(--paper))`;
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,13 +32,13 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
     setInput("");
     setBusy(true);
     try {
-      const res = await fetch("/api/mafe", {
+      const res = await fetch(`/api/demo/${w.id}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: history }),
       });
       if (res.status === 429) return setEnd("limit");
-      if (!res.ok || !res.body) throw new Error(`mafe ${res.status}`);
+      if (!res.ok || !res.body) throw new Error(`demo ${res.status}`);
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let reply = "";
@@ -49,7 +48,7 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
         reply += decoder.decode(value, { stream: true });
         setTurns([...history, { role: "assistant", content: reply }]);
       }
-      if (!reply.trim()) throw new Error("mafe empty");
+      if (!reply.trim()) throw new Error("demo empty");
       if (history.filter((t) => t.role === "user").length >= MAX) setEnd("limit");
     } catch {
       setEnd("down");
@@ -63,18 +62,20 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
       <SheetContent side="right" className="w-full gap-0 bg-ground p-0 text-ink sm:max-w-md">
         <div className="flex items-center gap-3 border-b border-ground-deep px-4 py-3 pr-12">
           <span className="block w-12 shrink-0">
-            <Figure w={mafe} />
+            <Figure w={w} />
           </span>
           <div className="min-w-0">
-            <SheetTitle className="display text-[1.3rem] leading-tight">Mafe</SheetTitle>
-            <SheetDescription className="text-[13px] text-ink-soft">Recepcionista · Piel Serena</SheetDescription>
+            <SheetTitle className="display text-[1.3rem] leading-tight">{w.name}</SheetTitle>
+            <SheetDescription className="text-[13px] text-ink-soft">
+              {w.role} · {w.demo.place}
+            </SheetDescription>
           </div>
           <span className="mono ml-auto rounded-full border border-ink/20 px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-ink-soft">Demo</span>
         </div>
 
         <div className="flex-1 overflow-y-auto px-4 py-5">
           <ul role="log" className="space-y-3">
-            {[{ role: "assistant", content: MAFE_GREETING } as Turn, ...turns].map((t, i) => (
+            {[{ role: "assistant", content: w.demo.greeting } as Turn, ...turns].map((t, i) => (
               <li key={i} className={`flex ${t.role === "user" ? "justify-end" : "justify-start"}`}>
                 <p
                   className={`max-w-[85%] whitespace-pre-line rounded-[18px] px-4 py-2.5 text-[15px] leading-snug ${t.role === "user" ? "rounded-br-[6px] bg-ground-deep" : "rounded-bl-[6px]"}`}
@@ -85,7 +86,7 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
               </li>
             ))}
             {busy && turns.at(-1)?.role === "user" && (
-              <li aria-label="Mafe está escribiendo" className="typing flex w-fit gap-1 rounded-[18px] rounded-bl-[6px] px-4 py-3.5" style={{ background: tint }}>
+              <li aria-label={`${w.name} está escribiendo`} className="typing flex w-fit gap-1 rounded-[18px] rounded-bl-[6px] px-4 py-3.5" style={{ background: tint }}>
                 <i /> <i /> <i />
               </li>
             )}
@@ -93,7 +94,7 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
 
           {turns.length === 0 && (
             <div className="mt-5 flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
+              {w.demo.suggestions.map((s) => (
                 <button
                   key={s}
                   onClick={() => send(s)}
@@ -108,13 +109,13 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
           {end && (
             <div className="mt-6 rounded-[22px] bg-ink p-5 text-paper">
               <p className="display text-[1.4rem] leading-tight">
-                {end === "down" ? "Mafe no está disponible ahora mismo." : "¿Te gustó cómo te atendió Mafe?"}
+                {end === "down" ? `${w.name} no está disponible ahora mismo.` : `¿Te gustó cómo te atendió ${w.name}?`}
               </p>
               <p className="mt-2 text-[15px] leading-snug text-paper/80">
-                Agenda una llamada con nosotros y construimos tu Mafe a la medida de tu negocio.
+                Agenda una llamada con nosotros y construimos tu {w.name} a la medida de tu negocio.
               </p>
               <a
-                href={whatsappLink("Hola, probé a Mafe en la web y quiero una para mi negocio.")}
+                href={whatsappLink(`Hola, probé a ${w.name} en la web y quiero un helper así para mi negocio.`)}
                 target="_blank"
                 rel="noopener"
                 className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-tomato-deep px-5 py-3 text-[15px] font-bold transition-transform active:scale-[0.97]"
@@ -142,7 +143,7 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
                 maxLength={500}
                 enterKeyHint="send"
                 aria-label="Escribe tu mensaje"
-                placeholder="Escríbele a Mafe…"
+                placeholder={`Escríbele a ${w.name}…`}
                 className="min-w-0 flex-1 rounded-full border border-ink/20 bg-paper px-4 py-3 text-[16px] outline-none focus-visible:border-ink"
               />
               <button
@@ -155,7 +156,7 @@ export default function MafeChat({ open, onOpenChange }: { open: boolean; onOpen
               </button>
             </form>
           )}
-          <p className="mt-2 text-center text-[12px] text-ink-soft">Negocio de ejemplo. No se agenda nada real. No compartas datos personales.</p>
+          <p className="mt-2 text-center text-[12px] text-ink-soft">Negocio de ejemplo: nada de lo que pidas o agendes es real. No compartas datos personales.</p>
         </div>
       </SheetContent>
     </Sheet>

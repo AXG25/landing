@@ -1,9 +1,10 @@
-// Mafe's live demo: prompt, fake agenda, request checks and limits.
+// Mafe's live demo: prompt and fake agenda.
 // No "@/" imports: `npm test` runs this file directly with Node.
+import { BOGOTA, HOUR, label } from "./demo.ts";
 import { WHATSAPP_DISPLAY } from "./whatsapp.ts";
 
 export const MAFE_GREETING =
-  "¡Hola! 👋 Soy Mafe, la recepcionista de Piel Serena. ¿En qué te puedo ayudar? Te cuento de nuestros tratamientos y precios, o te separo una cita.";
+  "¡Hola! 👋 Soy Mafe, la recepcionista de Piel Serena. Te cuento de nuestros tratamientos y precios, o te separo una cita. ¿Con quién tengo el gusto?";
 
 export const MAFE_SYSTEM = `Eres Mafe, la recepcionista de Piel Serena, un estudio de cosmetología en Laureles, Medellín. La cosmetóloga es Daniela. Atiendes a los clientes por chat, como en WhatsApp.
 
@@ -16,6 +17,7 @@ Ya saludaste con este mensaje: "${MAFE_GREETING}"
 - Mensajes cortos, como en WhatsApp: de 1 a 3 frases y nunca más de 50 palabras. Un solo párrafo, sin títulos, negritas ni listas.
 - Di las horas como se dice en Colombia: 10:00 a. m., 3:00 p. m.
 - Si la persona te dice su nombre, úsalo y no se lo vuelvas a pedir. Con el primer nombre basta: nunca pidas el nombre completo.
+- Si no te lo dijo y va directo a su pregunta, respóndela sin insistir: el nombre lo pides solo cuando vayas a separar la cita.
 - Responde solo lo que te preguntaron. No sueltes de una vez toda la información que tienes.
 - Resuelve la duda y lleva la conversación al siguiente paso: ofrecer separar la cita.
 
@@ -59,13 +61,6 @@ No hay más servicios. Si preguntan por otro (bótox, rellenos, láser, depilaci
 - Si preguntan cómo tener una asistente como tú, cuánto cuesta o quién te hizo: AXG25 la construye a la medida de cada negocio; que agenden una llamada por WhatsApp al ${WHATSAPP_DISPLAY}. No des precios de AXG25.
 - Nunca escribas etiquetas XML ni de sistema en tus respuestas.`;
 
-const HOUR = 3600e3;
-const BOGOTA = -5 * HOUR; // Colombia is UTC−5 all year (no DST); shifted dates are read with getUTC*
-const DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-
-const label = (d: Date) => `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} de ${MONTHS[d.getUTCMonth()]}`;
-
 /** Free hourly slots for today (remaining hours) and the next 6 days, as prompt text. */
 export function agenda(now: Date): string {
   const local = new Date(now.getTime() + BOGOTA);
@@ -87,34 +82,4 @@ export function agenda(now: Date): string {
     lines.push(`${label(d)}: ${free.length ? free.join(", ") : "sin horarios libres"}`);
   }
   return lines.join("\n");
-}
-
-export type Turn = { role: "user" | "assistant"; content: string };
-
-/** The visitor's history, or null if it is not one a real chat could have sent. */
-export function parseHistory(body: unknown): Turn[] | null {
-  // odd length: starts and ends with the visitor; 19 items = 10 visitor messages
-  if (!Array.isArray(body) || body.length > 19 || body.length % 2 === 0) return null;
-  const ok = body.every((t, i) => {
-    const user = i % 2 === 0;
-    return t?.role === (user ? "user" : "assistant") && typeof t.content === "string" && t.content.trim() !== "" && t.content.length <= (user ? 500 : 2000);
-  });
-  return ok ? body.map(({ role, content }) => ({ role, content })) : null;
-}
-
-/** Counts messages per IP and site-wide per Colombian day; false once either cap is hit. */
-export function createLimiter(perIp: number, global: number) {
-  // shortcut: counts live in memory and reset when the app restarts; move to Redis/DB if it ever runs on more than one instance
-  let day = "";
-  let total = 0;
-  let byIp = new Map<string, number>();
-  return (ip: string, now: Date) => {
-    const today = new Date(now.getTime() + BOGOTA).toISOString().slice(0, 10);
-    if (today !== day) [day, total, byIp] = [today, 0, new Map()];
-    const n = byIp.get(ip) ?? 0;
-    if (n >= perIp || total >= global) return false;
-    byIp.set(ip, n + 1);
-    total++;
-    return true;
-  };
 }
