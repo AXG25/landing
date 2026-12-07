@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mic } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import Figure from "./Figure";
 import VoiceNote from "./VoiceNote";
@@ -19,11 +19,12 @@ export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { de
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [end, setEnd] = useState<"limit" | "down" | null>(null);
+  const [recording, setRecording] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "end" });
-  }, [turns, busy, end]);
+  }, [turns, busy, recording, end]);
 
   async function send(text: string) {
     text = text.trim();
@@ -50,6 +51,12 @@ export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { de
         setTurns([...history, { role: "assistant", content: reply }]);
       }
       if (!reply.trim()) throw new Error("demo empty");
+      if (w.demo.note && reply.includes("[[nota]]")) {
+        // as on WhatsApp: they read the message while the helper records, then the note arrives
+        setRecording(true);
+        await new Promise((r) => setTimeout(r, 4000));
+        setRecording(false);
+      }
       if (history.filter((t) => t.role === "user").length >= MAX) setEnd("limit");
     } catch {
       setEnd("down");
@@ -91,7 +98,7 @@ export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { de
                       </p>
                     </li>
                   )}
-                  {t.role === "assistant" && w.demo.note && t.content.includes("[[nota]]") && (
+                  {t.role === "assistant" && w.demo.note && t.content.includes("[[nota]]") && !(busy && i === turns.length) && (
                     <li className="flex justify-start">
                       <VoiceNote src={`/audio/notas/${w.id}.mp3`} text={w.demo.note} tint={tint} />
                     </li>
@@ -102,6 +109,12 @@ export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { de
             {busy && turns.at(-1)?.role === "user" && (
               <li aria-label={`${w.name} está escribiendo`} className="typing flex w-fit gap-1 rounded-[18px] rounded-bl-[6px] px-4 py-3.5" style={{ background: tint }}>
                 <i /> <i /> <i />
+              </li>
+            )}
+            {recording && (
+              <li className="flex w-fit items-center gap-2 rounded-[18px] rounded-bl-[6px] px-4 py-2.5 text-[14px] text-ink-soft" style={{ background: tint }}>
+                <Mic aria-hidden className="size-4 text-tomato-deep motion-safe:animate-pulse" />
+                {w.name} está grabando un audio…
               </li>
             )}
           </ul>
