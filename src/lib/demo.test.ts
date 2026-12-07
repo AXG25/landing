@@ -4,6 +4,7 @@ import { createLimiter, parseHistory } from "./demo.ts";
 import { fernandoContext } from "./fernando.ts";
 import { jhonContext } from "./jhon.ts";
 import { agenda } from "./mafe.ts";
+import { YULI_CALL } from "./yuli.ts";
 
 const turns = (n: number) => Array.from({ length: n }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `m${i}` }));
 
@@ -69,4 +70,15 @@ test("fernandoContext: open hours, after closing, Saturday night and Sunday", ()
   assert.match(at("2026-12-06T01:00:00Z"), /cerrado: abre el lunes/); // Saturday 8:00 p. m.
   assert.match(at("2026-12-06T15:00:00Z"), /cerrado: abre mañana lunes/); // Sunday 10:00 a. m.
   assert.match(at("2026-12-07T13:00:00Z"), /cerrado: abre hoy/); // Monday 8:00 a. m.
+});
+
+test("Yuli's call: every answer leads somewhere, every clip is reachable, every path ends", () => {
+  const seen = new Set(["inicio"]);
+  for (const id of seen) {
+    const node = YULI_CALL[id];
+    assert.ok(node, `missing node ${id}`);
+    assert.ok(node.end ? !node.options : node.options?.length, `${id} must either end or offer answers`);
+    for (const o of node.options ?? []) seen.add(o.next);
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(YULI_CALL).sort());
 });

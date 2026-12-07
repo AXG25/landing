@@ -4,6 +4,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Figure from "./Figure";
 import HelperChat from "./HelperChat";
+import YuliCall from "./YuliCall";
 import { useHydrated, useSeen } from "./Play";
 import { WORKERS } from "./workers";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -101,15 +102,16 @@ export default function Team() {
             <WhatsAppIcon className="size-4 sm:size-[18px]" />
             Quiero a {w.name}
           </a>
-          {w.demo && (
+          {(w.demo || w.call) && (
             <button
               onClick={() => setTrying(w.id)}
               className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 ${onDark ? "border-paper" : "border-ink"} px-3.5 py-[10px] text-[14px] font-semibold sm:gap-2.5 sm:px-5 sm:text-[15px] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]`}
             >
-              <MessageCircle aria-hidden className="size-4 sm:size-[18px]" />
-              {/* phones: just "Probar", so it fits beside "Quiero a …" */}
+              {w.call ? <Phone aria-hidden className="size-4 sm:size-[18px]" /> : <MessageCircle aria-hidden className="size-4 sm:size-[18px]" />}
+              {/* phones: just "Probar"/"Llamar", so it fits beside "Quiero a …" */}
               <span>
-                Probar<span className="max-sm:sr-only"> a {w.name}</span>
+                {w.call ? "Llamar" : "Probar"}
+                <span className="max-sm:sr-only"> a {w.name}</span>
               </span>
             </button>
           )}
@@ -158,6 +160,7 @@ export default function Team() {
         </div>
       </div>
       {/* one chat per helper, kept mounted so each conversation survives closing it */}
+      {WORKERS.map((x) => x.call && <YuliCall key={x.id} w={x} open={trying === x.id} onOpenChange={(o) => setTrying(o ? x.id : null)} />)}
       {WORKERS.map((x) => x.demo && <HelperChat key={x.id} w={{ ...x, demo: x.demo }} open={trying === x.id} onOpenChange={(o) => setTrying(o ? x.id : null)} />)}
     </div>
   );

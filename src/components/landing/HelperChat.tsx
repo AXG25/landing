@@ -106,25 +106,7 @@ export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { de
             </div>
           )}
 
-          {end && (
-            <div className="mt-6 rounded-[22px] bg-ink p-5 text-paper">
-              <p className="display text-[1.4rem] leading-tight">
-                {end === "down" ? `${w.name} no está disponible ahora mismo.` : `¿Te gustó cómo te atendió ${w.name}?`}
-              </p>
-              <p className="mt-2 text-[15px] leading-snug text-paper/80">
-                Agenda una llamada con nosotros y construimos tu {w.name} a la medida de tu negocio.
-              </p>
-              <a
-                href={whatsappLink(`Hola, probé a ${w.name} en la web y quiero un helper así para mi negocio.`)}
-                target="_blank"
-                rel="noopener"
-                className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-tomato-deep px-5 py-3 text-[15px] font-bold transition-transform active:scale-[0.97]"
-              >
-                <WhatsAppIcon className="size-[18px]" />
-                Agendar mi llamada
-              </a>
-            </div>
-          )}
+          {end && <DemoEnd name={w.name} down={end === "down"} />}
           <div ref={bottom} />
         </div>
 
@@ -160,5 +142,24 @@ export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { de
         </div>
       </SheetContent>
     </Sheet>
+  );
+}
+
+/** The card a demo ends with: invite to build one like it. */
+export function DemoEnd({ name, down }: { name: string; down?: boolean }) {
+  return (
+    <div className="mt-6 rounded-[22px] bg-ink p-5 text-paper">
+      <p className="display text-[1.4rem] leading-tight">{down ? `${name} no está disponible ahora mismo.` : `¿Te gustó cómo te atendió ${name}?`}</p>
+      <p className="mt-2 text-[15px] leading-snug text-paper/80">Agenda una llamada con nosotros y construimos tu {name} a la medida de tu negocio.</p>
+      <a
+        href={whatsappLink(`Hola, probé a ${name} en la web y quiero un helper así para mi negocio.`)}
+        target="_blank"
+        rel="noopener"
+        className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-tomato-deep px-5 py-3 text-[15px] font-bold transition-transform active:scale-[0.97]"
+      >
+        <WhatsAppIcon className="size-[18px]" />
+        Agendar mi llamada
+      </a>
+    </div>
   );
 }
