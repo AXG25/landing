@@ -11,12 +11,14 @@ import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
 
 const TRADES = [
-  { name: "Restaurantes", line: "Pedidos y domicilios por WhatsApp, sin dejar la cocina.", color: "var(--tomato)" },
   { name: "Barberías", line: "La agenda llena sin contestar con las tijeras en la mano.", color: "var(--sun)" },
-  { name: "Clínicas", line: "Citas, confirmaciones y recordatorios para que nadie falte.", color: "var(--mint)" },
-  { name: "Odontologías", line: "Valoraciones agendadas y dudas de tratamiento resueltas.", color: "var(--cobalt)" },
-  { name: "Estudios de tatuaje", line: "Cotizaciones, referencias y cuidados antes y después.", color: "var(--lilac)" },
-  { name: "Tiendas online", line: "Compradores atendidos, pedidos al día e inventario en orden.", color: "var(--tangerine)" },
+  { name: "Cosmetologías", line: "Citas, precios y cuidados explicados, y un recordatorio el día antes.", color: "var(--lilac)" },
+  { name: "Spas", line: "Reservas y paquetes vendidos mientras tu equipo atiende.", color: "var(--mint)" },
+  { name: "Restaurantes", line: "Pedidos y domicilios por WhatsApp, sin dejar la cocina.", color: "var(--tomato)" },
+  { name: "Heladerías", line: "Domicilios y pedidos para fiestas atendidos al instante, incluso en la hora pico.", color: "var(--tangerine)" },
+  { name: "Estudios de tatuaje", line: "Cotizaciones, referencias y cuidados antes y después.", color: "var(--cobalt)" },
+  { name: "Clínicas odontológicas", line: "Valoraciones agendadas, citas confirmadas y dudas de tratamiento resueltas.", color: "var(--mint)" },
+  { name: "Veterinarias", line: "Llamadas contestadas, vacunas al día y las urgencias directo al veterinario.", color: "var(--sun)" },
 ];
 
 const STEPS = [
