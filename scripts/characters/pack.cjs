@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- a plain Node script */
 // Turns plush.py's renders into the site's assets.
 // Usage: node scripts/characters/pack.cjs <render-dir>
 // - public/workers/<name>.webp: portraits sharing one square crop (the union of their bounds), so scale matches

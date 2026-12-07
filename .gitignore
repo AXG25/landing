@@ -54,5 +54,5 @@ logs/
 deploy/
 deploy.tar.gz
 
-# Skills directory
-/skills/.stats.json*
+# local site stats (the server keeps its own in /var/www/landing)
+.stats.json*
