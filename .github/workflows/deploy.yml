@@ -66,7 +66,7 @@ jobs:
             echo "After extract:"
             ls -la .next/standalone/server.js
             # Mafe's demo chat: Next's standalone server loads this file at start; root-only
-            (umask 077; printf 'ANTHROPIC_API_KEY=%s\n' '${{ secrets.ANTHROPIC_API_KEY }}' > .next/standalone/.env.production.local)
+            (umask 077; printf 'ANTHROPIC_API_KEY=%s\nSTATS_FILE=/var/www/landing/stats.json\n' '${{ secrets.ANTHROPIC_API_KEY }}' > .next/standalone/.env.production.local)
             echo "Restarting PM2..."
             pm2 restart ecosystem.config.js --env production || pm2 start ecosystem.config.js --env production
             pm2 save

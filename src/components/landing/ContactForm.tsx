@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "./Stats";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { WORKERS } from "./workers";
@@ -25,6 +26,7 @@ export default function ContactForm() {
 *Negocio:* ${form.business}
 *Helper que me interesa:* ${form.role || "No sé todavía"}
 *Lo que más tiempo me quita:* ${form.need}`;
+    track("formulario");
     window.open(whatsappLink(msg), "_blank", "noopener");
   };
 
@@ -65,6 +67,17 @@ export default function ContactForm() {
           className={`${field} resize-none`}
           placeholder="Contesto WhatsApp entre cliente y cliente y se me pierden pedidos."
         />
+      </label>
+
+      <label className="mt-6 flex cursor-pointer items-start gap-3 text-[14px] leading-snug text-ink-soft">
+        <input required type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-ink" />
+        <span>
+          Autorizo a AXG25 a tratar mis datos según la{" "}
+          <a href="/privacidad" target="_blank" className="font-semibold text-ink underline underline-offset-4">
+            política de tratamiento de datos
+          </a>
+          .
+        </span>
       </label>
 
       <button

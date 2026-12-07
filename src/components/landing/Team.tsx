@@ -4,6 +4,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Figure from "./Figure";
 import HelperChat from "./HelperChat";
+import { track } from "./Stats";
 import YuliCall from "./YuliCall";
 import { useHydrated, useSeen } from "./Play";
 import { WORKERS } from "./workers";
@@ -104,7 +105,7 @@ export default function Team() {
           </a>
           {(w.demo || w.call) && (
             <button
-              onClick={() => setTrying(w.id)}
+              onClick={() => (setTrying(w.id), track(`probar:${w.id}`))}
               className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 ${onDark ? "border-paper" : "border-ink"} px-3.5 py-[10px] text-[14px] font-semibold sm:gap-2.5 sm:px-5 sm:text-[15px] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]`}
             >
               {w.call ? <Phone aria-hidden className="size-4 sm:size-[18px]" /> : <MessageCircle aria-hidden className="size-4 sm:size-[18px]" />}

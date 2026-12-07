@@ -4,21 +4,22 @@ import ContactForm from "@/components/landing/ContactForm";
 import Play from "@/components/landing/Play";
 import feet from "@/components/landing/feet.json";
 import StickyCTA from "@/components/landing/StickyCTA";
+import Stats from "@/components/landing/Stats";
 import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import { WORKERS } from "@/components/landing/workers";
+import { Plus } from "lucide-react";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
 
+// each category, then every business that fits it, as one line of text
 const TRADES = [
-  { name: "Barberías", line: "La agenda llena sin contestar con las tijeras en la mano.", color: "var(--sun)" },
-  { name: "Cosmetologías", line: "Citas, precios y cuidados explicados, y un recordatorio el día antes.", color: "var(--lilac)" },
-  { name: "Spas", line: "Reservas y paquetes vendidos mientras tu equipo atiende.", color: "var(--mint)" },
-  { name: "Restaurantes", line: "Pedidos y domicilios por WhatsApp, sin dejar la cocina.", color: "var(--tomato)" },
-  { name: "Heladerías", line: "Domicilios y pedidos para fiestas atendidos al instante, incluso en la hora pico.", color: "var(--tangerine)" },
-  { name: "Estudios de tatuaje", line: "Cotizaciones, referencias y cuidados antes y después.", color: "var(--cobalt)" },
-  { name: "Clínicas odontológicas", line: "Valoraciones agendadas, citas confirmadas y dudas de tratamiento resueltas.", color: "var(--mint)" },
-  { name: "Veterinarias", line: "Llamadas contestadas, vacunas al día y las urgencias directo al veterinario.", color: "var(--sun)" },
+  { name: "Belleza y cuidado personal", list: "Barberías, peluquerías, cosmetologías, centros de estética, spas, salones de uñas, cejas y pestañas.", color: "var(--lilac)" },
+  { name: "Salud", list: "Clínicas odontológicas, consultorios médicos, fisioterapia, psicología, nutrición, ópticas y laboratorios.", color: "var(--mint)" },
+  { name: "Mascotas", list: "Veterinarias, peluquerías caninas, tiendas de mascotas, guarderías y hoteles para mascotas.", color: "var(--sun)" },
+  { name: "Comida", list: "Restaurantes, pizzerías, heladerías, panaderías, pastelerías, cafeterías y comidas rápidas.", color: "var(--tomato)" },
+  { name: "Tiendas", list: "Tiendas en línea, tiendas de ropa, minimercados, tiendas de barrio, droguerías, ferreterías y papelerías.", color: "var(--tangerine)" },
+  { name: "Estudios y servicios", list: "Estudios de tatuaje, gimnasios, academias, fotógrafos, talleres de carros y motos, y lavaderos.", color: "var(--cobalt)" },
 ];
 
 const STEPS = [
@@ -40,6 +41,25 @@ const NIGHT = [
 const BEAT: Record<string, number> = { mafe: 0.4, fernando: 2.9, manuela: 1.6, yuli: 3.7, jhon: 1.1, jairo: 4.4 };
 const beat = (n: string) => ({ "--d": `${-BEAT[n]}s` }) as React.CSSProperties;
 
+const FAQ: { q: string; a: React.ReactNode }[] = [
+  { q: "¿Qué es un helper?", a: "Un asistente con inteligencia artificial que atiende a tus clientes por ti, a cualquier hora: agenda citas, toma pedidos, contesta llamadas y resuelve dudas con tus precios, tus horarios y tu forma de hablar." },
+  { q: "¿Funciona con el WhatsApp de mi negocio?", a: "Sí. Tus clientes le escriben al WhatsApp de tu negocio como siempre y el helper les contesta. En la primera llamada te explicamos cómo queda conectado tu número." },
+  { q: "¿Qué pasa si un cliente quiere hablar con una persona?", a: "El helper te pasa la conversación con un resumen de lo que el cliente necesita, para que no tengas que volver a preguntarle. Lo mismo hace con lo delicado, como una urgencia." },
+  { q: "¿Y si le preguntan algo que no sabe?", a: "No inventa. Responde solo con la información de tu negocio y, si no tiene la respuesta, te pasa la conversación." },
+  { q: "¿Necesito saber de tecnología?", a: "No. Nos cuentas cómo atiendes y nosotros lo armamos, lo conectamos y lo cuidamos. Tú solo lo pruebas antes de que empiece a atender." },
+  { q: "¿Puedo cambiar precios, horarios o servicios después?", a: "Sí. Nos escribes y lo actualizamos. Además, lo vamos mejorando con lo que preguntan tus clientes." },
+  { q: "¿Cuánto cuesta y en cuánto tiempo queda listo?", a: "Depende de lo que haga tu helper y de cómo atiendes hoy. En una llamada corta por WhatsApp te damos el precio y la fecha de entrega exactos." },
+  {
+    q: "¿Qué pasa con los datos de mis clientes?",
+    a: (
+      <>
+        Se usan solo para atenderlos en nombre de tu negocio: nunca los vendemos ni los usamos para otra cosa. Te lo contamos todo en nuestra{" "}
+        <a href="/privacidad" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">política de tratamiento de datos</a>.
+      </>
+    ),
+  },
+];
+
 const CUSTOM = ["Cobrar a quien está atrasado", "Responder reseñas", "Enviar cotizaciones", "Hacer seguimiento a clientes", "Confirmar entregas"];
 
 export default function Home() {
@@ -55,6 +75,7 @@ export default function Home() {
               <li><a className="transition-colors hover:text-ink" href="#equipo">El equipo</a></li>
               <li><a className="transition-colors hover:text-ink" href="#a-tu-medida">A tu medida</a></li>
               <li><a className="transition-colors hover:text-ink" href="#como-funciona">Cómo funciona</a></li>
+              <li><a className="transition-colors hover:text-ink" href="#preguntas">Preguntas</a></li>
             </ul>
             <a
               href={whatsappLink()}
@@ -228,7 +249,7 @@ export default function Home() {
                     <span aria-hidden className="size-3.5 shrink-0 rounded-full border-2 border-ink" style={{ background: t.color }} />
                     {t.name}
                   </p>
-                  <p className="pl-[1.625rem] text-[1.1rem] text-ink-soft sm:pl-0">{t.line}</p>
+                  <p className="pl-[1.625rem] text-[1.1rem] text-ink-soft sm:pl-0">{t.list}</p>
                 </li>
               ))}
             </ul>
@@ -252,6 +273,24 @@ export default function Home() {
                 </li>
               ))}
             </Play>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="preguntas" className="pt-24 sm:pt-36">
+          <div className={wrap}>
+            <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Preguntas frecuentes.</h2>
+            <div className="mt-10 border-t-2 border-ink">
+              {FAQ.map((f) => (
+                <details key={f.q} className="group border-b border-ink/15">
+                  <summary className="display flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[clamp(1.2rem,2.4vw,1.5rem)] [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <Plus aria-hidden className="size-6 shrink-0 transition-transform duration-200 group-open:rotate-45" />
+                  </summary>
+                  <p className="max-w-[62ch] pb-6 text-[1.1rem] leading-relaxed text-ink-soft">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -281,13 +320,17 @@ export default function Home() {
           <p>
             <span className="display text-[1.2rem] text-ink">AXG25</span> · Helpers con IA · © 2026
           </p>
-          <a href={whatsappLink()} target="_blank" rel="noopener" className="font-semibold text-ink hover:underline underline-offset-4">
-            WhatsApp {WHATSAPP_DISPLAY}
-          </a>
+          <div className="flex gap-6">
+            <a href="/privacidad" className="hover:underline underline-offset-4">Tratamiento de datos</a>
+            <a href={whatsappLink()} target="_blank" rel="noopener" className="font-semibold text-ink hover:underline underline-offset-4">
+              WhatsApp {WHATSAPP_DISPLAY}
+            </a>
+          </div>
         </div>
       </footer>
 
       <StickyCTA />
+      <Stats />
     </>
   );
 }

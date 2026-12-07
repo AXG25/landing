@@ -55,4 +55,4 @@ deploy/
 deploy.tar.gz
 
 # Skills directory
-/skills/
+/skills/.stats.json*
