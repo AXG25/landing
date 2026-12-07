@@ -1,6 +1,7 @@
 import { FERNANDO_GREETING } from "@/lib/fernando";
 import { JHON_GREETING } from "@/lib/jhon";
 import { MAFE_GREETING } from "@/lib/mafe";
+import { MANUELA_GREETING } from "@/lib/manuela";
 
 export type Worker = {
   id: string;
@@ -93,6 +94,11 @@ export const WORKERS: Worker[] = [
     short: "Tienda online",
     color: "var(--lilac)",
     trait: "Tiene la tienda al día, hasta de madrugada.",
+    demo: {
+      place: "Lila Activa",
+      greeting: MANUELA_GREETING,
+      suggestions: ["¿Dónde va mi pedido 1043?", "¿Qué talla de leggings me sirve?", "Quiero cambiar una talla"],
+    },
     does: ["Responde a compradores y sigue pedidos", "Actualiza productos, precios y estados", "Avisa de pagos, envíos y devoluciones"],
     chat: [
       { from: "cliente", text: "Pagué ayer y no me ha llegado la guía de envío." },

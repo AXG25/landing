@@ -4,6 +4,7 @@ import { createLimiter, parseHistory } from "./demo.ts";
 import { fernandoContext } from "./fernando.ts";
 import { jhonContext } from "./jhon.ts";
 import { agenda } from "./mafe.ts";
+import { manuelaContext } from "./manuela.ts";
 import { YULI_CALL } from "./yuli.ts";
 
 const turns = (n: number) => Array.from({ length: n }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `m${i}` }));
@@ -81,4 +82,12 @@ test("Yuli's call: every answer leads somewhere, every clip is reachable, every 
     for (const o of node.options ?? []) seen.add(o.next);
   }
   assert.deepEqual([...seen].sort(), Object.keys(YULI_CALL).sort());
+});
+
+test("manuelaContext: same-day dispatch before 2:00 p. m., Monday after Saturday noon", () => {
+  const at = (iso: string) => manuelaContext(new Date(iso));
+  assert.match(at("2026-12-07T15:00:00Z"), /sale hoy/); // Monday 10:00 a. m.
+  assert.match(at("2026-12-07T20:00:00Z"), /sale mañana/); // Monday 3:00 p. m.
+  assert.match(at("2026-12-05T20:00:00Z"), /sale el lunes/); // Saturday 3:00 p. m.
+  assert.match(at("2026-12-06T15:00:00Z"), /sale el lunes/); // Sunday
 });
