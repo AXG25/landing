@@ -1,8 +1,8 @@
-import { FERNANDO_GREETING } from "@/lib/fernando";
-import { JAIRO_GREETING } from "@/lib/jairo";
-import { JHON_GREETING } from "@/lib/jhon";
-import { MAFE_GREETING } from "@/lib/mafe";
-import { MANUELA_GREETING } from "@/lib/manuela";
+import { FERNANDO_GREETING, FERNANDO_NOTE } from "@/lib/fernando";
+import { JAIRO_GREETING, JAIRO_NOTE } from "@/lib/jairo";
+import { JHON_GREETING, JHON_NOTE } from "@/lib/jhon";
+import { MAFE_GREETING, MAFE_NOTE } from "@/lib/mafe";
+import { MANUELA_GREETING, MANUELA_NOTE } from "@/lib/manuela";
 
 export type Worker = {
   id: string;
@@ -16,7 +16,7 @@ export type Worker = {
   // synthetic sample, labelled "Ilustrativo" where shown
   chat: { from: "cliente" | "worker"; text: string }[];
   // live demo ("Probar a …"): served by /api/demo/<id>
-  demo?: { place: string; greeting: string; suggestions: string[] };
+  demo?: { place: string; greeting: string; suggestions: string[]; note?: string }; // note: what the voice note says, public/audio/notas/<id>.mp3
 };
 
 export const WORKERS: Worker[] = [
@@ -30,6 +30,7 @@ export const WORKERS: Worker[] = [
     demo: {
       place: "Piel Serena",
       greeting: MAFE_GREETING,
+      note: MAFE_NOTE,
       suggestions: ["¿Qué servicios tienen?", "Quiero agendar una limpieza facial", "¿Qué debo hacer antes de un peeling?"],
     },
     does: ["Muestra los horarios libres y separa la cita", "Confirma y manda recordatorio antes", "Reprograma o cancela sin que tengas que soltar lo que estás haciendo"],
@@ -48,6 +49,7 @@ export const WORKERS: Worker[] = [
     demo: {
       place: "Horno Rojo Pizzería",
       greeting: JHON_GREETING,
+      note: JHON_NOTE,
       suggestions: ["¿Qué pizzas tienen?", "Quiero una familiar a domicilio", "¿Cuánto cuesta el domicilio?"],
     },
     does: ["Muestra la carta y explica cada plato", "Arma el pedido, suma el total y pide la dirección", "Se lo pasa listo a tu cocina o a tu equipo"],
@@ -66,6 +68,7 @@ export const WORKERS: Worker[] = [
     demo: {
       place: "Aguja Azul Tattoo",
       greeting: FERNANDO_GREETING,
+      note: FERNANDO_NOTE,
       suggestions: ["¿Cuánto vale un tatuaje pequeño?", "¿Cómo me preparo para mi primer tatuaje?", "¿Cómo cuido un tatuaje nuevo?"],
     },
     does: ["Precios, horarios, ubicación y formas de pago", "Lo que hay que saber antes de un servicio: cómo prepararse, cuánto dura y qué cuidados tener", "Si no sabe algo, le pasa la conversación a tu equipo"],
@@ -98,6 +101,7 @@ export const WORKERS: Worker[] = [
     demo: {
       place: "Lila Activa",
       greeting: MANUELA_GREETING,
+      note: MANUELA_NOTE,
       suggestions: ["¿Dónde va mi pedido 1043?", "¿Qué talla de leggings me sirve?", "Quiero cambiar una talla"],
     },
     does: ["Responde a compradores y sigue pedidos", "Actualiza productos, precios y estados", "Avisa de pagos, envíos y devoluciones"],
@@ -116,6 +120,7 @@ export const WORKERS: Worker[] = [
     demo: {
       place: "Minimercado La Despensa",
       greeting: JAIRO_GREETING,
+      note: JAIRO_NOTE,
       suggestions: ["¿Qué se está acabando?", "Vendí 5 bolsas de leche", "Ármeme el pedido de la semana"],
     },
     does: ["Descuenta lo que se vende en tiempo real", "Te avisa antes de que algo se acabe", "Te arma la lista de compras"],

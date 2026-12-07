@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import Figure from "./Figure";
+import VoiceNote from "./VoiceNote";
 import WhatsAppIcon from "./WhatsAppIcon";
 import type { Worker } from "./workers";
 import type { Turn } from "@/lib/demo";
@@ -75,16 +76,29 @@ export default function HelperChat({ w, open, onOpenChange }: { w: Worker & { de
 
         <div className="flex-1 overflow-y-auto px-4 py-5">
           <ul role="log" className="space-y-3">
-            {[{ role: "assistant", content: w.demo.greeting } as Turn, ...turns].map((t, i) => (
-              <li key={i} className={`flex ${t.role === "user" ? "justify-end" : "justify-start"}`}>
-                <p
-                  className={`max-w-[85%] whitespace-pre-line rounded-[18px] px-4 py-2.5 text-[15px] leading-snug ${t.role === "user" ? "rounded-br-[6px] bg-ground-deep" : "rounded-bl-[6px]"}`}
-                  style={t.role === "user" ? undefined : { background: tint }}
-                >
-                  {t.content}
-                </p>
-              </li>
-            ))}
+            {[{ role: "assistant", content: w.demo.greeting } as Turn, ...turns].map((t, i) => {
+              // "[[nota]]" asks for the voice note; cut at "[[" so a half-streamed marker never shows
+              const text = t.content.split("[[")[0].trimEnd();
+              return (
+                <Fragment key={i}>
+                  {text && (
+                    <li className={`flex ${t.role === "user" ? "justify-end" : "justify-start"}`}>
+                      <p
+                        className={`max-w-[85%] whitespace-pre-line rounded-[18px] px-4 py-2.5 text-[15px] leading-snug ${t.role === "user" ? "rounded-br-[6px] bg-ground-deep" : "rounded-bl-[6px]"}`}
+                        style={t.role === "user" ? undefined : { background: tint }}
+                      >
+                        {text}
+                      </p>
+                    </li>
+                  )}
+                  {t.role === "assistant" && w.demo.note && t.content.includes("[[nota]]") && (
+                    <li className="flex justify-start">
+                      <VoiceNote src={`/audio/notas/${w.id}.mp3`} text={w.demo.note} tint={tint} />
+                    </li>
+                  )}
+                </Fragment>
+              );
+            })}
             {busy && turns.at(-1)?.role === "user" && (
               <li aria-label={`${w.name} está escribiendo`} className="typing flex w-fit gap-1 rounded-[18px] rounded-bl-[6px] px-4 py-3.5" style={{ background: tint }}>
                 <i /> <i /> <i />
