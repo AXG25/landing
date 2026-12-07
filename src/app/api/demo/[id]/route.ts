@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { createLimiter, parseHistory } from "@/lib/demo";
 import { FERNANDO_SYSTEM, fernandoContext } from "@/lib/fernando";
+import { JAIRO_SYSTEM, jairoContext } from "@/lib/jairo";
 import { JHON_SYSTEM, jhonContext } from "@/lib/jhon";
 import { MAFE_SYSTEM, agenda } from "@/lib/mafe";
 import { MANUELA_SYSTEM, manuelaContext } from "@/lib/manuela";
@@ -13,6 +14,7 @@ const DEMOS: Record<string, { system: string; context: (now: Date) => string; fa
   mafe: { system: MAFE_SYSTEM, context: agenda, fallback: "Con eso no te puedo ayudar, pero con gusto te ayudo con tu cita 😊" },
   jhon: { system: JHON_SYSTEM, context: jhonContext, fallback: "Con eso no te puedo ayudar, pero con gusto te tomo el pedido 🍕" },
   manuela: { system: MANUELA_SYSTEM, context: manuelaContext, fallback: "Con eso no te puedo ayudar, pero con gusto te ayudo con tu compra o tu pedido 💜" },
+  jairo: { system: JAIRO_SYSTEM, context: jairoContext, fallback: "Con eso no le puedo ayudar, pero con gusto le reviso el inventario 📦" },
   fernando: { system: FERNANDO_SYSTEM, context: fernandoContext, fallback: "Con eso no le puedo ayudar, pero con gusto le resuelvo cualquier duda sobre su tatuaje 😊" },
 };
 

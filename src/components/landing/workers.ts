@@ -1,4 +1,5 @@
 import { FERNANDO_GREETING } from "@/lib/fernando";
+import { JAIRO_GREETING } from "@/lib/jairo";
 import { JHON_GREETING } from "@/lib/jhon";
 import { MAFE_GREETING } from "@/lib/mafe";
 import { MANUELA_GREETING } from "@/lib/manuela";
@@ -112,6 +113,11 @@ export const WORKERS: Worker[] = [
     short: "Inventario",
     color: "var(--tangerine)",
     trait: "Cuenta las cajas dos veces antes de avisar que algo se va a acabar.",
+    demo: {
+      place: "Minimercado La Despensa",
+      greeting: JAIRO_GREETING,
+      suggestions: ["¿Qué se está acabando?", "Vendí 5 bolsas de leche", "Ármeme el pedido de la semana"],
+    },
     does: ["Descuenta lo que se vende en tiempo real", "Te avisa antes de que algo se acabe", "Te arma la lista de compras"],
     chat: [
       { from: "worker", text: "Quedan 6 bolsas de arroz: alcanza hasta el jueves. ¿Le agrego 20 al pedido del proveedor?" },

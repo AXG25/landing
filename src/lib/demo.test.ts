@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createLimiter, parseHistory } from "./demo.ts";
 import { fernandoContext } from "./fernando.ts";
+import { jairoContext } from "./jairo.ts";
 import { jhonContext } from "./jhon.ts";
 import { agenda } from "./mafe.ts";
 import { manuelaContext } from "./manuela.ts";
@@ -90,4 +91,17 @@ test("manuelaContext: same-day dispatch before 2:00 p. m., Monday after Saturday
   assert.match(at("2026-12-07T20:00:00Z"), /sale mañana/); // Monday 3:00 p. m.
   assert.match(at("2026-12-05T20:00:00Z"), /sale el lunes/); // Saturday 3:00 p. m.
   assert.match(at("2026-12-06T15:00:00Z"), /sale el lunes/); // Sunday
+});
+
+test("jairoContext: how long stock lasts and the suggested order, worked out in code", () => {
+  const c = jairoContext(new Date("2026-12-07T16:00:00Z")); // Monday 11:00 a. m.
+  const line = (name: string) => c.split("\n").find((l) => l.startsWith(`- ${name}:`)) ?? "";
+  assert.match(line("Arroz 1 kg"), /6 bolsas.*alcanza hasta el miércoles 9 de diciembre.*POR ACABARSE/); // 2 a day: Mon, Tue, Wed
+  assert.match(line("Panela"), /se acaba hoy.*POR ACABARSE/);
+  assert.match(line("Café 500 g"), /más de una semana/);
+  assert.doesNotMatch(line("Aceite 1 L"), /POR ACABARSE/);
+  assert.match(line("Abarrotes Central"), /Arroz 1 kg x 25 bolsas \(\$95\.000\), Panela x 36 panelas \(\$82\.800\)\. Total \$177\.800/);
+  assert.match(line("Lácteos La Vaquita"), /Leche 1 L x 24 bolsas.*Huevos x 10 cubetas de 30.*Total \$236\.400/);
+  assert.match(line("Bebidas del Norte"), /Cerveza en lata x 72 latas \(\$187\.200\)/);
+  assert.match(c, /Total de todos los pedidos: \$601\.400\./);
 });
