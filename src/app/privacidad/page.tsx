@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import Back from "./Back";
 
 export const metadata: Metadata = {
   title: "Política de tratamiento de datos — AXG25",
@@ -15,9 +16,17 @@ export default function Privacidad() {
       {WHATSAPP_DISPLAY}
     </a>
   );
+  const email = (
+    <a href="mailto:guerra.cuadros25@gmail.com" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">
+      guerra.cuadros25@gmail.com
+    </a>
+  );
   return (
     <main className="mx-auto w-full max-w-[46rem] px-4 pt-10 pb-24 text-[1.05rem] leading-relaxed text-ink-soft sm:px-8 sm:pt-16">
-      <a href="/" className="display text-[1.6rem] tracking-[-0.04em] text-ink">AXG25</a>
+      <div className="flex items-center justify-between">
+        <a href="/" className="display text-[1.6rem] tracking-[-0.04em] text-ink">AXG25</a>
+        <Back className="inline-flex items-center rounded-full border-2 border-ink px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper" />
+      </div>
       <h1 className="display mt-10 text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.05] text-ink">Política de tratamiento de datos personales</h1>
       <p className="mt-3 text-[14px]">Vigente desde el 7 de diciembre de 2026.</p>
 
@@ -26,7 +35,7 @@ export default function Privacidad() {
       </p>
 
       <h2 className={h2}>Quién es el responsable</h2>
-      <p className="mt-3">AXG25, Colombia. Nos puedes escribir por WhatsApp al {whatsapp}.</p>
+      <p className="mt-3">AXG25, Medellín, Colombia. Nos puedes escribir por WhatsApp al {whatsapp} o al correo {email}.</p>
 
       <h2 className={h2}>Qué datos tratamos y para qué</h2>
       <ul className={list}>
@@ -66,7 +75,7 @@ export default function Privacidad() {
       </ul>
 
       <h2 className={h2}>Cómo ejercerlos</h2>
-      <p className="mt-3">Escríbenos por WhatsApp al {whatsapp} con tu nombre, tu número y lo que necesitas.</p>
+      <p className="mt-3">Escríbenos por WhatsApp al {whatsapp} o al correo {email} con tu nombre, tu número y lo que necesitas.</p>
       <ul className={list}>
         <li>
           <strong className="text-ink">Consultas:</strong> te respondemos en máximo 10 días hábiles. Si no alcanzamos, te avisamos por qué y te respondemos en máximo 5 días hábiles más.
@@ -83,6 +92,8 @@ export default function Privacidad() {
 
       <h2 className={h2}>Cambios</h2>
       <p className="mt-3">Si cambiamos esta política, publicaremos aquí la nueva versión con su fecha.</p>
+
+      <Back className="mt-12 inline-flex items-center rounded-full border-2 border-ink px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper" />
     </main>
   );
 }

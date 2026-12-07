@@ -73,7 +73,7 @@ export default function ContactForm() {
         <input required type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-ink" />
         <span>
           Autorizo a AXG25 a tratar mis datos según la{" "}
-          <a href="/privacidad" target="_blank" className="font-semibold text-ink underline underline-offset-4">
+          <a href="/privacidad" className="font-semibold text-ink underline underline-offset-4">
             política de tratamiento de datos
           </a>
           .
