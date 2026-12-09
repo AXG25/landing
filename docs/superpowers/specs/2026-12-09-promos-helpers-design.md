@@ -164,7 +164,7 @@ ya está en la agenda.
 - **Texto:**
   0:24.8 «Refuerzos para tu equipo. Las 24 horas.» (el titular de la web) ·
   0:27.5 «AXG25 · Asistentes con IA para WhatsApp, citas, pedidos y llamadas.»
-- **Voz** (0:26.5), Jhon en el video 1 y Yuli en el video 2: «Somos los helpers de AXG25.»
+- **Voz** (0:26.5), Jhon en el video 1 y Yuli en el video 2: «Estamos listos para ayudarte.»
 - **Sonido:** un «pop» por cada helper (escalonados) y un sello sonoro de marimba de tres notas
   con el logo. El sello es el mismo en los dos videos.
 
@@ -221,8 +221,13 @@ la misma descripción; si un clip le cambia la forma (brazos, boca, otro color),
 | Yuli | Andrea (paisa) | `qHkrJuifPpn95wK3rm2A` |
 
 Frases a grabar: Jhon: «Tranquilo. Yo atiendo.» · «Pedido confirmado. Pasa a cocina.» ·
-«Somos los helpers de AXG25.» — Yuli: «Veterinaria La Manada, buenas noches. Le habla Yuli.» ·
-«Listo pues: Toby queda mañana a las diez.» · «Somos los helpers de AXG25.»
+«Estamos listos para ayudarte.» — Yuli: «Veterinaria La Manada, buenas noches. Le habla Yuli.» ·
+«Listo pues: Toby queda mañana a las diez.» · «Estamos listos para ayudarte.»
+
+**Si alguna voz dice la marca** (ninguna de estas frases la dice): AXG25 significa
+*Automation Xtreme Generation, 25 hours a day* y se pronuncia en inglés, «ei ex yi tueni
+faiv»; «helpers» se dice «jélpers». Escribirlo así en el texto de la voz, porque ElevenLabs
+lee tal cual.
 
 **Efectos (Sound Effects):**
 

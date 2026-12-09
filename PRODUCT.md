@@ -25,7 +25,7 @@ Leads arrive through the contact form, which opens WhatsApp with a prefilled mes
 - WhatsApp number for the contact form: +57 302 547 9797 (src/lib/whatsapp.ts).
 
 ## Brand Commitments
-Name: AXG25. No logo asset in the repo. Owner wants the workers presented as friendly characters with personalities (like little figures) so no customer feels excluded; explicitly not an office/corporate look. Workers carry Colombian names (Mafe, Jhon Fredy, Don Hernando, Yuli, Manuela, Don Jairo) and distinct looks; owner asked for glasses on the advisor and a French beret on the e-commerce worker. Voice: Spanish, direct, talks to an owner, not to a corporate buyer.
+Name: AXG25, short for "Automation Xtreme Generation, 25 hours a day"; said in English, "ei ex yi tueni faiv" (owner, 2026-12-09), and "helpers" is said "jélpers". No logo asset in the repo. Owner wants the workers presented as friendly characters with personalities (like little figures) so no customer feels excluded; explicitly not an office/corporate look. Workers carry Colombian names (Mafe, Jhon Fredy, Don Hernando, Yuli, Manuela, Don Jairo) and distinct looks; owner asked for glasses on the advisor and a French beret on the e-commerce worker. Voice: Spanish, direct, talks to an owner, not to a corporate buyer.
 
 ## Evidence on Hand
 None. The previous testimonials, client names and percentage results were invented and must not be reused. Do not fabricate clients, testimonials, metrics, logos or case studies.
