@@ -10,6 +10,7 @@ const JHON = "o2vbTbO3g4GrKUg7rehy"; // Cristian Sánchez, same as the web
 const YULI = "qHkrJuifPpn95wK3rm2A"; // Andrea, same as the web
 const V = "promos/audio/voces";
 const FX = "promos/audio/efectos";
+const M = "promos/audio/musica";
 
 // max = seconds the line has before its 6 s block ends in the video
 const clips: Clip[] = [
@@ -31,12 +32,15 @@ const clips: Clip[] = [
   { file: `${FX}/campanita-puerta.mp3`, kind: "sfx", seconds: 2, text: "shop door bell chime, morning, birds outside" },
   { file: `${FX}/cachorro.mp3`, kind: "sfx", seconds: 2, text: "small puppy paws on tile floor and one happy bark" },
   { file: `${FX}/sello-marimba.mp3`, kind: "sfx", seconds: 2, text: "bright three-note marimba chime, friendly, short logo sting" },
+  { file: `${M}/video1-jhon.mp3`, kind: "music", text: "Upbeat Colombian cumbia-pop groove, light percussion, hints of accordion, warm and playful, builds at 18 seconds, softens at 24 seconds for a logo ending. Instrumental." },
+  { file: `${M}/video2-yuli.mp3`, kind: "music", text: "Calm lo-fi piano with a rainy night feel for the first 18 seconds, then warms into bright acoustic guitar morning energy, softens at 24 seconds for a logo ending. Instrumental." },
 ];
 
 const API = "https://api.elevenlabs.io/v1";
 const request = (c: Clip): [string, object] => {
   if (c.kind === "voice") return [`${API}/text-to-speech/${c.voice}`, { text: c.text, model_id: "eleven_v4", language_code: "es" }];
   if (c.kind === "sfx") return [`${API}/sound-generation`, { text: c.text, duration_seconds: c.seconds }];
+  if (c.kind === "music") return [`${API}/music`, { prompt: c.text, music_length_ms: 30000, force_instrumental: true }];
   throw new Error(`${c.file}: unknown kind ${c.kind}`);
 };
 
