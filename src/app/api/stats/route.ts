@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // only these names are counted, so nobody can fill the file with made-up ones
-const EVENTS = new Set(["visita", "whatsapp", "formulario", ...WORKERS.map((w) => `probar:${w.id}`)]);
+const EVENTS = new Set(["visita", "tarjeta", "whatsapp", "formulario", ...WORKERS.map((w) => `probar:${w.id}`)]);
 // the deploy sets STATS_FILE outside the app folder, which every deploy replaces
 const stats = createStats(process.env.STATS_FILE ?? ".stats.json");
 
