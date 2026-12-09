@@ -1,6 +1,6 @@
 # Promos de los helpers: dos videos de 30 s para la web
 
-Fecha: 2026-12-09. Estado: borrador, pendiente de aprobación del dueño.
+Fecha: 2026-12-09. Estado: aprobado por el dueño (2026-12-09).
 
 ## Para qué
 
@@ -163,7 +163,9 @@ ya está en la agenda.
   entran flotando uno tras otro, cada uno con su vaivén, como en la foto del hero de la web.
 - **Texto:**
   0:24.8 «Refuerzos para tu equipo. Las 24 horas.» (el titular de la web) ·
-  0:27.5 «AXG25 · Asistentes con IA para WhatsApp, citas, pedidos y llamadas.»
+  0:27.5 «AXG25 · Asistentes con IA para WhatsApp, citas, pedidos y llamadas.» ·
+  debajo del logo, pequeña, la firma «Automation Xtreme Generation · 25 hours a day» (la
+  exageración es a propósito: no corrige el titular de las 24 horas).
 - **Voz** (0:26.5), Jhon en el video 1 y Yuli en el video 2: «Estamos listos para ayudarte.»
 - **Sonido:** un «pop» por cada helper (escalonados) y un sello sonoro de marimba de tres notas
   con el logo. El sello es el mismo en los dos videos.
