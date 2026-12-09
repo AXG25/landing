@@ -1,6 +1,6 @@
 # Helpi: el agente de WhatsApp de AXG25
 
-Fecha: 2026-12-09. Estado: aprobado por el dueño (2026-12-09), salvo «después de la llamada» (sección 1b), que sigue abierto.
+Fecha: 2026-12-09. Estado: aprobado por el dueño (2026-12-09), salvo «después de la llamada» (sección 1b), que es una propuesta pendiente de su visto bueno.
 
 ## Para qué
 
@@ -157,8 +157,24 @@ Cada chat privado tiene un estado: `inactivo` (por defecto), `activo` o `pausado
 | Mensaje del dueño sin emoji | nada | se guarda en el historial como «Abiezer»; Helpi se calla 30 min en ese chat (si el dueño no vuelve a escribir, retoma) | se guarda en el historial |
 | Helpi usa `pasar_a_abiezer` | — | pasa a `pausado` | — |
 
-- **Abierto, «después de la llamada» (1b):** qué hace Helpi cuando ya pasó la llamada, y
-  qué hace si la persona no se conectó. Se decide con el dueño antes del plan.
+### 1b. Después de la llamada (*propuesta*, pendiente del visto bueno del dueño)
+
+El dueño todavía no tiene clientes ni un proceso para después de la llamada, así que se propone
+lo mínimo:
+
+- **Al terminar la hora de la llamada**, Helpi se pausa en ese chat: desde ahí la conversación es
+  de Abiezer. Helpi no le escribe nada al cliente por su cuenta.
+- **10 minutos después**, Helpi le deja al dueño un aviso en el grupo, con el enlace al chat:
+  - «🤖 ¿Hablaste con Carlos? Si no se conectó, entra a su chat y manda 📲: Helpi le ofrece otro
+    horario.»
+  - No hace falta responder ese aviso.
+- **Si el dueño manda 📲 después de una llamada**, Helpi ve en su historial que la llamada ya
+  pasó.
+  - Si la persona no se conectó, le ofrece otro horario.
+  - Si sí hablaron, retoma lo que el dueño le pida en ese mensaje (por ejemplo, agendar una
+    segunda llamada).
+- **Fuera de alcance por ahora:** seguimientos automáticos días después, encuestas,
+  propuestas o cotizaciones. Se revisa cuando haya clientes reales.
 
 - «Mensaje del dueño» = `fromMe` que **no** envió Helpi. Helpi guarda el id de cada mensaje que
   envía (el id que devuelve Evolution) para distinguirlos.
