@@ -270,8 +270,10 @@ Mezcla: voces al frente, efectos debajo, música aún más baja cuando habla un 
 
 - **Referencias en alta:** los renders de la web miden 480 px. Sacar los de Jhon y Yuli más
   grandes con el mismo script de Blender:
-  `.bvenv/bin/python scripts/characters/plush.py <carpeta> jhon yuli cast --size 2048`
-  (`cast` saca a los seis por capas, para que entren uno por uno en el cierre).
+  `plush.py <carpeta> jhon yuli --size 2048 --samples 64` (referencias para Higgsfield) y
+  `plush.py <carpeta> mafe fernando manuela jairo --size 1024 --samples 64` (cierre). Los
+  retratos comparten cámara y escala (`DESIGN.md`), así que en el cierre se montan uno por
+  uno igual que las capas de `cast`, y cuestan mucho menos render (2026-12-09: Blender 5.0, 4 CPU).
 - **Créditos:** las imágenes iniciales no gastan créditos en Plus, así que se pulen ahí. Con
   la imagen ya aprobada, cada clip debería salir en 2 o 3 intentos: 8 clips × ~2,5 × ~60
   créditos (1080p) ≈ 1.200, el plan Plus de un mes. Probar el primer clip y ajustar.
