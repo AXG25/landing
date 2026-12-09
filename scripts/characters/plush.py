@@ -424,7 +424,10 @@ def fernando(root):
         give(cord(f"rim{i}", root, arc_pts(0.22, 0, 2 * math.pi, 48), 0.03, loc=(s * 0.27, y, z)), ink)
     give(cord("bridge", root, arc_pts(0.07, 0.15 * math.pi, 0.85 * math.pi, 12), 0.025, loc=(0, y, z + 0.02)), ink)
     for i, s in enumerate((-1, 1)):
-        arm = cyl(f"arm{i}", root, 0.02, 0.02, 0.7, loc=(s * 0.5, y + 0.33, z + 0.02), rot=(math.pi / 2, 0, s * 0.35))
+        # temples start at the rim's outer edge and run back into the fur, like glasses that are worn
+        d = Vector((-s * 0.3, 1, 0)).normalized()  # angled in: the head is wider than the frame
+        hinge = Vector((s * 0.49, y, z + 0.02))
+        arm = cyl(f"arm{i}", root, 0.02, 0.02, 0.5, loc=hinge + d * 0.25, rot=d.to_track_quat("Z", "Y").to_euler())
         give(arm, ink)
         p, n = brows[i]
         lobe(f"fernando_brow{i}", root, p, n, (0.19, 0.08, 0.08), roll=s * 0.2, color=PAL["grey"])
@@ -495,13 +498,16 @@ def jairo(root):
         p, n = stache[i]
         tip = sphere(f"jairo_tip{i}", root, r=0.07, loc=p + n * 0.06 + Vector((s * 0.22, 0, 0.09)))
         felt(tip, "#7a4a2c")
-    # pencil tucked behind the right side
-    pen_at = Vector((1.25, 0.15, 1.6))
-    pencil = cyl("pencil", root, 0.055, 0.055, 0.7, loc=pen_at, rot=(0.2, 0.75, 0))
-    give(pencil, gloss(PAL["pencil"], 0.2))
-    d = Vector((math.sin(0.75), 0, math.cos(0.75)))
-    give(cyl("eraser", root, 0.057, 0.057, 0.09, loc=pen_at + d * 0.38, rot=(0.2, 0.75, 0)), gloss(PAL["pink"], 0.4))
-    give(cyl("lead", root, 0.055, 0.0, 0.13, loc=pen_at - d * 0.41, rot=(0.2 + math.pi, 0.75, 0)), gloss("#f1d2a8", 0.5))
+    # pencil leaning on the right shoulder, resting on the fur, sharpened point out past the side
+    t, n = hit(body, (6.42, -0.25, 6.98), (-1, 0, -1))
+    u = Vector((1, 0, -0.7))  # toward the point: down the side
+    u = (u - n * u.dot(n)).normalized()  # along the surface
+    c = t + n * 0.11  # on top of the pile, not under it
+    rot = u.to_track_quat("Z", "Y").to_euler()
+    give(cyl("pencil", root, 0.055, 0.055, 0.7, loc=c, rot=rot), gloss(PAL["pencil"], 0.2))
+    give(cyl("eraser", root, 0.057, 0.057, 0.09, loc=c - u * 0.395, rot=rot), gloss(PAL["pink"], 0.4))
+    give(cyl("lead", root, 0.055, 0.0, 0.13, loc=c + u * 0.415, rot=rot), gloss("#f1d2a8", 0.5))
+    give(cyl("graphite", root, 0.017, 0.0, 0.04, loc=c + u * 0.462, rot=rot), gloss(PAL["ink"], 0.3))
 
 
 def tuyo(root):
