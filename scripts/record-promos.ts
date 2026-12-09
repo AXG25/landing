@@ -9,6 +9,7 @@ type Clip = { file: string; kind: "voice" | "sfx" | "music"; text: string; voice
 const JHON = "o2vbTbO3g4GrKUg7rehy"; // Cristian Sánchez, same as the web
 const YULI = "qHkrJuifPpn95wK3rm2A"; // Andrea, same as the web
 const V = "promos/audio/voces";
+const FX = "promos/audio/efectos";
 
 // max = seconds the line has before its 6 s block ends in the video
 const clips: Clip[] = [
@@ -18,11 +19,24 @@ const clips: Clip[] = [
   { file: `${V}/yuli-buenas-noches.mp3`, kind: "voice", voice: YULI, max: 5, text: "Veterinaria La Manada, buenas noches. Le habla Yuli." },
   { file: `${V}/yuli-toby.mp3`, kind: "voice", voice: YULI, max: 5, text: "Listo pues: Toby queda mañana a las diez." },
   { file: `${V}/yuli-listos.mp3`, kind: "voice", voice: YULI, max: 3.5, text: "Estamos listos para ayudarte." },
+  { file: `${FX}/vibracion.mp3`, kind: "sfx", seconds: 2, text: "smartphone vibrating on a wooden counter, three short buzzes" },
+  { file: `${FX}/lena-cocina.mp3`, kind: "sfx", seconds: 6, text: "wood fire crackling in a pizza oven, busy restaurant kitchen ambience" },
+  { file: `${FX}/pop.mp3`, kind: "sfx", seconds: 0.5, text: "soft warm cartoon pop, a small plush toy appearing" },
+  { file: `${FX}/tin-enviado.mp3`, kind: "sfx", seconds: 0.5, text: "message sent tick, short and clean" },
+  { file: `${FX}/impresora.mp3`, kind: "sfx", seconds: 2, text: "thermal receipt printer printing a short kitchen ticket" },
+  { file: `${FX}/pala-horno.mp3`, kind: "sfx", seconds: 2, text: "pizza peel scraping a stone oven floor, sizzling" },
+  { file: `${FX}/lluvia-reloj.mp3`, kind: "sfx", seconds: 6, text: "rain on a glass door at night, quiet room, wall clock ticking" },
+  { file: `${FX}/telefono-timbre.mp3`, kind: "sfx", seconds: 4, text: "office desk phone ringing twice" },
+  { file: `${FX}/contestar-clic.mp3`, kind: "sfx", seconds: 0.5, text: "phone handset pickup click" },
+  { file: `${FX}/campanita-puerta.mp3`, kind: "sfx", seconds: 2, text: "shop door bell chime, morning, birds outside" },
+  { file: `${FX}/cachorro.mp3`, kind: "sfx", seconds: 2, text: "small puppy paws on tile floor and one happy bark" },
+  { file: `${FX}/sello-marimba.mp3`, kind: "sfx", seconds: 2, text: "bright three-note marimba chime, friendly, short logo sting" },
 ];
 
 const API = "https://api.elevenlabs.io/v1";
 const request = (c: Clip): [string, object] => {
   if (c.kind === "voice") return [`${API}/text-to-speech/${c.voice}`, { text: c.text, model_id: "eleven_v4", language_code: "es" }];
+  if (c.kind === "sfx") return [`${API}/sound-generation`, { text: c.text, duration_seconds: c.seconds }];
   throw new Error(`${c.file}: unknown kind ${c.kind}`);
 };
 
