@@ -53,7 +53,23 @@ cliente que sabe para qué es.
   - Solo ejecuta órdenes del grupo «Mensajes programados» escritas por el dueño (`fromMe`).
   - Ignora en ese grupo todo lo que empieza por «🤖 ». **Cualquier mensaje que Helpi deje en ese
     grupo debe empezar por «🤖 »**; si no, el bot personal lo tomaría como una orden.
-  - Su «modo ausente» ya ignora los chats con 📲 (cambio de hoy).
+  - Su «modo ausente» (cambio de hoy) funciona así:
+    - Lleva un registro de quién escribe mientras está prendido, guardado en `/data/state.json`,
+      así que sobrevive reinicios.
+    - Cuando un **cliente** escribe un mensaje con 📲, marca ese chat (`helpi: true`) y ya no le
+      contesta en el resto de esa ausencia, aunque los mensajes siguientes no traigan 📲.
+    - El registro se borra al apagar el modo ausente.
+    - El 📲 del dueño no marca nada: el bot personal solo mira mensajes de otras personas.
+    - Solo contesta a contactos de su agenda, así que los desconocidos de la web nunca
+      reciben su respuesta.
+  - **Hueco que queda:** un contacto de la agenda en un chat que ya estaba `activo` antes de
+    prender el modo ausente, o que el dueño reactivó con su propio 📲, podría recibir dos
+    respuestas.
+    - *Decisión del constructor:* al encender Helpi, el modo ausente le pregunta a Helpi si el
+      chat está activo (`GET` interno con ~1 s de espera) antes de contestar.
+    - Si Helpi no responde, se queda la regla del 📲.
+    - Es un segundo cambio pequeño al bot, con el mismo procedimiento (prueba + variable +
+      redespliegue).
   - Ya usa `whisper-1` para transcribir y tiene notas de voz de Andrea en variables de entorno.
 - **La web** arma los enlaces de WhatsApp en `src/lib/whatsapp.ts` (`whatsappLink`). Los usan:
   - `page.tsx`, `Team.tsx`, `HelperChat.tsx`, `StickyCTA.tsx` y `ContactForm.tsx`.
@@ -80,8 +96,8 @@ cliente que sabe para qué es.
 
 - No escribe primero a nadie, salvo los recordatorios de una llamada que esa persona agendó.
 - No habla en grupos, estados ni canales. No habla en chats que nunca recibieron 📲.
-- No da precios, descuentos ni plazos de entrega. Eso es para la llamada (*propuesta*, ver
-  preguntas).
+- No da precios, descuentos ni plazos de entrega. Eso es para la llamada (*propuesta*: no
+  existe una lista de precios que pueda citar).
 - No da soporte a clientes actuales, ni hace nada distinto de presentar AXG25 y agendar.
 - No lee imágenes, documentos ni stickers. Responde con amabilidad que por aquí solo lee texto y
   audios.
@@ -359,6 +375,17 @@ Cada chat privado tiene un estado: `inactivo` (por defecto), `activo` o `pausado
   4. Probar con un chat de prueba.
   5. Publicar el cambio de la web.
 - **Botón de apagado:** volver `FORWARD_URL` a su valor anterior deja todo como estaba antes.
+
+## Acceso del constructor
+
+El constructor (Claude, en la sesión del dueño) ya tiene acceso a:
+- **La API de EasyPanel** (`panel.axg25.com`): crear los servicios `helpi` y `helpi-db`, leer y
+  cambiar variables, redesplegar y ver el estado de los contenedores. Con esa API se hizo hoy el
+  cambio del modo ausente.
+- **Evolution** (`evolution.axg25.com`).
+
+Las claves (Evolution, OpenAI) y la `FORWARD_URL` actual se copian de las variables existentes
+sin mostrarlas nunca. No hay SSH al VPS, y no hace falta.
 
 ## Lo que queda al constructor
 
