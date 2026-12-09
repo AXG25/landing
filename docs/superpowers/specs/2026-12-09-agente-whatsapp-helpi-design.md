@@ -1,6 +1,6 @@
 # Helpi: el agente de WhatsApp de AXG25
 
-Fecha: 2026-12-09. Estado: borrador para aprobación del dueño.
+Fecha: 2026-12-09. Estado: aprobado por el dueño (2026-12-09), salvo «después de la llamada» (sección 1b), que sigue abierto.
 
 ## Para qué
 
@@ -40,6 +40,11 @@ cliente que sabe para qué es.
   desplegado** (2026-12-09).
 - **Base de datos:** PostgreSQL propio de Helpi en EasyPanel, visible desde el pgAdmin que ya
   está instalado.
+- **Modelo:** Claude Haiku 5.5 («nada de Opus; si acaso Sonnet, pero Haiku es suficiente»).
+- **Helpi se calla sola** cuando el dueño escribe en el chat sin emoji (30 minutos) y cuando
+  pasa el chat al dueño (hasta que él mande 📲).
+- **Foto de perfil del WhatsApp:** Yuli + «AXG25» + «helpers – AI» sobre rojo. Puesta el
+  2026-12-09 desde Evolution; la foto anterior quedó respaldada.
 
 ## Lo que existe hoy y condiciona el diseño
 
@@ -149,7 +154,11 @@ Cada chat privado tiene un estado: `inactivo` (por defecto), `activo` o `pausado
 | Mensaje del cliente sin 📲 | nada | Helpi responde | nada |
 | Mensaje del dueño con ✋ | pasa a `pausado` | pasa a `pausado` | sigue `pausado` |
 | Mensaje del dueño con 📲 | pasa a `activo`; Helpi retoma con un mensaje corto | Helpi retoma | pasa a `activo`; Helpi retoma |
-| Mensaje del dueño sin emoji | nada | se guarda en el historial como «Abiezer»; Helpi no le contesta a él | se guarda en el historial |
+| Mensaje del dueño sin emoji | nada | se guarda en el historial como «Abiezer»; Helpi se calla 30 min en ese chat (si el dueño no vuelve a escribir, retoma) | se guarda en el historial |
+| Helpi usa `pasar_a_abiezer` | — | pasa a `pausado` | — |
+
+- **Abierto, «después de la llamada» (1b):** qué hace Helpi cuando ya pasó la llamada, y
+  qué hace si la persona no se conectó. Se decide con el dueño antes del plan.
 
 - «Mensaje del dueño» = `fromMe` que **no** envió Helpi. Helpi guarda el id de cada mensaje que
   envía (el id que devuelve Evolution) para distinguirlos.
@@ -203,13 +212,12 @@ Cada chat privado tiene un estado: `inactivo` (por defecto), `activo` o `pausado
 
 ### 5. Cerebro: Claude
 
-- **Modelo:** `claude-opus-5-5` con esfuerzo bajo (`effort: low`), por calidad y resistencia a
-  la manipulación. *Decisión del constructor:* se puede bajar a `claude-haiku-5-5` si el costo
-  importa más.
-  - El volumen es bajo y el prompt va en caché, así que cada respuesta cuesta fracciones de
-    centavo.
-  - Usa `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) por si el modelo rechaza
-    una respuesta.
+- **Modelo:** `claude-haiku-5-5` (decisión del dueño), con pensamiento adaptativo y
+  esfuerzo bajo.
+  - Haiku no tiene respaldo automático si el modelo se niega a responder
+    (`stop_reason: refusal`). En ese caso Helpi envía una frase fija segura y avisa al dueño.
+  - La resistencia a la manipulación no se le confía al modelo solo: la sostienen las
+    defensas en código de la sección 7 y la prueba de manipulación debe pasar al 100%.
 - **Prompt de sistema:** fijo y en caché.
   - Contiene la ficha de AXG25, la personalidad de Helpi, las reglas de la agenda y las reglas
     de seguridad.
@@ -226,8 +234,8 @@ Cada chat privado tiene un estado: `inactivo` (por defecto), `activo` o `pausado
   - `mover_llamada(inicio)` y `cancelar_llamada()`: solo la llamada de este chat.
   - `guardar_datos(nombre?, negocio?, necesidad?, nota?)`: actualiza la ficha del contacto.
   - `enviar_nota_de_voz(clip)`: de la lista fija.
-  - `pasar_a_abiezer(motivo)`: le avisa al dueño. Helpi le dice al cliente que Abiezer le
-    escribe.
+  - `pasar_a_abiezer(motivo)`: le avisa al dueño y pausa a Helpi en ese chat. Helpi le dice al
+    cliente que Abiezer le escribe.
 
 ### 6. Personalidad y ficha de AXG25
 
