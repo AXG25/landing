@@ -12,7 +12,8 @@
 
 import { REGLAS } from './config.ts';
 import { formatearHora } from './agenda.ts';
-import type { Llamada } from './tipos.ts';
+import { avisar, enviarClip, enviarTexto, numeroDe } from './salida.ts';
+import type { Deps, Llamada } from './tipos.ts';
 
 export type Accion = 'recordar_dia' | 'recordar_hora' | 'terminar' | 'avisar_post';
 
@@ -45,9 +46,71 @@ export function accionesPendientes(l: Llamada, ahora: Date): Accion[] {
   return acciones;
 }
 
-/** El texto que Helpi le manda al cliente en cada recordatorio. */
+/** El texto que Helpi le manda al cliente en cada recordatorio (sin nombre, saluda sin él). */
 export function textoRecordatorio(a: 'recordar_dia' | 'recordar_hora', nombre: string, inicio: Date): string {
   if (a === 'recordar_dia')
-    return `Hola ${nombre} 👋 Te recuerdo que mañana a las ${formatearHora(inicio)} tienes la llamada con Abiezer, por aquí por WhatsApp. Si necesitas moverla, me dices.`;
-  return `${nombre}, en una hora te llama Abiezer por aquí 📞`;
+    return `Hola${nombre ? ` ${nombre}` : ''} 👋 Te recuerdo que mañana a las ${formatearHora(inicio)} tienes la llamada con Abiezer, por aquí por WhatsApp. Si necesitas moverla, me dices.`;
+  return nombre ? `${nombre}, en una hora te llama Abiezer por aquí 📞` : 'En una hora te llama Abiezer por aquí 📞';
+}
+
+/**
+ * La revisión de cada minuto: recordatorios, cierre de llamadas y aviso a Abiezer.
+ * Cada marca se guarda ANTES de enviar: si Helpi se cae a mitad de camino, al
+ * volver no repite el mensaje (prefiere no mandarlo a mandarlo dos veces).
+ */
+export async function tick(d: Deps, ahora: Date): Promise<void> {
+  for (const llamada of await d.db.llamadasPorRevisar()) {
+    try {
+      await revisar(d, llamada, ahora);
+    } catch (error) {
+      console.error(`No pude revisar la llamada ${llamada.id}:`, error);
+    }
+  }
+}
+
+async function revisar(d: Deps, l: Llamada, ahora: Date): Promise<void> {
+  let acciones = accionesPendientes(l, ahora);
+  if (acciones.length === 0) return;
+  const c = await d.db.contactoDe(l.jid);
+  if (!c) return;
+  const chat = { jid: l.jid, destino: c.destino };
+
+  // Antes de actuar, se mira el evento en el calendario: Abiezer pudo borrarlo
+  // o moverlo a mano. (Solo cuando hay algo que hacer, para no gastar la cuota
+  // diaria de Google con una consulta por llamada cada minuto.)
+  if (l.estado === 'agendada' && d.cal) {
+    try {
+      const evento = await d.cal.leer(l.eventoId);
+      if (!evento) {
+        await d.db.actualizarLlamada(l.id, { estado: 'cancelada' });
+        return;
+      }
+      if (evento.inicio.getTime() !== l.inicio.getTime()) {
+        await d.db.actualizarLlamada(l.id, { inicio: evento.inicio, recordadoDia: false, recordadoHora: false });
+        l = { ...l, inicio: evento.inicio, recordadoDia: false, recordadoHora: false };
+        acciones = accionesPendientes(l, ahora);
+      }
+    } catch (error) {
+      console.error('No pude leer el evento; sigo con la hora guardada:', error);
+    }
+  }
+
+  const nombre = c.nombre ?? '';
+  for (const a of acciones) {
+    if (a === 'recordar_dia') {
+      await d.db.actualizarLlamada(l.id, { recordadoDia: true });
+      await enviarTexto(d, chat, textoRecordatorio(a, nombre, l.inicio));
+    } else if (a === 'recordar_hora') {
+      await d.db.actualizarLlamada(l.id, { recordadoHora: true });
+      await enviarTexto(d, chat, textoRecordatorio(a, nombre, l.inicio));
+      await enviarClip(d, chat, 'recordatorio');
+    } else if (a === 'terminar') {
+      // Desde aquí la conversación es de Abiezer (sección 1b del diseño).
+      await d.db.actualizarLlamada(l.id, { estado: 'terminada' });
+      await d.db.guardarContacto(l.jid, { estado: 'pausado', silencioHasta: null });
+    } else if (a === 'avisar_post') {
+      await d.db.actualizarLlamada(l.id, { avisoPost: true });
+      await avisar(d, `¿Hablaste con ${nombre || `+${numeroDe(c.destino)}`}? Si no se conectó, entra a su chat y manda 📲: Helpi le ofrece otro horario. https://wa.me/${numeroDe(c.destino)}`);
+    }
+  }
 }

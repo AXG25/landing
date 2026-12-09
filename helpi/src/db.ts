@@ -114,6 +114,18 @@ export function crearDb(q: Consulta) {
       return rows[0] ? aContacto(rows[0]) : null;
     },
 
+    /**
+     * ¿Helpi está atendiendo este chat? Acepta el chat ("…@s.whatsapp.net",
+     * "…@lid") o solo el número ("573001112233"), que es lo que tiene el bot personal.
+     */
+    async estaActivo(chatONumero: string): Promise<boolean> {
+      const { rows } = await q(
+        `SELECT 1 FROM contactos WHERE estado = 'activo'
+           AND (jid = $1 OR destino = $1 OR destino = $1 || '@s.whatsapp.net') LIMIT 1`,
+        [chatONumero]);
+      return rows.length > 0;
+    },
+
     async guardarContacto(jid: string, campos: Partial<Omit<Contacto, 'jid'>>): Promise<void> {
       const { sql, valores } = asignaciones(campos, COLUMNAS_CONTACTO);
       if (!sql) return;

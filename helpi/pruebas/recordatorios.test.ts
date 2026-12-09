@@ -58,3 +58,9 @@ test('textos de los recordatorios', () => {
   assert.equal(textoRecordatorio('recordar_hora', 'Carlos', h('2026-12-10T15:00:00')),
     'Carlos, en una hora te llama Abiezer por aquí 📞');
 });
+
+test('textos de los recordatorios sin nombre', () => {
+  assert.equal(textoRecordatorio('recordar_dia', '', h('2026-12-10T15:00:00')),
+    'Hola 👋 Te recuerdo que mañana a las 3:00 p. m. tienes la llamada con Abiezer, por aquí por WhatsApp. Si necesitas moverla, me dices.');
+  assert.equal(textoRecordatorio('recordar_hora', '', h('2026-12-10T15:00:00')), 'En una hora te llama Abiezer por aquí 📞');
+});
