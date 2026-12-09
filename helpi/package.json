@@ -1,0 +1,26 @@
+{
+  "name": "helpi",
+  "private": true,
+  "description": "Helpi: la asistente de WhatsApp de AXG25 que agenda llamadas con Abiezer.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test pruebas/*.test.ts",
+    "tipos": "tsc --noEmit",
+    "manipulacion": "node pruebas/manipulacion.ts",
+    "build": "node scripts/desplegar.ts --solo-build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

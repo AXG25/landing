@@ -1,0 +1,69 @@
+// Tipos compartidos: las "formas" de los datos que se pasan entre las partes de
+// Helpi. No hay lógica aquí, solo definiciones.
+
+/** En qué está Helpi en un chat: callada, atendiendo, o pausada por Abiezer. */
+export type EstadoChat = 'inactivo' | 'activo' | 'pausado';
+
+/** Quién escribió un mensaje guardado en el historial. */
+export type Quien = 'cliente' | 'helpi' | 'abiezer';
+
+/** La "llave" con la que WhatsApp (vía Evolution) identifica un mensaje. */
+export interface ClaveMensaje {
+  id: string;
+  remoteJid: string;        // el chat: "57300…@s.whatsapp.net" o un código "…@lid"
+  fromMe: boolean;          // true = salió de este número (Abiezer o Helpi)
+  remoteJidAlt?: string;    // el número real cuando el chat viene como "…@lid"
+}
+
+/** Un mensaje que acaba de llegar, ya traducido del formato de Evolution. */
+export interface Entrante {
+  id: string;
+  jid: string;              // el chat (remoteJid)
+  destino: string;          // a dónde responder: remoteJidAlt si existe, si no el jid
+  deMi: boolean;            // lo envió este número (Abiezer desde el celular, o Helpi)
+  tipo: 'texto' | 'audio' | 'otro';  // "otro" = foto sin texto, sticker, documento…
+  texto: string;
+  base64?: string;          // el audio, si Evolution ya lo mandó incluido
+  fecha: Date;
+  nombrePerfil: string | null;  // el nombre que la persona puso en su WhatsApp
+  clave: ClaveMensaje;
+}
+
+/** Lo que Helpi sabe de una persona. Es una fila de la tabla `contactos`. */
+export interface Contacto {
+  jid: string;
+  destino: string;
+  nombre: string | null;
+  negocio: string | null;
+  necesidad: string | null;
+  notas: string | null;
+  estado: EstadoChat;
+  silencioHasta: Date | null;   // Abiezer escribió: Helpi no habla hasta esta hora
+}
+
+/** Un mensaje del historial de un chat. */
+export interface Mensaje {
+  quien: Quien;
+  texto: string;
+  audio: boolean;               // true si el texto viene de transcribir una nota de voz
+  fecha: Date;
+}
+
+/** Una llamada agendada con Abiezer. Es una fila de la tabla `llamadas`. */
+export interface Llamada {
+  id: number;
+  jid: string;
+  eventoId: string;             // el id del evento en Google Calendar
+  inicio: Date;
+  estado: 'agendada' | 'terminada' | 'cancelada';
+  creada: Date;
+  recordadoDia: boolean;        // ¿ya se mandó el recordatorio del día antes?
+  recordadoHora: boolean;       // ¿ya se mandó el de 1 hora antes?
+  avisoPost: boolean;           // ¿ya se le avisó a Abiezer después de la llamada?
+}
+
+/** Un rango de tiempo ocupado en el calendario. */
+export interface Intervalo {
+  inicio: Date;
+  fin: Date;
+}
