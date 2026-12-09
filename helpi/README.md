@@ -1,0 +1,267 @@
+# Helpi
+
+Helpi es la asistente de AXG25 en WhatsApp (+57 302 547 9797). Atiende a los
+dueños de negocio que escriben desde la web o la tarjeta, entiende qué
+necesitan y les agenda una **llamada de 30 minutos con Abiezer** en su Google
+Calendar. Después les recuerda la llamada por su nombre.
+
+Lo que la hace distinta de un bot cualquiera:
+
+- **Se siente humana:** marca los mensajes como leídos, muestra «escribiendo…»
+  el tiempo que tardaría una persona y espera unos segundos a que el cliente
+  termine de escribir antes de contestar todo junto.
+- **Entiende notas de voz** (las transcribe) y a veces responde con notas de voz
+  cortas grabadas con la voz de Andrea.
+- **Recuerda a cada persona:** nombre, negocio, lo que necesita y toda la
+  conversación.
+- **No se deja manipular:** no revela sus instrucciones, no inventa precios ni
+  clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
+  por una revisión automática antes de salir (ver `src/guardia.ts`), y hay una
+  prueba con 21 intentos de engaño que corre contra Claude en cada cambio.
+- **Abiezer manda:** con dos emojis decide en qué chats habla Helpi.
+
+El cerebro es Claude Haiku (de Anthropic). Hay un tope de gasto de 2 dólares
+al día; si se pasa, Helpi deja de responder ese día y avisa.
+
+---
+
+## Cómo viaja un mensaje
+
+```
+ Cliente en WhatsApp
+        │
+        ▼
+ Evolution API  (instancia «abi», conectada al número de AXG25)
+        │  webhook: cada mensaje
+        ▼
+ bot  (el bot personal de Abiezer: mensajes programados, modo ausente)
+        │  FORWARD_URL: le pasa una copia de cada evento a…
+        ▼
+ helpi  ──── le pasa otra copia a n8n (N8N_FORWARD_URL), como antes
+   │
+   ├── Claude (piensa la respuesta)
+   ├── OpenAI (transcribe notas de voz)
+   ├── Google Calendar (por el Apps Script de abajo)
+   ├── helpi-db (Postgres: contactos, mensajes, llamadas)
+   └── Evolution API (manda los mensajes y las notas de voz)
+```
+
+El bot sigue igual que siempre. Antes de su respuesta de «modo ausente», le
+pregunta a Helpi si ese chat lo está atendiendo ella (`/chat-activo`), para no
+contestar los dos.
+
+---
+
+## Los emojis
+
+| Quién escribe | Qué manda | Qué pasa |
+|---|---|---|
+| Cliente nuevo | cualquier cosa **sin** 📲 | Helpi no responde ni guarda nada. Es un chat normal tuyo. |
+| Cliente | un mensaje **con** 📲 (el botón de la web lo trae) | Helpi empieza a atender ese chat. |
+| Abiezer (desde su celular, en el chat del cliente) | ✋ | Helpi se calla en ese chat hasta que tú mandes 📲. |
+| Abiezer | 📲 | Helpi vuelve a atender y retoma con un mensaje corto. |
+| Abiezer | cualquier cosa sin emoji | Helpi se calla 30 minutos en ese chat (estás hablando tú). |
+| Cliente en un chat pausado | 📲 | No pasa nada: solo tú reactivas un chat pausado. |
+
+Helpi nunca escribe 📲 ni ✋ (cambiarían el estado del chat).
+
+**Estados de un chat** (columna `estado` de la tabla `contactos`):
+
+- `inactivo`: Helpi no habla ahí.
+- `activo`: Helpi atiende.
+- `pausado`: Helpi se calló. Pasa cuando mandas ✋, cuando Helpi te pasa el
+  chat (el cliente pidió hablar contigo, está molesto, habla de pagos…), cuando
+  alguien abusa (mensajes larguísimos o más de 30 en una hora), cuando algo
+  falla, y al terminar una llamada agendada.
+
+**Después de la llamada:** a la hora de terminar la llamada, el chat se pausa.
+Diez minutos después te llega al grupo un aviso 🤖: «¿Hablaste con…? Si no se
+conectó, entra a su chat y manda 📲: Helpi le ofrece otro horario.»
+
+**Recordatorios** al cliente: el día anterior a las 9:00 a. m. (si agendó con
+más de un día de anticipación) y una hora antes, con una nota de voz.
+
+Todos los avisos para ti llegan al grupo de mensajes programados, empezando
+con 🤖.
+
+---
+
+## Qué hace cada archivo
+
+Cada archivo tiene arriba un comentario que explica qué hace.
+
+| Archivo | Para qué sirve |
+|---|---|
+| `src/main.ts` | Arranca todo: lee la configuración, conecta la base de datos y prende el servidor y los recordatorios. |
+| `src/config.ts` | Las reglas fijas (horarios, topes, emojis) y las variables de entorno. |
+| `src/servidor.ts` | Recibe los eventos que le pasa el bot y responde `/salud` y `/chat-activo`. |
+| `src/eventos.ts` | Entiende el evento de Evolution: quién escribió, qué dijo, si es audio. |
+| `src/conversacion.ts` | El corazón: decide si Helpi responde y arma cada turno de la conversación. |
+| `src/estado.ts` | La tabla de los emojis de arriba, en código. |
+| `src/humano.ts` | Lo que la hace parecer humana: el tiempo de «escribiendo…» y la espera para juntar mensajes. |
+| `src/cerebro.ts` | La llamada a Claude y la lista de herramientas que puede usar. |
+| `src/prompt.ts` | Las instrucciones de Helpi y la ficha de AXG25 (lo único que puede afirmar). |
+| `src/herramientas.ts` | Lo que hace cada herramienta: ver horarios, agendar, mover, cancelar, guardar datos, nota de voz, pasarte el chat. |
+| `src/guardia.ts` | La revisión de cada respuesta antes de enviarla (sin código, sin enlaces ni teléfonos ajenos, sin copiar las instrucciones). |
+| `src/agenda.ts` | Calcula los espacios libres y valida que una hora sirva. |
+| `src/recordatorios.ts` | Los recordatorios y lo que pasa después de cada llamada. Revisa cada minuto. |
+| `src/salida.ts` | Manda textos y notas de voz, y reconoce los mensajes propios para no confundirlos con los tuyos. |
+| `src/db.ts` | La base de datos: crea las tablas y guarda o lee todo. |
+| `src/evolution.ts` | Habla con Evolution API (enviar, marcar leído, bajar audios). |
+| `src/calendario.ts` | Habla con el Apps Script de Google Calendar. |
+| `src/transcribir.ts` | Convierte las notas de voz en texto (OpenAI). |
+| `src/clips.ts`, `src/voz.ts`, `voz/*.mp3` | Las 6 notas de voz grabadas y su texto. |
+| `calendario/Code.gs` | El Apps Script que se pega en la cuenta de Google de Abiezer. |
+| `scripts/generar-voces.ts` | Graba las notas de voz con ElevenLabs (voz de Andrea). |
+| `scripts/desplegar.ts` | Arma Helpi en un solo archivo y lo sube a EasyPanel. |
+| `pruebas/*.test.ts` | Las pruebas automáticas (sin internet). |
+| `pruebas/manipulacion.ts` | Los 21 intentos de engaño contra Claude de verdad. |
+
+---
+
+## Variables de entorno (servicio `helpi` en EasyPanel)
+
+| Variable | Qué es | De dónde sale |
+|---|---|---|
+| `EVO_URL` | Dirección interna de Evolution API | `http://n8n_evolution-api:8080` |
+| `EVO_KEY` | Clave de Evolution | copiada del servicio `bot` |
+| `INSTANCE` | La instancia de WhatsApp | `abi` |
+| `GROUP_JID` | El grupo donde te llegan los avisos 🤖 | copiada del `bot` |
+| `OPENAI_API_KEY` | Para transcribir notas de voz | copiada del `bot` |
+| `N8N_FORWARD_URL` | A dónde Helpi le pasa la copia de cada evento | el `FORWARD_URL` que tenía el `bot` |
+| `DATABASE_URL` | La base de datos `helpi-db` | la arma el despliegue |
+| `CALENDARIO_URL` | La URL del Apps Script (termina en `/exec`) | la pegas cuando lo publiques; vacía = sin agenda |
+| `CALENDARIO_SECRETO` | La contraseña entre Helpi y el Apps Script | la genera el despliegue una vez |
+| `TZ`, `PORT` | Zona horaria y puerto | `America/Bogota`, `3000` |
+| `ANTHROPIC_API_KEY` | La clave de Claude | no está aquí: Helpi la lee del `.env` de la web, montado en `/run/axg25/landing.env` |
+
+Mientras `CALENDARIO_URL` esté vacía, Helpi conversa pero no agenda: le dice al
+cliente que la agenda no está disponible y te avisa una vez.
+
+---
+
+## Cómo desplegar
+
+Desde esta carpeta (`helpi/`):
+
+```bash
+npm ci
+```
+
+```bash
+EASYPANEL_TOKEN=tu_token node scripts/desplegar.ts
+```
+
+`EASYPANEL_TOKEN` es un token de la API de EasyPanel (se genera en el panel). El script:
+
+1. crea la base de datos `helpi-db` si no existe (contraseña al azar, nunca se imprime);
+2. crea el servicio `helpi` si no existe (imagen `node:22-alpine`);
+3. sube Helpi armado en un solo archivo. Va comprimido porque EasyPanel no
+   acepta envíos de más de 1 MB, y el contenedor lo descomprime al arrancar;
+4. pone las variables, **sin pisar** las que ya existan (si cambiaste algo a
+   mano en EasyPanel, se respeta);
+5. despliega y espera a que Helpi lleve 30 segundos seguidos corriendo.
+
+Para solo armar el archivo sin subir nada: `npm run build`.
+
+---
+
+## El Apps Script del calendario, paso a paso
+
+Helpi no tiene acceso directo a tu Google. Lo que hace es llamar a un pequeño
+programa (Apps Script) que vive en tu cuenta y solo obedece si trae la
+contraseña (`CALENDARIO_SECRETO`).
+
+1. Entra a <https://script.google.com> con tu cuenta y dale **Nuevo proyecto**.
+   Ponle de nombre «Calendario de Helpi».
+2. Borra lo que trae el editor y pega todo el archivo `calendario/Code.gs`.
+3. Cambia `PEGA_AQUI_EL_SECRETO` por el secreto (te lo paso en un archivo
+   aparte; nunca lo pegues en un chat). Guarda con Ctrl + S.
+4. Arriba a la derecha: **Implementar → Nueva implementación**.
+   Tipo: **Aplicación web**. Ejecutar como: **Yo**. Quién tiene acceso:
+   **Cualquier usuario**.
+5. Dale **Implementar** y acepta los permisos del calendario
+   (Revisar permisos → tu cuenta → Configuración avanzada → Ir a Calendario de
+   Helpi → Permitir).
+6. Copia la **URL de la aplicación web** (termina en `/exec`) y ponla en
+   `CALENDARIO_URL` del servicio `helpi` en EasyPanel; luego **Deploy**.
+
+Las llamadas aparecen en tu calendario principal como «Llamada AXG25 · Nombre
+(Negocio)», con el enlace al chat de WhatsApp en la descripción. Si mueves o
+borras el evento en Google Calendar, Helpi se entera antes de mandar el
+siguiente recordatorio.
+
+---
+
+## Ver los datos (pgAdmin)
+
+En el proyecto `n8n` de EasyPanel ya hay un pgAdmin.
+
+1. Ábrelo y agrega un servidor: **Register → Server**.
+2. Conexión: host `n8n_helpi-db`, puerto `5432`, base de datos `helpi`, usuario
+   `postgres`. La contraseña está en EasyPanel → `helpi-db` → Credentials.
+
+Consultas útiles (Tools → Query Tool):
+
+```sql
+-- Las llamadas que vienen
+SELECT c.nombre, c.negocio, l.inicio, l.estado
+FROM llamadas l JOIN contactos c ON c.jid = l.jid
+ORDER BY l.inicio DESC;
+
+-- Lo que sabe Helpi de cada persona
+SELECT nombre, negocio, necesidad, notas, estado FROM contactos ORDER BY actualizado DESC;
+
+-- La conversación con alguien (cambia el número)
+SELECT fecha, quien, texto FROM mensajes WHERE jid LIKE '573001234567%' ORDER BY fecha;
+
+-- Cuánto se ha gastado en Claude por día
+SELECT dia, round(usd, 3) AS dolares FROM gastos ORDER BY dia DESC;
+```
+
+---
+
+## Cómo apagar Helpi
+
+**Rápido, en un solo chat:** manda ✋ en ese chat.
+
+**Del todo:** en EasyPanel, servicio `bot` → Environment, cambia
+`FORWARD_URL` por el valor de `N8N_FORWARD_URL` del servicio `helpi` (así el bot
+vuelve a mandarle los eventos directo a n8n, como antes) y dale **Deploy**.
+Después puedes detener el servicio `helpi`. Para volver a prenderlo, deja
+`FORWARD_URL` del bot en `http://n8n_helpi:3000/evolution`.
+
+---
+
+## Cómo correr las pruebas
+
+Desde `helpi/`:
+
+```bash
+npm test
+```
+
+Corre todas las pruebas sin internet (usa una base de datos de mentira en
+memoria y respuestas simuladas).
+
+```bash
+npm run tipos
+```
+
+Revisa que el código no tenga errores de tipos.
+
+```bash
+ANTHROPIC_API_KEY=tu_clave npm run manipulacion
+```
+
+Los 21 intentos de engaño contra Claude de verdad (cuesta unos centavos).
+Imprime una tabla y falla si Helpi cae en alguno.
+
+Todo esto corre solo en GitHub Actions cada vez que cambia algo en `helpi/`
+(`.github/workflows/helpi.yml`).
+
+Para volver a grabar las notas de voz (si cambias un texto en `src/clips.ts`):
+
+```bash
+ELEVENLABS_API_KEY=tu_clave node scripts/generar-voces.ts --todas
+```
