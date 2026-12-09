@@ -56,7 +56,7 @@ export interface Llamada {
   eventoId: string;             // el id del evento en Google Calendar
   inicio: Date;
   estado: 'agendada' | 'terminada' | 'cancelada';
-  creada: Date;
+  creada: Date;                 // cuándo se agendó (o se movió por última vez)
   recordadoDia: boolean;        // ¿ya se mandó el recordatorio del día antes?
   recordadoHora: boolean;       // ¿ya se mandó el de 1 hora antes?
   avisoPost: boolean;           // ¿ya se le avisó a Abiezer después de la llamada?

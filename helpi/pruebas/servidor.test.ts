@@ -156,6 +156,8 @@ test('tick sigue la hora si Abiezer movió el evento en su calendario', async ()
   const l = await db.llamadaActiva(jid);
   assert.equal(l?.inicio.getTime(), h('2026-12-10T17:00:00').getTime());
   assert.equal(l?.recordadoHora, false, 'todavía no toca: la llamada ahora es a las 5');
+  // Cuenta como agendada de nuevo ahora: no le llega un «mañana» el mismo día.
+  assert.equal(l?.creada.getTime(), h('2026-12-10T14:00:00').getTime());
   assert.ok(!m.textos.some((t) => t.startsWith('Luisa')));
 });
 

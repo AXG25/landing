@@ -9,7 +9,8 @@ import type { Intervalo } from './tipos.ts';
 
 export interface Calendario {
   ocupados(desde: Date, hasta: Date): Promise<Intervalo[]>;
-  crear(e: { inicio: Date; fin: Date; titulo: string; descripcion: string }): Promise<string>;
+  // clave: la misma reserva da la misma clave; si se repite, el script devuelve el evento ya creado.
+  crear(e: { inicio: Date; fin: Date; titulo: string; descripcion: string; clave: string }): Promise<string>;
   mover(eventoId: string, inicio: Date, fin: Date): Promise<void>;
   cancelar(eventoId: string): Promise<void>;
   leer(eventoId: string): Promise<{ inicio: Date } | null>;
@@ -46,9 +47,12 @@ export function crearCalendario(
       return (r.ocupados ?? []).map((o: { inicio: string; fin: string }) => ({ inicio: new Date(o.inicio), fin: new Date(o.fin) }));
     },
 
-    /** Crea el evento y devuelve su id. El script rechaza si el espacio ya está ocupado. */
-    async crear({ inicio, fin, titulo, descripcion }) {
-      const r = await pedir('crear', { inicio: inicio.toISOString(), fin: fin.toISOString(), titulo, descripcion });
+    /**
+     * Crea el evento y devuelve su id. El script rechaza si el espacio ya está
+     * ocupado, salvo que lo ocupe un evento con esta misma clave (un reintento).
+     */
+    async crear({ inicio, fin, titulo, descripcion, clave }) {
+      const r = await pedir('crear', { inicio: inicio.toISOString(), fin: fin.toISOString(), titulo, descripcion, clave });
       return String(r.id);
     },
 

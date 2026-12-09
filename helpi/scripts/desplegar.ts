@@ -58,6 +58,17 @@ export function unirEnv(existente: string, nuevas: Record<string, string>): stri
   return lineas.join('\n');
 }
 
+/**
+ * A dónde le pasa Helpi la copia de cada evento: a donde se la pasaba el bot.
+ * Si el FORWARD_URL del bot ya apunta a Helpi, copiarlo haría que Helpi se
+ * reenviara todo a sí mismo sin fin: en ese caso hay que ponerlo a mano.
+ */
+export function reenvioParaN8n(forwardDelBot: string): string {
+  if (forwardDelBot.includes('n8n_helpi'))
+    throw new Error('El FORWARD_URL del bot ya apunta a Helpi: pon a mano N8N_FORWARD_URL (el webhook de n8n) en el servicio helpi.');
+  return forwardDelBot;
+}
+
 /** Lee "CLAVE=valor" por línea a un objeto. */
 function leerEnv(texto: string): Record<string, string> {
   return Object.fromEntries(texto.split('\n').filter((l) => l.includes('=')).map((l) => {
@@ -148,7 +159,8 @@ async function desplegar(): Promise<void> {
     INSTANCE: 'abi',
     GROUP_JID: bot.GROUP_JID,
     OPENAI_API_KEY: bot.OPENAI_API_KEY,
-    N8N_FORWARD_URL: bot.FORWARD_URL,  // Helpi le sigue pasando a n8n la copia de cada evento
+    // Helpi le sigue pasando a n8n la copia de cada evento (si ya estaba, se respeta).
+    N8N_FORWARD_URL: leerEnv(actual).N8N_FORWARD_URL ?? reenvioParaN8n(bot.FORWARD_URL),
     DATABASE_URL: databaseUrl,
     CALENDARIO_URL: '',                // se llena cuando el dueño publique el Apps Script
     CALENDARIO_SECRETO: aleatorio(),   // solo se usa si no había uno

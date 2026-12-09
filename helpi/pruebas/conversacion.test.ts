@@ -41,9 +41,11 @@ const usa = (name: string, input: unknown) =>
 
 interface Opciones {
   guion?: unknown[];                       // lo que "responde" Claude, en orden
-  cal?: 'ok' | 'caido' | null;             // null = sin calendario configurado
+  cal?: 'ok' | 'caido' | 'lento' | null;   // null = sin calendario; lento = crea el evento pero no contesta a tiempo
   eco?: boolean;                           // simular el eco de Evolution antes de devolver el id
   ahora?: Date;
+  reloj?: () => Date;                      // un reloj que avanza (reemplaza a ahora)
+  alEnviar?: (conv: ReturnType<typeof crearConversacion>) => Promise<void>; // pasa algo mientras Helpi envía
 }
 
 function montar(o: Opciones = {}) {
@@ -60,6 +62,7 @@ function montar(o: Opciones = {}) {
     async enviarTexto(destino: string, texto: string, delay: number) {
       if (destino === 'g@g.us') { grupo.push(texto); return `G${++n}`; }
       textos.push({ destino, texto, delay });
+      if (o.alEnviar) await o.alEnviar(conv);
       // Evolution avisa el mensaje propio ("fromMe") antes de contestar con su id.
       if (o.eco) await conv.alRecibir(evento(destino, true, texto));
       return `H${++n}`;
@@ -70,7 +73,17 @@ function montar(o: Opciones = {}) {
   };
   const cal = o.cal === null ? null : {
     async ocupados() { if (o.cal === 'caido') throw new Error('timeout'); return []; },
-    async crear(e: unknown) { if (o.cal === 'caido') throw new Error('timeout'); creados.push(e); return 'ev1'; },
+    async crear(e: any) {
+      if (o.cal === 'caido') throw new Error('timeout');
+      if (o.cal === 'lento') {
+        // Como el Apps Script: con la misma clave devuelve el evento que ya creó.
+        if (creados.some((x) => x.clave === e.clave)) return 'ev1';
+        creados.push(e);
+        throw new Error('The operation was aborted due to timeout');
+      }
+      creados.push(e);
+      return 'ev1';
+    },
     async mover() {},
     async cancelar() {},
     async leer() { return null; },
@@ -87,7 +100,7 @@ function montar(o: Opciones = {}) {
   const d: Deps = {
     db, evo, cal, claude: claude as any, clips,
     transcribir: async () => 'quiero agendar el viernes',
-    grupoAvisos: 'g@g.us', ahora: () => o.ahora ?? AHORA, recientes: new Map(), esperaMs: 0, azar: () => 0.5,
+    grupoAvisos: 'g@g.us', ahora: o.reloj ?? (() => o.ahora ?? AHORA), recientes: new Map(), esperaMs: 0, azar: () => 0.5,
   };
   conv = crearConversacion(d);
   return { d, conv, textos, audios, grupo, llamadasClaude, creados };
@@ -388,4 +401,87 @@ test('sticker o foto sin texto recibe una respuesta fija', async () => {
   await m.conv.turno(c.jid, [evento(c.jid, false, '', { tipo: 'otro' })]);
   assert.equal(m.llamadasClaude.length, 0);
   assert.match(m.textos[0].texto, /texto y notas de voz/);
+});
+
+// ── Revisión final ──────────────────────────────────────────────────────────
+
+test('un mensaje que llega mientras Helpi responde va después de su respuesta en el historial', async () => {
+  const c = await chatActivo();
+  let t = AHORA.getTime();
+  let primera = true;
+  const { conv, llamadasClaude } = montar({
+    reloj: () => new Date(t),
+    alEnviar: async (cv) => {
+      if (!primera) return;
+      primera = false;
+      // El cliente escribe mientras Helpi está «escribiendo…»: su mensaje tiene hora de antes que la burbuja.
+      await cv.alRecibir(evento(c.jid, false, '¿y cuánto dura la llamada?', { fecha: new Date(t) }));
+      t += 8000;
+    },
+  });
+  await conv.alRecibir(evento(c.jid, false, 'hola, quiero info', { fecha: new Date(t) }));
+  await hasta(() => llamadasClaude.length === 2);
+  const mensajes = llamadasClaude[1].messages;
+  assert.deepEqual(mensajes.map((m: any) => m.role), ['user', 'assistant', 'user', 'system']);
+  assert.match(mensajes[2].content, /cuánto dura/);
+});
+
+test('mover_llamada cuenta como agendada de nuevo (los recordatorios se calculan desde ahí)', async () => {
+  const c = await chatActivo();
+  const vieja = await db.crearLlamada(c.jid, 'ev-mover', new Date('2026-12-10T15:00:00-05:00'));
+  await db.actualizarLlamada(vieja.id, { recordadoDia: true });
+  const { conv, llamadasClaude } = montar({ guion: [usa('mover_llamada', { inicio: '2026-12-11T10:00:00-05:00' }), responde('Listo, quedó el viernes.')] });
+  await conv.alRecibir(evento(c.jid, false, 'muévela al viernes a las 10'));
+  await hasta(() => llamadasClaude.length === 2);
+  const l = await db.llamadaActiva(c.jid);
+  assert.equal(l?.inicio.getTime(), new Date('2026-12-11T10:00:00-05:00').getTime());
+  assert.equal(l?.recordadoDia, false);
+  assert.equal(l?.creada.getTime(), AHORA.getTime());
+});
+
+test('la nota de voz «agendada» no sale si la llamada no quedó agendada', async () => {
+  const c = await chatActivo();
+  // Claude pide las dos cosas a la vez, y agendar falla (el sábado no hay llamadas).
+  const ambas = {
+    content: [
+      { type: 'tool_use', id: `tu${++idMensaje}`, name: 'agendar', input: { inicio: '2026-12-12T10:00:00-05:00', nombre: 'Ana', negocio: null, necesidad: null } },
+      { type: 'tool_use', id: `tu${++idMensaje}`, name: 'enviar_nota_de_voz', input: { clip: 'agendada' } },
+    ],
+    stop_reason: 'tool_use', usage: uso,
+  };
+  const { conv, audios, textos, llamadasClaude } = montar({ guion: [ambas, responde('Ese día no se puede, ¿te sirve el viernes?')] });
+  await conv.alRecibir(evento(c.jid, false, 'el sábado a las 10'));
+  await hasta(() => llamadasClaude.length === 2 && textos.length === 1);
+  await unRato();
+  assert.equal(await db.llamadaActiva(c.jid), null);
+  assert.deepEqual(audios, []);
+});
+
+test('✋ de Abiezer pausa el chat aunque llegue con el número y el chat esté guardado como @lid', async () => {
+  const numero = `5730077${String(++cuenta).padStart(5, '0')}`;
+  const lid = `${numero}9@lid`;
+  const telefono = `${numero}@s.whatsapp.net`;
+  await db.contacto(lid, telefono);
+  await db.guardarContacto(lid, { estado: 'activo' });
+  const { conv } = montar();
+  await conv.alRecibir(evento(telefono, true, '✋'));
+  assert.equal((await db.contactoDe(lid))?.estado, 'pausado');
+  assert.equal(await db.contactoDe(telefono), null, 'no se crea un segundo chat');
+});
+
+test('un cliente activo sigue atendido si su mensaje llega con el @lid y el número aparte', async () => {
+  const c = await chatActivo();
+  const { conv, llamadasClaude } = montar();
+  await conv.alRecibir(evento(`${c.numero}8@lid`, false, 'sigo aquí', { destino: c.jid }));
+  await hasta(() => llamadasClaude.length === 1);
+  assert.match(JSON.stringify(llamadasClaude[0].messages), /sigo aquí/);
+});
+
+test('si el calendario tarda al crear, se reintenta con la misma clave y no queda un evento de más', async () => {
+  const m = montar({ cal: 'lento', guion: [usa('agendar', AGENDAR), responde('¡Listo, quedó!')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'el viernes a las 3')]);
+  assert.equal(m.creados.length, 1);
+  assert.match(resultadoHerramienta(m.llamadasClaude[1]), /^Agendada para/);
+  assert.ok(await db.llamadaActiva(c.jid));
 });

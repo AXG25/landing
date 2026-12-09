@@ -47,7 +47,7 @@ const TABLAS = [
     evento_id       text NOT NULL,              -- el id del evento en Google Calendar
     inicio          timestamptz NOT NULL,
     estado          text NOT NULL DEFAULT 'agendada' CHECK (estado IN ('agendada', 'terminada', 'cancelada')),
-    creada          timestamptz NOT NULL DEFAULT now(),
+    creada          timestamptz NOT NULL DEFAULT now(),  -- cuándo se agendó (o se movió por última vez)
     recordado_dia   boolean NOT NULL DEFAULT false,
     recordado_hora  boolean NOT NULL DEFAULT false,
     aviso_post      boolean NOT NULL DEFAULT false
@@ -71,7 +71,7 @@ const COLUMNAS_CONTACTO: Record<string, string> = {
 };
 const COLUMNAS_LLAMADA: Record<string, string> = {
   eventoId: 'evento_id', inicio: 'inicio', estado: 'estado', recordadoDia: 'recordado_dia',
-  recordadoHora: 'recordado_hora', avisoPost: 'aviso_post',
+  recordadoHora: 'recordado_hora', avisoPost: 'aviso_post', creada: 'creada',
 };
 
 const aContacto = (r: any): Contacto => ({
@@ -109,6 +109,19 @@ export function crearDb(q: Consulta) {
       return aContacto(rows[0]);
     },
 
+    /**
+     * El chat ya guardado de esta persona, aunque WhatsApp lo nombre distinto esta
+     * vez: el mismo chat puede llegar como "…@lid" o como "…@s.whatsapp.net".
+     * Primero se busca por el chat exacto; si no, por el número.
+     */
+    async contactoPor(jid: string, destino: string): Promise<Contacto | null> {
+      const { rows } = await q(
+        `SELECT * FROM contactos WHERE jid = $1 OR jid = $2 OR destino = $1 OR destino = $2
+         ORDER BY (jid = $1) DESC, actualizado DESC LIMIT 1`,
+        [jid, destino]);
+      return rows[0] ? aContacto(rows[0]) : null;
+    },
+
     async contactoDe(jid: string): Promise<Contacto | null> {
       const { rows } = await q('SELECT * FROM contactos WHERE jid = $1', [jid]);
       return rows[0] ? aContacto(rows[0]) : null;
@@ -137,10 +150,15 @@ export function crearDb(q: Consulta) {
         [jid, m.waId ?? null, m.quien, m.texto, m.audio, m.fecha]);
     },
 
-    /** Los últimos `n` mensajes del chat, del más viejo al más nuevo. */
+    /**
+     * Los últimos `n` mensajes del chat, del más viejo al más nuevo, en el orden
+     * en que Helpi los guardó (no por la hora de WhatsApp): un mensaje que el
+     * cliente mandó mientras Helpi escribía va después de la respuesta de Helpi,
+     * porque es lo que todavía falta contestar.
+     */
     async historial(jid: string, n = 40): Promise<Mensaje[]> {
       const { rows } = await q(
-        'SELECT quien, texto, audio, fecha FROM mensajes WHERE jid = $1 ORDER BY fecha DESC, id DESC LIMIT $2', [jid, n]);
+        'SELECT quien, texto, audio, fecha FROM mensajes WHERE jid = $1 ORDER BY id DESC LIMIT $2', [jid, n]);
       return rows.reverse().map((r) => ({ quien: r.quien, texto: r.texto, audio: r.audio, fecha: r.fecha }));
     },
 

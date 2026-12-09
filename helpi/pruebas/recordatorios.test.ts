@@ -64,3 +64,17 @@ test('textos de los recordatorios sin nombre', () => {
     'Hola 👋 Te recuerdo que mañana a las 3:00 p. m. tienes la llamada con Abiezer, por aquí por WhatsApp. Si necesitas moverla, me dices.');
   assert.equal(textoRecordatorio('recordar_hora', '', h('2026-12-10T15:00:00')), 'En una hora te llama Abiezer por aquí 📞');
 });
+
+test('el recordatorio del día antes solo sale el día anterior (dice «mañana»)', () => {
+  // Pasada la medianoche ya no es «mañana»: queda el de 1 hora antes.
+  assert.deepEqual(accionesPendientes(llamada(), h('2026-12-10T00:30:00')), []);
+  // Movida el mismo día de la llamada: tampoco.
+  const movida = llamada({ inicio: h('2026-12-10T16:00:00'), creada: h('2026-12-10T10:00:00') });
+  assert.deepEqual(accionesPendientes(movida, h('2026-12-10T10:01:00')), []);
+});
+
+test('agendada después de las 9:00 del día anterior: no hay recordatorio del día (acaba de confirmarla)', () => {
+  const ayer = llamada({ inicio: h('2026-12-08T15:00:00'), creada: h('2026-12-07T10:00:00') });
+  assert.deepEqual(accionesPendientes(ayer, h('2026-12-07T10:01:00')), []);
+  assert.deepEqual(accionesPendientes(ayer, h('2026-12-08T14:00:00')), ['recordar_hora']);
+});

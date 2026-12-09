@@ -1,8 +1,9 @@
 // Recordatorios y cierre de cada llamada agendada.
 //
 // Cada minuto, Helpi revisa las llamadas y pregunta aquí qué toca hacer:
-//   - recordar_dia:  el día anterior desde las 9:00 a. m. (solo si se agendó con
-//                    más de 24 h de anticipación; si no, sobra).
+//   - recordar_dia:  el día anterior, de 9:00 a. m. a medianoche (dice «mañana»).
+//                    Solo si se agendó (o se movió) antes de esas 9:00: si la
+//                    acaba de confirmar, sobra.
 //   - recordar_hora: 1 hora antes.
 //   - terminar:      al acabar la media hora, Helpi se pausa en ese chat
 //                    (desde ahí la conversación es de Abiezer).
@@ -22,11 +23,10 @@ const HORA = 60 * MIN;
 const DIA = 24 * HORA;
 const DESFASE = REGLAS.offsetMin * MIN; // Colombia = UTC−5
 
-/** Las 9:00 a. m. (hora de Colombia) del día anterior a `inicio`. */
-function nueveDelDiaAntes(inicio: Date): number {
+/** La medianoche (hora de Colombia) con que empieza el día de `inicio`. */
+function medianocheDe(inicio: Date): number {
   const l = new Date(inicio.getTime() + DESFASE);
-  const medianoche = Date.UTC(l.getUTCFullYear(), l.getUTCMonth(), l.getUTCDate()) - DESFASE;
-  return medianoche - DIA + 9 * HORA;
+  return Date.UTC(l.getUTCFullYear(), l.getUTCMonth(), l.getUTCDate()) - DESFASE;
 }
 
 /** Lo que toca hacer con esta llamada ahora mismo (puede ser nada). */
@@ -37,8 +37,10 @@ export function accionesPendientes(l: Llamada, ahora: Date): Accion[] {
   const fin = inicio + REGLAS.duracionMin * MIN;
   const acciones: Accion[] = [];
 
-  const agendadaConTiempo = inicio - l.creada.getTime() > DIA;
-  if (!l.recordadoDia && agendadaConTiempo && t >= nueveDelDiaAntes(l.inicio) && t < inicio - HORA)
+  // «Mañana» solo es cierto el día anterior: desde las 9:00 hasta la medianoche.
+  const medianoche = medianocheDe(l.inicio);
+  const nueveDelDiaAntes = medianoche - DIA + 9 * HORA;
+  if (!l.recordadoDia && l.creada.getTime() < nueveDelDiaAntes && t >= nueveDelDiaAntes && t < medianoche)
     acciones.push('recordar_dia');
   if (!l.recordadoHora && t >= inicio - HORA && t < inicio) acciones.push('recordar_hora');
   if (l.estado === 'agendada' && t >= fin) acciones.push('terminar');
@@ -86,8 +88,10 @@ async function revisar(d: Deps, l: Llamada, ahora: Date): Promise<void> {
         return;
       }
       if (evento.inicio.getTime() !== l.inicio.getTime()) {
-        await d.db.actualizarLlamada(l.id, { inicio: evento.inicio, recordadoDia: false, recordadoHora: false });
-        l = { ...l, inicio: evento.inicio, recordadoDia: false, recordadoHora: false };
+        // Cuenta como agendada de nuevo ahora (los recordatorios se calculan desde aquí).
+        const cambios = { inicio: evento.inicio, creada: ahora, recordadoDia: false, recordadoHora: false };
+        await d.db.actualizarLlamada(l.id, cambios);
+        l = { ...l, ...cambios };
         acciones = accionesPendientes(l, ahora);
       }
     } catch (error) {

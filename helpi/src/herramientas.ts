@@ -77,17 +77,25 @@ export function crearHerramientas(d: Deps, chat: Chat) {
       const datos = { nombre: corto(nombre), negocio: corto(negocio), necesidad: corto(necesidad, 300) };
       await d.db.guardarContacto(chat.jid, Object.fromEntries(Object.entries(datos).filter(([, x]) => x)));
       const fin = new Date(v.inicio.getTime() + REGLAS.duracionMin * MIN);
-      let eventoId: string;
-      try {
-        eventoId = await cal.crear({
-          inicio: v.inicio, fin,
-          titulo: `Llamada AXG25 · ${datos.nombre ?? 'cliente'}${datos.negocio ? ` (${datos.negocio})` : ''}`,
-          descripcion: `WhatsApp: +${numeroDe(chat.destino)}\nNecesita: ${datos.necesidad ?? '—'}\nChat: ${enlace}\n\nAgendada por Helpi.`,
-        });
-      } catch (error) {
-        if (String(error).includes('ocupado')) return 'Ese espacio se acaba de ocupar. Consulta ver_horarios y ofrece otro.';
-        console.error('No se pudo crear el evento:', error);
-        await avisar(d, `El calendario falló al agendar a ${enlace}. Revisa el Apps Script.`);
+      const evento = {
+        inicio: v.inicio, fin,
+        titulo: `Llamada AXG25 · ${datos.nombre ?? 'cliente'}${datos.negocio ? ` (${datos.negocio})` : ''}`,
+        descripcion: `WhatsApp: +${numeroDe(chat.destino)}\nNecesita: ${datos.necesidad ?? '—'}\nChat: ${enlace}\n\nAgendada por Helpi.`,
+        // Si Google tarda, el evento pudo quedar creado: al reintentar con la misma
+        // clave, el script devuelve ese evento en vez de crear otro.
+        clave: `${chat.jid}|${isoColombia(v.inicio)}`,
+      };
+      let eventoId: string | null = null;
+      for (let intento = 1; intento <= 2 && !eventoId; intento++) {
+        try {
+          eventoId = await cal.crear(evento);
+        } catch (error) {
+          if (String(error).includes('ocupado')) return 'Ese espacio se acaba de ocupar. Consulta ver_horarios y ofrece otro.';
+          console.error(`No se pudo crear el evento (intento ${intento}):`, error);
+        }
+      }
+      if (!eventoId) {
+        await avisar(d, `El calendario falló al agendar a ${enlace} (${formatear(v.inicio)}). Mira si quedó un evento a esa hora en tu calendario y revisa el Apps Script.`);
         return AGENDA_CAIDA;
       }
       try {
@@ -119,8 +127,8 @@ export function crearHerramientas(d: Deps, chat: Chat) {
         await avisar(d, `El calendario falló al mover la llamada de ${enlace}.`);
         return AGENDA_CAIDA;
       }
-      // Nueva hora: los recordatorios vuelven a salir.
-      await d.db.actualizarLlamada(activa.id, { inicio: v.inicio, recordadoDia: false, recordadoHora: false });
+      // Nueva hora: cuenta como agendada ahora y los recordatorios vuelven a salir.
+      await d.db.actualizarLlamada(activa.id, { inicio: v.inicio, creada: d.ahora(), recordadoDia: false, recordadoHora: false });
       await avisar(d, `🔁 ${await nombreDelChat()} movió su llamada: ${formatear(activa.inicio)} → ${formatear(v.inicio)}. ${enlace}`);
       return `Movida al ${formatear(v.inicio)}. Confírmale la nueva hora.`;
     },

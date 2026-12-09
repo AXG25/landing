@@ -68,7 +68,7 @@ test('calendario manda secreto y accion', async () => {
   const cal = crearCalendario(CAL, f.fn);
   const inicio = new Date('2026-12-11T20:00:00Z');
   const fin = new Date('2026-12-11T20:30:00Z');
-  assert.equal(await cal.crear({ inicio, fin, titulo: 'Llamada AXG25 · Ana', descripcion: 'x' }), 'ev42');
+  assert.equal(await cal.crear({ inicio, fin, titulo: 'Llamada AXG25 · Ana', descripcion: 'x', clave: 'c@s.whatsapp.net|2026-12-11T15:00:00-05:00' }), 'ev42');
   const [p] = f.peticiones;
   assert.equal(p.url, CAL.url);
   assert.equal(p.init.method, 'POST');
@@ -76,7 +76,7 @@ test('calendario manda secreto y accion', async () => {
   assert.ok(p.init.signal, 'lleva un tiempo máximo de espera');
   assert.deepEqual(json(p), {
     secreto: 'SECRETO-CAL', accion: 'crear', inicio: inicio.toISOString(), fin: fin.toISOString(),
-    titulo: 'Llamada AXG25 · Ana', descripcion: 'x',
+    titulo: 'Llamada AXG25 · Ana', descripcion: 'x', clave: 'c@s.whatsapp.net|2026-12-11T15:00:00-05:00',
   });
 });
 

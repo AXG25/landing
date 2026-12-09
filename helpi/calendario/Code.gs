@@ -58,12 +58,17 @@ function doPost(e) {
         try {
           const inicio = new Date(p.inicio);
           const fin = new Date(p.fin);
+          const cruzados = cal.getEvents(inicio, fin);
+          // Si Helpi reintenta (Google tardó en contestar), el evento ya existe: se devuelve ese.
+          const mismo = cruzados.filter(function (ev) { return p.clave && ev.getTag('helpi') === p.clave; })[0];
+          if (mismo) return responder({ ok: true, id: mismo.getId() });
           // Solo cuentan los eventos que de verdad se cruzan (uno que termina justo a la hora de inicio no estorba).
-          const choca = cal.getEvents(inicio, fin).some(function (ev) {
+          const choca = cruzados.some(function (ev) {
             return ev.getStartTime() < fin && ev.getEndTime() > inicio;
           });
           if (choca) return responder({ ok: false, error: 'ocupado' });
           const ev = cal.createEvent(p.titulo, inicio, fin, { description: p.descripcion });
+          if (p.clave) ev.setTag('helpi', p.clave); // marca invisible para reconocer el reintento
           ev.addPopupReminder(10); // aviso en tu celular 10 minutos antes
           return responder({ ok: true, id: ev.getId() });
         } finally {

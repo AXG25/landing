@@ -48,6 +48,9 @@ export function crearConversacion(d: Deps) {
     vistos.add(e.id);
     if (vistos.size > MAX_VISTOS) vistos.delete(vistos.values().next().value!);
     try {
+      // El mismo chat puede llegar como "…@lid" o con el número: se usa el que ya está guardado.
+      const guardado = await d.db.contactoPor(e.jid, e.destino);
+      if (guardado && guardado.jid !== e.jid) e = { ...e, jid: guardado.jid };
       if (!e.deMi) await alEscribirCliente(e);
       else if (!(await esEco(d, e))) await alEscribirAbiezer(e);
     } catch (error) {
@@ -185,7 +188,9 @@ export function crearConversacion(d: Deps) {
 
       // 7–9. Enviar (cada envío queda guardado en el historial).
       for (const b of burbujas) await enviarTexto(d, chat, b);
-      if (herramientas.clipPendiente) await enviarClip(d, chat, herramientas.clipPendiente);
+      // «¡Listo! Quedó agendada…» solo si de verdad hay llamada (agendar pudo fallar en la misma respuesta).
+      const clip = herramientas.clipPendiente;
+      if (clip && (clip !== 'agendada' || (await d.db.llamadaActiva(jid)))) await enviarClip(d, chat, clip);
     } catch (error) {
       // Algo falló: la persona recibe una frase amable y Abiezer toma el chat.
       console.error(`Error en el turno de ${jid}:`, error);
