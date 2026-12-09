@@ -12,7 +12,7 @@ const list = "mt-3 list-disc space-y-2 pl-5";
 
 export default function Privacidad() {
   const whatsapp = (
-    <a href={whatsappLink("Hola, quiero hacer una consulta sobre mis datos personales.")} target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">
+    <a href={whatsappLink("Hola, quiero hacer una consulta sobre mis datos personales.", { helpi: false })} target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">
       {WHATSAPP_DISPLAY}
     </a>
   );
