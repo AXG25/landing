@@ -107,6 +107,15 @@ export function validarEspacio(
   return { ok: true, inicio };
 }
 
+/** '2026-12-11T15:00:00-05:00': la hora de Colombia, en el formato que usan las herramientas. */
+export function isoColombia(fecha: Date): string {
+  const l = local(fecha);
+  const dos = (n: number) => String(n).padStart(2, '0');
+  const signo = REGLAS.offsetMin < 0 ? '-' : '+';
+  const zona = `${signo}${dos(Math.abs(REGLAS.offsetMin) / 60)}:${dos(Math.abs(REGLAS.offsetMin) % 60)}`;
+  return `${l.getUTCFullYear()}-${dos(l.getUTCMonth() + 1)}-${dos(l.getUTCDate())}T${dos(l.getUTCHours())}:${dos(l.getUTCMinutes())}:00${zona}`;
+}
+
 /** '3:00 p. m.' (hora de Colombia). */
 export function formatearHora(fecha: Date): string {
   const l = local(fecha);

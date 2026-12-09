@@ -154,6 +154,12 @@ export function crearDb(q: Consulta) {
       return rows[0] ? aLlamada(rows[0]) : null;
     },
 
+    /** La llamada más reciente del chat, en cualquier estado (para saber si ya pasó). */
+    async ultimaLlamada(jid: string): Promise<Llamada | null> {
+      const { rows } = await q('SELECT * FROM llamadas WHERE jid = $1 ORDER BY inicio DESC LIMIT 1', [jid]);
+      return rows[0] ? aLlamada(rows[0]) : null;
+    },
+
     async crearLlamada(jid: string, eventoId: string, inicio: Date): Promise<Llamada> {
       const { rows } = await q('INSERT INTO llamadas (jid, evento_id, inicio) VALUES ($1, $2, $3) RETURNING *',
         [jid, eventoId, inicio]);

@@ -65,6 +65,8 @@ test('una sola llamada activa', async () => {
   await assert.rejects(db.crearLlamada(jid, 'ev2', new Date('2026-12-14T20:00:00Z')));
   await db.actualizarLlamada(l.id, { estado: 'cancelada' });
   assert.equal(await db.llamadaActiva(jid), null);
+  assert.equal((await db.ultimaLlamada(jid))?.estado, 'cancelada');
+  assert.equal(await db.ultimaLlamada('nadie@s.whatsapp.net'), null);
 });
 
 test('llamadasPorRevisar: agendadas y terminadas sin aviso', async () => {

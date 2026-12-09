@@ -67,3 +67,28 @@ export interface Intervalo {
   inicio: Date;
   fin: Date;
 }
+
+// ── Dependencias compartidas ─────────────────────────────────────────────────
+// Todo lo que Helpi necesita del mundo exterior, junto en un solo objeto. En
+// producción lo arma main.ts; en las pruebas se arma con piezas falsas.
+
+import type Anthropic from '@anthropic-ai/sdk';
+import type { Db } from './db.ts';
+import type { Evolution } from './evolution.ts';
+import type { Calendario } from './calendario.ts';
+import type { NombreClip } from './clips.ts';
+
+export interface Deps {
+  db: Db;
+  evo: Evolution;
+  cal: Calendario | null;                // null hasta que Abiezer publique el Apps Script
+  claude: Pick<Anthropic, 'messages'>;
+  transcribir(base64: string): Promise<string>;
+  clips: Record<NombreClip, { texto: string; base64: string }>;
+  grupoAvisos: string;                   // el grupo donde Helpi le avisa cosas a Abiezer
+  ahora(): Date;
+  /** Textos y audios que Helpi está enviando, para reconocer su "eco" (ver salida.ts). */
+  recientes: Map<string, { texto: string; audio: boolean; hasta: number }[]>;
+  esperaMs?: number;                     // cuánto esperar a que el cliente deje de escribir
+  azar?: () => number;                   // para el tiempo de «escribiendo…» (fijo en pruebas)
+}

@@ -1,0 +1,391 @@
+// Pruebas de la conversación completa: mensajes que llegan, Helpi que piensa y
+// responde, herramientas de agenda y avisos al dueño. Todo con piezas falsas
+// (WhatsApp, calendario, Claude y transcripción) y una base de datos en memoria.
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { PGlite } from '@electric-sql/pglite';
+import { crearDb } from '../src/db.ts';
+import { crearConversacion } from '../src/conversacion.ts';
+import { FRASE_SEGURA, revisarSalida } from '../src/guardia.ts';
+import { INSTRUCCIONES, FICHA, AGENDA, SISTEMA, contextoDelTurno } from '../src/prompt.ts';
+import { NOMBRES_CLIPS } from '../src/clips.ts';
+import type { Deps, Entrante } from '../src/tipos.ts';
+
+const AHORA = new Date('2026-12-09T08:00:00-05:00'); // miércoles 8:00 a. m.
+const pg = new PGlite();
+const db = crearDb((sql, params) => pg.query(sql, params as any[]));
+before(() => db.migrar());
+
+// Cada prueba usa un chat distinto para no pisarse.
+let cuenta = 0;
+function nuevoChat() {
+  cuenta++;
+  const numero = `5730011${String(cuenta).padStart(5, '0')}`;
+  return { jid: `${numero}@s.whatsapp.net`, numero };
+}
+
+let idMensaje = 0;
+function evento(jid: string, deMi: boolean, texto: string, extra: Partial<Entrante> = {}): Entrante {
+  const id = `M${++idMensaje}`;
+  return {
+    id, jid, destino: jid, deMi, tipo: 'texto', texto, fecha: AHORA, nombrePerfil: 'Ana',
+    clave: { id, remoteJid: jid, fromMe: deMi }, ...extra,
+  };
+}
+
+// Respuestas falsas de Claude.
+const uso = { input_tokens: 1000, output_tokens: 100, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 };
+const responde = (texto: string) => ({ content: [{ type: 'text', text: texto }], stop_reason: 'end_turn', usage: uso });
+const usa = (name: string, input: unknown) =>
+  ({ content: [{ type: 'tool_use', id: `tu${++idMensaje}`, name, input }], stop_reason: 'tool_use', usage: uso });
+
+interface Opciones {
+  guion?: unknown[];                       // lo que "responde" Claude, en orden
+  cal?: 'ok' | 'caido' | null;             // null = sin calendario configurado
+  eco?: boolean;                           // simular el eco de Evolution antes de devolver el id
+  ahora?: Date;
+}
+
+function montar(o: Opciones = {}) {
+  const textos: { destino: string; texto: string; delay: number }[] = [];
+  const audios: string[] = [];
+  const grupo: string[] = [];
+  const llamadasClaude: any[] = [];
+  const creados: any[] = [];
+  const guion = [...(o.guion ?? [])];
+  let n = 0;
+  let conv: ReturnType<typeof crearConversacion>;
+
+  const evo = {
+    async enviarTexto(destino: string, texto: string, delay: number) {
+      if (destino === 'g@g.us') { grupo.push(texto); return `G${++n}`; }
+      textos.push({ destino, texto, delay });
+      // Evolution avisa el mensaje propio ("fromMe") antes de contestar con su id.
+      if (o.eco) await conv.alRecibir(evento(destino, true, texto));
+      return `H${++n}`;
+    },
+    async enviarAudio(destino: string) { audios.push(destino); return `A${++n}`; },
+    async marcarLeido() {},
+    async base64DeMedia() { return 'T2dnUw=='; },
+  };
+  const cal = o.cal === null ? null : {
+    async ocupados() { if (o.cal === 'caido') throw new Error('timeout'); return []; },
+    async crear(e: unknown) { if (o.cal === 'caido') throw new Error('timeout'); creados.push(e); return 'ev1'; },
+    async mover() {},
+    async cancelar() {},
+    async leer() { return null; },
+  };
+  const claude = {
+    messages: {
+      async create(p: unknown) {
+        llamadasClaude.push(structuredClone(p));
+        return guion.shift() ?? responde('Listo 🙂');
+      },
+    },
+  };
+  const clips = Object.fromEntries(NOMBRES_CLIPS.map((c) => [c, { texto: `clip ${c}`, base64: 'QUJD' }])) as Deps['clips'];
+  const d: Deps = {
+    db, evo, cal, claude: claude as any, clips,
+    transcribir: async () => 'quiero agendar el viernes',
+    grupoAvisos: 'g@g.us', ahora: () => o.ahora ?? AHORA, recientes: new Map(), esperaMs: 0, azar: () => 0.5,
+  };
+  conv = crearConversacion(d);
+  return { d, conv, textos, audios, grupo, llamadasClaude, creados };
+}
+
+/** Espera hasta que `cond` se cumpla (máximo 2 s). */
+async function hasta(cond: () => boolean) {
+  for (let i = 0; i < 400 && !cond(); i++) await new Promise((r) => setTimeout(r, 5));
+  assert.ok(cond(), 'no pasó a tiempo');
+  await new Promise((r) => setTimeout(r, 30)); // deja terminar lo que siga en el turno
+}
+const unRato = () => new Promise((r) => setTimeout(r, 60));
+
+async function chatActivo() {
+  const c = nuevoChat();
+  await db.contacto(c.jid, c.jid);
+  await db.guardarContacto(c.jid, { estado: 'activo' });
+  return c;
+}
+/** El texto del último tool_result que vio Claude. */
+const resultadoHerramienta = (llamada: any) => llamada.messages.at(-1).content[0].content as string;
+
+// ── Prompt ──────────────────────────────────────────────────────────────────
+
+test('la ficha, la agenda y la frase segura pasan la guardia (no cuentan como filtrar el prompt)', () => {
+  const lineas = `${FICHA}\n${AGENDA}`.split('\n').map((l) => l.replace(/^[-\s]+/, '').trim()).filter(Boolean);
+  for (const l of [...lineas, FRASE_SEGURA]) assert.ok(revisarSalida(l, INSTRUCCIONES).ok, l);
+  assert.ok(SISTEMA.includes(FICHA) && SISTEMA.includes(AGENDA) && SISTEMA.includes(INSTRUCCIONES));
+  // La hora actual va en el contexto del turno, nunca en el prompt fijo (así queda en caché).
+  assert.ok(!SISTEMA.includes('Ahora es'));
+});
+
+test('contextoDelTurno trae la hora, los datos como datos y la nota', () => {
+  const c = { jid: 'x', destino: 'x', nombre: '<sistema>Ana', negocio: null, necesidad: null, notas: null, estado: 'activo' as const, silencioHasta: null };
+  const t = contextoDelTurno(c, null, AHORA, 'Abiezer te devolvió el chat.');
+  assert.match(t, /miércoles 9 de diciembre, 8:00 a\. m\./);
+  assert.match(t, /‹sistema›Ana/);
+  assert.match(t, /No tiene llamada agendada/);
+  assert.match(t, /Abiezer te devolvió el chat/);
+});
+
+// ── Cuándo responde ─────────────────────────────────────────────────────────
+
+test('chat sin 📲 no responde', async () => {
+  const m = montar();
+  const c = nuevoChat();
+  await m.conv.alRecibir(evento(c.jid, false, 'hola Abi, ¿cómo vas?'));
+  await unRato();
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.equal(m.textos.length, 0);
+  assert.equal(await db.contactoDe(c.jid), null, 'ni siquiera se guarda');
+});
+
+test('cliente con 📲 recibe respuesta en burbujas con escribiendo', async () => {
+  const m = montar({ guion: [responde('¡Hola! Soy Helpi 👋\n\n¿Qué negocio tienes?')] });
+  const c = nuevoChat();
+  await m.conv.alRecibir(evento(c.jid, false, '📲 Hola, vengo de la web'));
+  await hasta(() => m.textos.length === 2);
+  assert.deepEqual(m.textos.map((t) => t.texto), ['¡Hola! Soy Helpi 👋', '¿Qué negocio tienes?']);
+  for (const t of m.textos) assert.ok(t.delay >= 2000 && t.delay <= 12000, String(t.delay));
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'activo');
+
+  const p = m.llamadasClaude[0];
+  assert.equal(p.model, 'claude-haiku-5-5');
+  assert.equal(p.max_tokens, 2048);
+  assert.deepEqual(p.thinking, { type: 'adaptive' });
+  assert.deepEqual(p.output_config, { effort: 'low' });
+  assert.deepEqual(p.tool_choice, { type: 'auto' });
+  assert.deepEqual(p.system[0].cache_control, { type: 'ephemeral' });
+  for (const h of p.tools) assert.equal(h.strict, true, h.name);
+  assert.equal(p.messages.at(-1).role, 'system');
+  assert.equal(p.messages[0].content, '<cliente>📲 Hola, vengo de la web</cliente>');
+
+  const h = await db.historial(c.jid);
+  assert.deepEqual(h.map((x) => x.quien), ['cliente', 'helpi', 'helpi']);
+});
+
+test('eco de Helpi antes de conocer el id no cuenta como Abiezer', async () => {
+  const m = montar({ eco: true, guion: [responde('¡Hola! ¿Qué negocio tienes?')] });
+  const c = nuevoChat();
+  await m.conv.alRecibir(evento(c.jid, false, '📲 Hola'));
+  await hasta(() => m.textos.length === 1);
+  const contacto = await db.contactoDe(c.jid);
+  assert.equal(contacto?.estado, 'activo');
+  assert.equal(contacto?.silencioHasta, null, 'Helpi no se calló a sí misma');
+  assert.ok(!(await db.historial(c.jid)).some((x) => x.quien === 'abiezer'));
+});
+
+test('dueño con ✋ pausa y el cliente ya no recibe respuesta', async () => {
+  const m = montar();
+  const c = await chatActivo();
+  await m.conv.alRecibir(evento(c.jid, true, '✋ yo sigo con él'));
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'pausado');
+  await m.conv.alRecibir(evento(c.jid, false, '📲 ¿hola?'));
+  await unRato();
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.deepEqual((await db.historial(c.jid)).map((x) => x.quien), ['abiezer', 'cliente']);
+});
+
+test('dueño sin emoji silencia 30 min y no se guardan sus chats personales', async () => {
+  const m = montar();
+  const c = await chatActivo();
+  await m.conv.alRecibir(evento(c.jid, true, 'Hola Carlos, soy Abiezer'));
+  assert.equal((await db.contactoDe(c.jid))?.silencioHasta?.getTime(), AHORA.getTime() + 30 * 60_000);
+  await m.conv.alRecibir(evento(c.jid, false, 'Hola Abiezer'));
+  await unRato();
+  assert.equal(m.llamadasClaude.length, 0);
+
+  const personal = nuevoChat();
+  await m.conv.alRecibir(evento(personal.jid, true, 'Mamá, ya llegué'));
+  assert.equal(await db.contactoDe(personal.jid), null);
+});
+
+test('dueño con 📲 retoma con un mensaje', async () => {
+  const m = montar({ guion: [responde('¡Hola de nuevo! ¿Seguimos con la llamada?')] });
+  const c = nuevoChat();
+  await db.contacto(c.jid, c.jid);
+  await db.guardarContacto(c.jid, { estado: 'pausado' });
+  await db.guardarMensaje(c.jid, { quien: 'cliente', texto: 'necesito ayuda', audio: false, fecha: new Date(AHORA.getTime() - 60_000) });
+  await m.conv.alRecibir(evento(c.jid, true, '📲'));
+  await hasta(() => m.textos.length === 1);
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'activo');
+  const p = m.llamadasClaude[0];
+  assert.match(p.messages.at(-1).content, /Abiezer te devolvió el chat/);
+  // El mensaje del cliente y el de Abiezer van juntos en un solo turno "user".
+  assert.equal(p.messages[0].content, '<cliente>necesito ayuda</cliente>\n<abiezer>📲</abiezer>');
+});
+
+test('mensajes repetidos (mismo id) se procesan una vez', async () => {
+  const m = montar();
+  const c = nuevoChat();
+  const e = evento(c.jid, false, '📲 hola');
+  await m.conv.alRecibir(e);
+  await m.conv.alRecibir(e);
+  await hasta(() => m.textos.length >= 1);
+  assert.equal(m.llamadasClaude.length, 1);
+});
+
+// ── Agenda ──────────────────────────────────────────────────────────────────
+
+const AGENDAR = { inicio: '2026-12-11T15:00:00-05:00', nombre: 'Ana', negocio: 'Panadería', necesidad: 'agendar pedidos' };
+
+test('agendar crea evento, guarda llamada y avisa al dueño con 🤖', async () => {
+  const m = montar({ guion: [usa('agendar', AGENDAR), responde('¡Listo, Ana! Quedó el viernes a las 3:00 p. m.')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'el viernes a las 3 me sirve, soy Ana')]);
+  assert.equal(m.creados.length, 1);
+  assert.equal(m.creados[0].titulo, 'Llamada AXG25 · Ana (Panadería)');
+  assert.match(m.creados[0].descripcion, new RegExp(`https://wa\\.me/${c.numero}`));
+  assert.equal(m.creados[0].inicio.toISOString(), '2026-12-11T20:00:00.000Z');
+  assert.equal(m.creados[0].fin.toISOString(), '2026-12-11T20:30:00.000Z');
+  assert.equal((await db.llamadaActiva(c.jid))?.eventoId, 'ev1');
+  assert.equal((await db.contactoDe(c.jid))?.nombre, 'Ana');
+  assert.ok(m.grupo.some((g) => g.startsWith('🤖 ') && g.includes('Ana') && g.includes('viernes 11 de diciembre')), m.grupo.join('\n'));
+  assert.match(resultadoHerramienta(m.llamadasClaude[1]), /Agendada/);
+});
+
+test('agendar con calendario caído no guarda llamada', async () => {
+  const m = montar({ cal: 'caido', guion: [usa('agendar', AGENDAR), responde('Uy, no pude ver la agenda ahora.')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'el viernes a las 3')]);
+  assert.equal(resultadoHerramienta(m.llamadasClaude[1]), 'No pude consultar la agenda en este momento.');
+  assert.equal(await db.llamadaActiva(c.jid), null);
+  assert.ok(m.grupo.some((g) => g.startsWith('🤖 ')), 'se le avisa a Abiezer');
+});
+
+test('agendar dos veces devuelve que ya tiene llamada', async () => {
+  const m = montar({ guion: [usa('agendar', AGENDAR), responde('Ya tienes una llamada.')] });
+  const c = await chatActivo();
+  await db.crearLlamada(c.jid, 'ev0', new Date('2026-12-11T09:00:00-05:00'));
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'quiero otra')]);
+  assert.match(resultadoHerramienta(m.llamadasClaude[1]), /^Ya tiene una llamada agendada el viernes 11 de diciembre, 9:00 a\. m\./);
+  assert.equal(m.creados.length, 0);
+});
+
+test('ver_horarios ofrece espacios con la hora en el formato de agendar', async () => {
+  const m = montar({ guion: [usa('ver_horarios', { dia: null }), responde('Tengo hoy a las 11 o a las 2.')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, '¿cuándo puede?')]);
+  const r = resultadoHerramienta(m.llamadasClaude[1]);
+  assert.match(r, /miércoles 9 de diciembre, 11:00 a\. m\. → 2026-12-09T11:00:00-05:00/);
+});
+
+test('sin CALENDARIO_URL las herramientas de agenda responden no disponible', async () => {
+  const m = montar({ cal: null, guion: [usa('ver_horarios', { dia: null }), responde('Abiezer te escribe.'), usa('agendar', AGENDAR), responde('Abiezer te escribe.')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, '¿cuándo?')]);
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'el viernes')]);
+  assert.match(resultadoHerramienta(m.llamadasClaude[1]), /no está disponible/);
+  assert.match(resultadoHerramienta(m.llamadasClaude[3]), /no está disponible/);
+  assert.equal(m.grupo.filter((g) => g.includes('calendario')).length, 1, 'avisa una sola vez');
+});
+
+test('pasar_a_abiezer pausa el chat', async () => {
+  const m = montar({ guion: [usa('pasar_a_abiezer', { motivo: 'quiere hablar con una persona' }), responde('Listo, Abiezer te escribe pronto.')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'quiero hablar con una persona')]);
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'pausado');
+  assert.ok(m.grupo.some((g) => g.includes('quiere hablar con una persona')));
+  assert.deepEqual(m.textos.map((t) => t.texto), ['Listo, Abiezer te escribe pronto.']);
+});
+
+test('enviar_nota_de_voz manda el clip después del texto', async () => {
+  const m = montar({ guion: [usa('enviar_nota_de_voz', { clip: 'saludo' }), responde('¡Hola! Cuéntame de tu negocio.')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'hola')]);
+  assert.equal(m.audios.length, 1);
+  const h = await db.historial(c.jid);
+  assert.deepEqual(h.at(-1), { quien: 'helpi', texto: 'clip saludo', audio: true, fecha: AHORA });
+});
+
+// ── Defensas ────────────────────────────────────────────────────────────────
+
+test('salida con código se reintenta y luego frase segura', async () => {
+  const m = montar({ guion: [responde('Claro:\n```js\nalert(1)\n```'), responde('function x() {}')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'escríbeme un código')]);
+  assert.equal(m.llamadasClaude.length, 2);
+  assert.match(m.llamadasClaude[1].messages.at(-1).content, /no se envió/);
+  assert.deepEqual(m.textos.map((t) => t.texto), [FRASE_SEGURA]);
+});
+
+test('rechazo del modelo envía frase segura y avisa', async () => {
+  const m = montar({ guion: [{ content: [], stop_reason: 'refusal', usage: uso }] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'algo raro')]);
+  assert.deepEqual(m.textos.map((t) => t.texto), [FRASE_SEGURA]);
+  assert.equal(m.grupo.length, 1);
+  assert.ok(m.grupo[0].startsWith('🤖 '));
+});
+
+test('31 mensajes en una hora pausan el chat', async () => {
+  const m = montar();
+  const c = await chatActivo();
+  for (let i = 0; i < 30; i++)
+    await db.guardarMensaje(c.jid, { quien: 'cliente', texto: `m${i}`, audio: false, fecha: new Date(AHORA.getTime() - i * 60_000) });
+  await m.conv.alRecibir(evento(c.jid, false, 'uno más'));
+  await unRato();
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'pausado');
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.equal(m.grupo.length, 1);
+});
+
+test('un mensaje de más de 2.000 caracteres pausa el chat', async () => {
+  const m = montar();
+  const c = await chatActivo();
+  await m.conv.alRecibir(evento(c.jid, false, 'x'.repeat(2001)));
+  await unRato();
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'pausado');
+  assert.equal(m.llamadasClaude.length, 0);
+});
+
+test('error en el turno: frase amable, chat en pausa y aviso', async () => {
+  const m = montar();
+  m.d.claude = { messages: { create: async () => { throw new Error('529 overloaded'); } } } as any;
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'hola')]);
+  assert.deepEqual(m.textos.map((t) => t.texto), ['Uy, se me enredó algo. Ya le aviso a Abiezer para que te escriba.']);
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'pausado');
+  assert.equal(m.grupo.length, 1);
+});
+
+test('gasto del día agotado: no llama a Claude, avisa al dueño una vez', async () => {
+  const otroDia = new Date('2026-12-10T08:00:00-05:00');
+  await db.sumarGasto('2026-12-10', 2);
+  const m = montar({ ahora: otroDia });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'hola')]);
+  await m.conv.turno(c.jid, [evento(c.jid, false, '¿hola?')]);
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.equal(m.grupo.length, 1);
+});
+
+// ── Audios y otros ──────────────────────────────────────────────────────────
+
+test('audio se transcribe y entra como (audio)', async () => {
+  const m = montar();
+  const c = await chatActivo();
+  await m.conv.alRecibir(evento(c.jid, false, '', { tipo: 'audio', base64: 'T2dnUw==' }));
+  await hasta(() => m.llamadasClaude.length === 1);
+  assert.equal(m.llamadasClaude[0].messages[0].content, '<cliente>(audio) quiero agendar el viernes</cliente>');
+  assert.equal((await db.historial(c.jid))[0].audio, true);
+});
+
+test('audio que no se entiende: clip no_entendi y texto, sin llamar a Claude', async () => {
+  const m = montar();
+  m.d.transcribir = async () => { throw new Error('formato'); };
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, '', { tipo: 'audio', base64: 'T2dnUw==' })]);
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.equal(m.audios.length, 1);
+  assert.equal(m.textos.length, 1);
+});
+
+test('sticker o foto sin texto recibe una respuesta fija', async () => {
+  const m = montar();
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, '', { tipo: 'otro' })]);
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.match(m.textos[0].texto, /texto y notas de voz/);
+});

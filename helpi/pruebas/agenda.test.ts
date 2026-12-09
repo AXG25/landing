@@ -2,7 +2,7 @@
 // Todas las horas son de Colombia (UTC−5).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { espaciosLibres, validarEspacio, formatear, formatearHora } from '../src/agenda.ts';
+import { espaciosLibres, validarEspacio, formatear, formatearHora, isoColombia } from '../src/agenda.ts';
 
 const ahora = new Date('2026-12-09T08:00:00-05:00'); // miércoles 8:00 a. m.
 const iso = (s: string) => new Date(s).toISOString();
@@ -101,4 +101,9 @@ test('formatear', () => {
 
 test('formatearHora', () => {
   assert.equal(formatearHora(new Date('2026-12-11T09:30:00-05:00')), '9:30 a. m.');
+});
+
+test('isoColombia', () => {
+  assert.equal(isoColombia(new Date('2026-12-11T20:00:00Z')), '2026-12-11T15:00:00-05:00');
+  assert.equal(isoColombia(new Date('2026-12-12T02:30:00Z')), '2026-12-11T21:30:00-05:00');
 });
