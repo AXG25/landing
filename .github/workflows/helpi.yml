@@ -1,0 +1,29 @@
+# Pruebas de Helpi (el agente de WhatsApp). Corre solo cuando cambia algo en helpi/.
+# La prueba de manipulación habla con Claude de verdad: usa el secreto ANTHROPIC_API_KEY del repositorio.
+name: helpi
+
+on:
+  push:
+    paths:
+      - "helpi/**"
+      - ".github/workflows/helpi.yml"
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: helpi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: helpi/package-lock.json
+      - run: npm ci
+      - run: npm run tipos
+      - run: npm test
+      - run: npm run manipulacion
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
