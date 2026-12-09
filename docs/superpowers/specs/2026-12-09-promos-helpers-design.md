@@ -13,6 +13,8 @@ peluches flotando en el mundo real, al lado de la gente, nunca reemplazándola.
 
 - Dos videos de unos 30 s cada uno.
 - Horizontales (16:9), porque van en la web.
+- Cinematográficos y realistas: mundo real, luz real, gente real y helpers de peluche
+  fotorrealistas (el dueño pidió no olvidarlo al hacer los videos).
 - Hechos en Higgsfield con clips de unos 6 s.
 - Los helpers flotan, se mueven y dicen frases muy cortas. Sin sincronía de labios
   (además no tienen boca: `DESIGN.md`).
