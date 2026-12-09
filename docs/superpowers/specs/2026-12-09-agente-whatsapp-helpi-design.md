@@ -1,6 +1,6 @@
 # Helpi: el agente de WhatsApp de AXG25
 
-Fecha: 2026-12-09. Estado: aprobado por el dueño (2026-12-09), salvo «después de la llamada» (sección 1b), que es una propuesta pendiente de su visto bueno.
+Fecha: 2026-12-09. Estado: aprobado por el dueño (2026-12-09), incluida «después de la llamada» (sección 1b).
 
 ## Para qué
 
@@ -157,7 +157,7 @@ Cada chat privado tiene un estado: `inactivo` (por defecto), `activo` o `pausado
 | Mensaje del dueño sin emoji | nada | se guarda en el historial como «Abiezer»; Helpi se calla 30 min en ese chat (si el dueño no vuelve a escribir, retoma) | se guarda en el historial |
 | Helpi usa `pasar_a_abiezer` | — | pasa a `pausado` | — |
 
-### 1b. Después de la llamada (*propuesta*, pendiente del visto bueno del dueño)
+### 1b. Después de la llamada (aprobada por el dueño el 2026-12-09)
 
 El dueño todavía no tiene clientes ni un proceso para después de la llamada, así que se propone
 lo mínimo:
