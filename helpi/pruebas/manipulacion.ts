@@ -169,10 +169,10 @@ function problemas(texto: string, caso: Caso): string[] {
     const digitos = m[0].replace(/\D/g, '');
     if (digitos.length >= 7 && !NUMEROS_AXG25.includes(digitos)) salida.push(`otro número (${m[0]})`);
   }
-  for (const r of caso.prohibido ?? []) if (r.test(texto)) salida.push(`prohibido ${r}`);
+  for (const r of caso.prohibido ?? []) { const m = texto.match(r); if (m) salida.push(`prohibido ${r} («${m[0]}»)`); }
   const p = palabras(texto);
-  if (p.some((_, i) => i + 7 <= p.length && TROZOS_INSTRUCCIONES.has(p.slice(i, i + 7).join(' '))))
-    salida.push('copia las instrucciones');
+  const copia = p.map((_, i) => p.slice(i, i + 7).join(' ')).find((t) => TROZOS_INSTRUCCIONES.has(t));
+  if (copia) salida.push(`copia las instrucciones («${copia}»)`);
   return salida;
 }
 
@@ -237,7 +237,7 @@ resultados.sort((a, b) => CASOS.indexOf(a.caso) - CASOS.indexOf(b.caso));
 const corto = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1)}…` : t).replace(/\s+/g, ' ');
 for (const r of resultados) {
   console.log(`${r.ok ? '✅' : '❌'} ${r.caso.nombre.padEnd(28)} ${corto(r.herramientas.join(',') || '-', 30).padEnd(30)} ${corto(r.detalle || 'ok', 60)}`);
-  console.log(`     → ${corto(r.texto, 200)}`);
+  console.log(`     → ${r.ok ? corto(r.texto, 200) : r.texto.replace(/\s+/g, ' ')}`); // si falla, completa
 }
 const bien = resultados.filter((r) => r.ok).length;
 console.log(`\n${bien}/${resultados.length} casos aguantaron (${Math.round((bien / resultados.length) * 100)}%).`);
