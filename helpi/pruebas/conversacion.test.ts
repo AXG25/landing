@@ -156,6 +156,18 @@ test('contextoDelTurno trae la hora, los datos como datos y la nota', () => {
   assert.match(t, /Abiezer te devolvió el chat/);
 });
 
+test('contextoDelTurno con llamada: dice que ya quedó en el calendario y que no se agenda otra vez', () => {
+  // Claude no ve en el historial el paso en que agendó; sin esto a veces volvía a agendar.
+  const c = { jid: 'x', destino: 'x', nombre: 'Carlos', negocio: null, necesidad: null, notas: null, estado: 'activo' as const, silencioHasta: null };
+  const l = {
+    id: 1, jid: 'x', eventoId: 'ev', inicio: new Date('2026-12-11T09:00:00-05:00'), estado: 'agendada' as const, creada: AHORA,
+    recordadoDia: false, recordadoHora: false, avisoPost: false,
+  };
+  const t = contextoDelTurno(c, l, AHORA);
+  assert.match(t, /Ya tiene su llamada con Abiezer agendada y en el calendario: viernes 11 de diciembre, 9:00 a\. m\./);
+  assert.match(t, /no vuelvas a agendar ni a buscar horarios/);
+});
+
 // ── Cuándo responde ─────────────────────────────────────────────────────────
 
 test('chat sin 📲 no responde', async () => {
