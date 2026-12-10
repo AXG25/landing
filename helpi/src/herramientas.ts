@@ -31,7 +31,7 @@ export function crearHerramientas(d: Deps, chat: Chat) {
     if (d.cal) return d.cal;
     if (!avisadosSinCalendario.has(d)) {
       avisadosSinCalendario.add(d);
-      await avisar(d, 'Helpi no puede agendar todavía: falta conectar el calendario (CALENDARIO_URL). Mientras tanto le digo a la gente que tú le escribes.');
+      await avisar(d, 'Helpi no puede agendar todavía: falta conectar el calendario (GOOGLE_CUENTA_ROBOT, CALENDARIO_PRINCIPAL y CALENDARIO_LLAMADAS). Mientras tanto le digo a la gente que tú le escribes.');
     }
     return null;
   }
@@ -43,7 +43,7 @@ export function crearHerramientas(d: Deps, chat: Chat) {
       return await d.cal!.ocupados(ahora, new Date(ahora.getTime() + (REGLAS.maxDias + 1) * DIA));
     } catch (error) {
       console.error('Calendario caído:', error);
-      await avisar(d, `El calendario no respondió mientras atendía a ${enlace}. Revisa el Apps Script.`);
+      await avisar(d, `El calendario no respondió mientras atendía a ${enlace}. Revisa que tu calendario siga compartido con la cuenta robot de Helpy.`);
       return null;
     }
   }
@@ -95,7 +95,7 @@ export function crearHerramientas(d: Deps, chat: Chat) {
         }
       }
       if (!eventoId) {
-        await avisar(d, `El calendario falló al agendar a ${enlace} (${formatear(v.inicio)}). Mira si quedó un evento a esa hora en tu calendario y revisa el Apps Script.`);
+        await avisar(d, `El calendario falló al agendar a ${enlace} (${formatear(v.inicio)}). Mira si quedó un evento a esa hora en tu calendario y revisa que siga compartido con la cuenta robot de Helpy.`);
         return AGENDA_CAIDA;
       }
       try {

@@ -1,9 +1,8 @@
-// Pruebas de los clientes externos (Evolution, calendario y transcripción) con
+// Pruebas de los clientes externos (Evolution y transcripción; el calendario va en calendario.test.ts) con
 // un `fetch` falso que anota cada petición y devuelve lo que la prueba diga.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { crearEvolution } from '../src/evolution.ts';
-import { crearCalendario } from '../src/calendario.ts';
 import { transcribir } from '../src/transcribir.ts';
 
 interface Peticion { url: string; init: RequestInit }
@@ -59,56 +58,6 @@ test('error de Evolution no incluye la clave', async () => {
     assert.ok(!e.message.includes('CLAVE-SECRETA-EVO'), e.message);
     return true;
   });
-});
-
-const CAL = { url: 'https://script.google.com/macros/s/X/exec', secreto: 'SECRETO-CAL' };
-
-test('calendario manda secreto y accion', async () => {
-  const f = fetchFalso({ ok: true, id: 'ev42' });
-  const cal = crearCalendario(CAL, f.fn);
-  const inicio = new Date('2026-12-11T20:00:00Z');
-  const fin = new Date('2026-12-11T20:30:00Z');
-  assert.equal(await cal.crear({ inicio, fin, titulo: 'Llamada AXG25 · Ana', descripcion: 'x', clave: 'c@s.whatsapp.net|2026-12-11T15:00:00-05:00' }), 'ev42');
-  const [p] = f.peticiones;
-  assert.equal(p.url, CAL.url);
-  assert.equal(p.init.method, 'POST');
-  assert.equal(p.init.redirect, 'follow');
-  assert.ok(p.init.signal, 'lleva un tiempo máximo de espera');
-  assert.deepEqual(json(p), {
-    secreto: 'SECRETO-CAL', accion: 'crear', inicio: inicio.toISOString(), fin: fin.toISOString(),
-    titulo: 'Llamada AXG25 · Ana', descripcion: 'x', clave: 'c@s.whatsapp.net|2026-12-11T15:00:00-05:00',
-  });
-});
-
-test('ocupados convierte ISO a Date', async () => {
-  const f = fetchFalso({ ok: true, ocupados: [{ inicio: '2026-12-11T19:00:00.000Z', fin: '2026-12-11T20:00:00.000Z' }] });
-  const cal = crearCalendario(CAL, f.fn);
-  const r = await cal.ocupados(new Date('2026-12-10T00:00:00Z'), new Date('2026-12-24T00:00:00Z'));
-  assert.deepEqual(r, [{ inicio: new Date('2026-12-11T19:00:00Z'), fin: new Date('2026-12-11T20:00:00Z') }]);
-  assert.deepEqual(json(f.peticiones[0]), {
-    secreto: 'SECRETO-CAL', accion: 'ocupados', desde: '2026-12-10T00:00:00.000Z', hasta: '2026-12-24T00:00:00.000Z',
-  });
-});
-
-test('leer, mover y cancelar', async () => {
-  const f = fetchFalso({ ok: true, evento: { inicio: '2026-12-11T20:00:00.000Z' } });
-  const cal = crearCalendario(CAL, f.fn);
-  assert.deepEqual(await cal.leer('ev42'), { inicio: new Date('2026-12-11T20:00:00Z') });
-  await cal.mover('ev42', new Date('2026-12-14T14:00:00Z'), new Date('2026-12-14T14:30:00Z'));
-  await cal.cancelar('ev42');
-  assert.deepEqual(f.peticiones.map((p) => json(p).accion), ['leer', 'mover', 'cancelar']);
-  assert.equal(json(f.peticiones[1]).id, 'ev42');
-  assert.equal(await crearCalendario(CAL, fetchFalso({ ok: true, evento: null }).fn).leer('borrado'), null);
-});
-
-test('calendario lanza si ok es false', async () => {
-  const cal = crearCalendario(CAL, fetchFalso({ ok: false, error: 'ocupado' }).fn);
-  await assert.rejects(cal.cancelar('ev1'), /ocupado/);
-});
-
-test('calendario lanza sin mostrar el secreto si no responde JSON', async () => {
-  const cal = crearCalendario(CAL, fetchFalso('<html>Inicia sesión en Google</html>').fn);
-  await assert.rejects(cal.cancelar('ev1'), (e: Error) => !e.message.includes('SECRETO-CAL'));
 });
 
 test('transcribir manda multipart con whisper-1 y es', async () => {

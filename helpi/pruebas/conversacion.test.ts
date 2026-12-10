@@ -76,7 +76,7 @@ function montar(o: Opciones = {}) {
     async crear(e: any) {
       if (o.cal === 'caido') throw new Error('timeout');
       if (o.cal === 'lento') {
-        // Como el Apps Script: con la misma clave devuelve el evento que ya creó.
+        // Como Google Calendar: con la misma clave devuelve el evento que ya creó.
         if (creados.some((x) => x.clave === e.clave)) return 'ev1';
         creados.push(e);
         throw new Error('The operation was aborted due to timeout');
@@ -284,7 +284,7 @@ test('ver_horarios ofrece espacios con la hora en el formato de agendar', async 
   assert.match(r, /miércoles 9 de diciembre, 11:00 a\. m\. → 2026-12-09T11:00:00-05:00/);
 });
 
-test('sin CALENDARIO_URL las herramientas de agenda responden no disponible', async () => {
+test('sin calendario conectado las herramientas de agenda responden no disponible', async () => {
   const m = montar({ cal: null, guion: [usa('ver_horarios', { dia: null }), responde('Abiezer te escribe.'), usa('agendar', AGENDAR), responde('Abiezer te escribe.')] });
   const c = await chatActivo();
   await m.conv.turno(c.jid, [evento(c.jid, false, '¿cuándo?')]);

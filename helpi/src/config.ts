@@ -4,6 +4,7 @@
 // Si cambias una regla de negocio (por ejemplo, el horario de las llamadas),
 // este es el único archivo que hay que tocar.
 
+import type { ConfigCalendario } from './calendario.ts';
 import { existsSync } from 'node:fs';
 
 /** Reglas de la agenda de Abiezer. */
@@ -47,9 +48,17 @@ export interface Config {
   openaiClave: string;            // para transcribir audios
   anthropicClave: string;
   baseDeDatos: string;            // DATABASE_URL de Postgres
-  calendario: { url: string; secreto: string } | null;  // null hasta publicar el Apps Script
+  calendario: ConfigCalendario | null;  // null hasta que estén la cuenta robot y los dos calendarios
   reenviarA: string | null;       // la copia de cada evento para n8n
   puerto: number;
+}
+
+/** La llave de la cuenta robot (el JSON que da Google Cloud, en una sola línea). */
+function cuentaRobot(json: string): ConfigCalendario['cuenta'] {
+  let c: any;
+  try { c = JSON.parse(json); } catch { /* sin el detalle: traería parte de la llave */ }
+  if (!c?.client_email || !c?.private_key) throw new Error('GOOGLE_CUENTA_ROBOT no es el JSON de la llave de la cuenta robot');
+  return { client_email: c.client_email, private_key: c.private_key };
 }
 
 /**
@@ -67,8 +76,9 @@ export function leerConfig(env: Record<string, string | undefined> = process.env
     if (!valor) throw new Error(`Falta la variable de entorno ${nombre}`);
     return valor;
   };
-  const calUrl = env.CALENDARIO_URL?.trim();
-  const calSecreto = env.CALENDARIO_SECRETO?.trim();
+  const robot = env.GOOGLE_CUENTA_ROBOT?.trim();
+  const principal = env.CALENDARIO_PRINCIPAL?.trim();
+  const llamadas = env.CALENDARIO_LLAMADAS?.trim();
 
   return {
     evolution: { url: falta('EVO_URL'), clave: falta('EVO_KEY'), instancia: falta('INSTANCE') },
@@ -76,7 +86,7 @@ export function leerConfig(env: Record<string, string | undefined> = process.env
     openaiClave: falta('OPENAI_API_KEY'),
     anthropicClave: falta('ANTHROPIC_API_KEY'),
     baseDeDatos: falta('DATABASE_URL'),
-    calendario: calUrl && calSecreto ? { url: calUrl, secreto: calSecreto } : null,
+    calendario: robot && principal && llamadas ? { cuenta: cuentaRobot(robot), principal, llamadas } : null,
     reenviarA: env.N8N_FORWARD_URL?.trim() || null,
     puerto: Number(env.PORT ?? 3000),
   };

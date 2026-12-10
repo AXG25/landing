@@ -41,7 +41,7 @@ al día; si se pasa, Helpi deja de responder ese día y avisa.
    │
    ├── Claude (piensa la respuesta)
    ├── OpenAI (transcribe notas de voz)
-   ├── Google Calendar (por el Apps Script de abajo)
+   ├── Google Calendar (con la cuenta robot de abajo)
    ├── helpi-db (Postgres: contactos, mensajes, llamadas)
    └── Evolution API (manda los mensajes y las notas de voz)
 ```
@@ -108,10 +108,9 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `src/salida.ts` | Manda textos y notas de voz, y reconoce los mensajes propios para no confundirlos con los tuyos. |
 | `src/db.ts` | La base de datos: crea las tablas y guarda o lee todo. |
 | `src/evolution.ts` | Habla con Evolution API (enviar, marcar leído, bajar audios). |
-| `src/calendario.ts` | Habla con el Apps Script de Google Calendar. |
+| `src/calendario.ts` | Habla con Google Calendar usando la cuenta robot. |
 | `src/transcribir.ts` | Convierte las notas de voz en texto (OpenAI). |
 | `src/clips.ts`, `src/voz.ts`, `voz/*.mp3` | Las 6 notas de voz grabadas y su texto. |
-| `calendario/Code.gs` | El Apps Script que se pega en la cuenta de Google de Abiezer. |
 | `scripts/generar-voces.ts` | Graba las notas de voz con ElevenLabs (voz de Andrea). |
 | `scripts/desplegar.ts` | Arma Helpi en un solo archivo y lo sube a EasyPanel. |
 | `pruebas/*.test.ts` | Las pruebas automáticas (sin internet). |
@@ -130,13 +129,14 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `OPENAI_API_KEY` | Para transcribir notas de voz | copiada del `bot` |
 | `N8N_FORWARD_URL` | A dónde Helpi le pasa la copia de cada evento | el `FORWARD_URL` que tenía el `bot` |
 | `DATABASE_URL` | La base de datos `helpi-db` | la arma el despliegue |
-| `CALENDARIO_URL` | La URL del Apps Script (termina en `/exec`) | la pegas cuando lo publiques; vacía = sin agenda |
-| `CALENDARIO_SECRETO` | La contraseña entre Helpi y el Apps Script | la genera el despliegue una vez |
+| `GOOGLE_CUENTA_ROBOT` | La llave de la cuenta robot de Google (el JSON, en una sola línea) | se puso una vez; si la cambias, ver abajo |
+| `CALENDARIO_PRINCIPAL` | Tu calendario de Google (tu correo de Gmail): Helpi solo ve a qué horas estás ocupado | tu correo |
+| `CALENDARIO_LLAMADAS` | El id del calendario «Llamadas AXG25», donde Helpi agenda | termina en `@group.calendar.google.com` |
 | `TZ`, `PORT` | Zona horaria y puerto | `America/Bogota`, `3000` |
 | `ANTHROPIC_API_KEY` | La clave de Claude | no está aquí: Helpi la lee del `.env` de la web, montado en `/run/axg25/landing.env` |
 
-Mientras `CALENDARIO_URL` esté vacía, Helpi conversa pero no agenda: le dice al
-cliente que la agenda no está disponible y te avisa una vez.
+Mientras falte alguna de las tres variables del calendario, Helpi conversa pero
+no agenda: le dice al cliente que tú le escribes y te avisa una vez.
 
 ---
 
@@ -166,27 +166,28 @@ Para solo armar el archivo sin subir nada: `npm run build`.
 
 ---
 
-## El Apps Script del calendario, paso a paso
+## El calendario: cómo entra Helpi a Google Calendar
 
-Helpi no tiene acceso directo a tu Google. Lo que hace es llamar a un pequeño
-programa (Apps Script) que vive en tu cuenta y solo obedece si trae la
-contraseña (`CALENDARIO_SECRETO`).
+Helpi entra con una **cuenta robot** de Google (una «cuenta de servicio» del
+proyecto **Helpy** en Google Cloud, `helpy-agenda@…iam.gserviceaccount.com`).
+No es tu cuenta: solo puede tocar lo que tú le compartes.
 
-1. Entra a <https://script.google.com> con tu cuenta y dale **Nuevo proyecto**.
-   Ponle de nombre «Calendario de Helpi».
-2. Borra lo que trae el editor y pega todo el archivo `calendario/Code.gs`.
-3. Cambia `PEGA_AQUI_EL_SECRETO` por el secreto (te lo paso en un archivo
-   aparte; nunca lo pegues en un chat). Guarda con Ctrl + S.
-4. Arriba a la derecha: **Implementar → Nueva implementación**.
-   Tipo: **Aplicación web**. Ejecutar como: **Yo**. Quién tiene acceso:
-   **Cualquier usuario**.
-5. Dale **Implementar** y acepta los permisos del calendario
-   (Revisar permisos → tu cuenta → Configuración avanzada → Ir a Calendario de
-   Helpi → Permitir).
-6. Copia la **URL de la aplicación web** (termina en `/exec`) y ponla en
-   `CALENDARIO_URL` del servicio `helpi` en EasyPanel; luego **Deploy**.
+- **Tu calendario principal** está compartido con el robot solo como «Ver solo
+  la información de disponibilidad». Helpi sabe a qué horas estás ocupado,
+  nunca qué dicen tus eventos. Un evento marcado como «Disponible» (por
+  ejemplo, un cumpleaños de día completo) no bloquea horas; para bloquear un
+  día, crea un evento «Ocupado» o «Fuera de la oficina».
+- **«Llamadas AXG25»** es un calendario del robot que te compartió como
+  propietario. Ahí, y solo ahí, Helpi crea, mueve y borra las llamadas. Para que
+  te suene el celular antes de cada llamada, ponle notificaciones en Google
+  Calendar → Configuración → Llamadas AXG25 → Notificaciones de eventos.
 
-Las llamadas aparecen en tu calendario principal como «Llamada AXG25 · Nombre
+Si algún día hay que cambiar la llave: Google Cloud → proyecto Helpy → IAM →
+Cuentas de servicio → helpy-agenda → Claves → Agregar clave (JSON). Pega el JSON
+en una sola línea en `GOOGLE_CUENTA_ROBOT` del servicio `helpi` en EasyPanel,
+dale **Deploy** y borra la clave vieja.
+
+Las llamadas aparecen en «Llamadas AXG25» como «Llamada AXG25 · Nombre
 (Negocio)», con el enlace al chat de WhatsApp en la descripción. Si mueves o
 borras el evento en Google Calendar, Helpi se entera antes de mandar el
 siguiente recordatorio.

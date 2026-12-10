@@ -19,9 +19,18 @@ test('leerConfig usa PORT 3000 por defecto', () => {
   assert.equal(leerConfig(completo).puerto, 3000);
 });
 
-test('el calendario es opcional hasta que el dueño publique el Apps Script', () => {
-  const c = leerConfig(completo);
-  assert.equal(c.calendario, null);
-  const conCal = leerConfig({ ...completo, CALENDARIO_URL: 'https://script', CALENDARIO_SECRETO: 's' });
-  assert.deepEqual(conCal.calendario, { url: 'https://script', secreto: 's' });
+test('el calendario es opcional hasta que estén la cuenta robot y los dos calendarios', () => {
+  assert.equal(leerConfig(completo).calendario, null);
+  const cuenta = { type: 'service_account', client_email: 'helpy@p.iam.gserviceaccount.com', private_key: '-----BEGIN PRIVATE KEY-----\nX\n-----END PRIVATE KEY-----\n' };
+  const cal = { GOOGLE_CUENTA_ROBOT: JSON.stringify(cuenta), CALENDARIO_PRINCIPAL: 'dueno@gmail.com', CALENDARIO_LLAMADAS: 'x@group.calendar.google.com' };
+  assert.equal(leerConfig({ ...completo, ...cal, CALENDARIO_LLAMADAS: '' }).calendario, null);
+  assert.deepEqual(leerConfig({ ...completo, ...cal }).calendario, {
+    cuenta: { client_email: cuenta.client_email, private_key: cuenta.private_key },
+    principal: 'dueno@gmail.com', llamadas: 'x@group.calendar.google.com',
+  });
+});
+
+test('una llave de la cuenta robot dañada da un error que nombra la variable, sin mostrar la llave', () => {
+  assert.throws(() => leerConfig({ ...completo, GOOGLE_CUENTA_ROBOT: '{"private_key":"SECRETA', CALENDARIO_PRINCIPAL: 'a', CALENDARIO_LLAMADAS: 'b' }),
+    (e: Error) => e.message.includes('GOOGLE_CUENTA_ROBOT') && !e.message.includes('SECRETA'));
 });

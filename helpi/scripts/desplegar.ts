@@ -48,7 +48,7 @@ export async function armar(): Promise<string> {
 /**
  * Mezcla variables de entorno (formato CLAVE=valor, una por línea).
  * Lo que ya estaba gana: así no se pisa un cambio hecho a mano en EasyPanel
- * (por ejemplo CALENDARIO_URL) ni el secreto del calendario ya generado.
+ * (por ejemplo la llave de la cuenta robot del calendario).
  * Las variables nuevas van al final.
  */
 export function unirEnv(existente: string, nuevas: Record<string, string>): string {
@@ -162,8 +162,6 @@ async function desplegar(): Promise<void> {
     // Helpi le sigue pasando a n8n la copia de cada evento (si ya estaba, se respeta).
     N8N_FORWARD_URL: leerEnv(actual).N8N_FORWARD_URL ?? reenvioParaN8n(bot.FORWARD_URL),
     DATABASE_URL: databaseUrl,
-    CALENDARIO_URL: '',                // se llena cuando el dueño publique el Apps Script
-    CALENDARIO_SECRETO: aleatorio(),   // solo se usa si no había uno
     TZ: 'America/Bogota',
     PORT: '3000',
   });

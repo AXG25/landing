@@ -81,7 +81,7 @@ import type { NombreClip } from './clips.ts';
 export interface Deps {
   db: Db;
   evo: Evolution;
-  cal: Calendario | null;                // null hasta que Abiezer publique el Apps Script
+  cal: Calendario | null;                // null hasta que esté conectada la cuenta robot de Google
   claude: Pick<Anthropic, 'messages'>;
   transcribir(base64: string): Promise<string>;
   clips: Record<NombreClip, { texto: string; base64: string }>;

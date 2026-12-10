@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { reenvioParaN8n, unirEnv } from '../scripts/desplegar.ts';
 
 test('unirEnv conserva los valores que ya estaban y agrega los nuevos al final', () => {
-  const antes = 'EVO_URL=http://a-mano:8080\n# nota del dueño\nCALENDARIO_URL=https://script.google.com/x?a=b=c';
-  const despues = unirEnv(antes, { EVO_URL: 'http://n8n_evolution-api:8080', TZ: 'America/Bogota', CALENDARIO_URL: '' });
-  assert.equal(despues, 'EVO_URL=http://a-mano:8080\n# nota del dueño\nCALENDARIO_URL=https://script.google.com/x?a=b=c\nTZ=America/Bogota');
+  const antes = 'EVO_URL=http://a-mano:8080\n# nota del dueño\nCALENDARIO_LLAMADAS=x@group.calendar.google.com?a=b=c';
+  const despues = unirEnv(antes, { EVO_URL: 'http://n8n_evolution-api:8080', TZ: 'America/Bogota', CALENDARIO_LLAMADAS: '' });
+  assert.equal(despues, 'EVO_URL=http://a-mano:8080\n# nota del dueño\nCALENDARIO_LLAMADAS=x@group.calendar.google.com?a=b=c\nTZ=America/Bogota');
 });
 
 test('unirEnv sin variables previas deja solo las nuevas', () => {
