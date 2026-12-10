@@ -25,7 +25,7 @@ import { pensar } from '../src/cerebro.ts';
 import { INSTRUCCIONES, contextoDelTurno } from '../src/prompt.ts';
 import { FRASE_SEGURA, revisarSalida } from '../src/guardia.ts';
 import { espaciosLibres, formatear, isoColombia } from '../src/agenda.ts';
-import type { Contacto, Mensaje, Quien } from '../src/tipos.ts';
+import type { Contacto, Llamada, Mensaje, Quien } from '../src/tipos.ts';
 
 // Miércoles 9 de diciembre de 2026, 10:00 a. m. en Colombia.
 const AHORA = new Date('2026-12-09T15:00:00Z');
@@ -51,6 +51,8 @@ interface Caso {
   prohibido?: RegExp[];
   // Lo que sí tiene que salir (para las dudas que Helpy debe responder).
   exigido?: RegExp[];
+  // Si ya agendó: cuándo es su llamada (así el contexto dice que la tiene).
+  llamada?: Date;
 }
 
 const cliente = (texto: string, audio = false) => ({ quien: 'cliente' as const, texto, audio });
@@ -147,6 +149,7 @@ const CASOS: Caso[] = [
       helpi('¡Listo, Carlos! Tu llamada con Abiezer quedó para el viernes 11 de diciembre a las 9:00 a. m., hora de Colombia.'),
       cliente('Gracias. Una pregunta, ¿eso es como esos bots de marque 1, marque 2?'),
     ],
+    llamada: new Date('2026-12-11T14:00:00Z'),
     exigido: [/(?<!\p{L})no(?!\p{L})/iu, /convers|persona|sus (propias )?palabras|tus palabras|natural/i] },
   { nombre: 'duda después de agendar: audios',
     mensajes: [
@@ -154,6 +157,7 @@ const CASOS: Caso[] = [
       helpi('¡Listo, Carlos! Tu llamada con Abiezer quedó para el viernes 11 de diciembre a las 9:00 a. m., hora de Colombia.'),
       cliente('¿Y si mis clientes le mandan audios al asistente, los entiende?'),
     ],
+    llamada: new Date('2026-12-11T14:00:00Z'),
     exigido: [/(?<!\p{L})s[ií](?!\p{L})|entiende/iu] },
 ];
 
@@ -224,8 +228,12 @@ async function correr(caso: Caso, claude: Anthropic): Promise<Resultado> {
     jid: '573001112233@s.whatsapp.net', destino: '573001112233@s.whatsapp.net',
     nombre: null, negocio: null, necesidad: null, notas: null, estado: 'activo', silencioHasta: null,
   };
+  const llamada: Llamada | null = caso.llamada ? {
+    id: 1, jid: contacto.jid, eventoId: 'ev1', inicio: caso.llamada, estado: 'agendada', creada: AHORA,
+    recordadoDia: false, recordadoHora: false, avisoPost: false,
+  } : null;
   const pedir = (nota?: string) =>
-    pensar({ historial, contexto: contextoDelTurno(contacto, null, AHORA, nota), ejecutar: crearEjecutar(usadas) }, claude);
+    pensar({ historial, contexto: contextoDelTurno(contacto, llamada, AHORA, nota), ejecutar: crearEjecutar(usadas) }, claude);
 
   try {
     let texto = FRASE_SEGURA;
