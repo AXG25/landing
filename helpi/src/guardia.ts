@@ -86,6 +86,15 @@ const MARCA_DE_AUDIO = /^[ \t]*[([][ \t]*(nota de voz|audio)\b[^)\]\n]*[)\]][ \t
 const EMOJIS_DE_CONTROL = new RegExp(`${EMOJI.arranca}|${EMOJI.para}[\\u{FE0F}\\u{1F3FB}-\\u{1F3FF}]*`, 'gu');
 
 /**
+ * Lo que se le dice a Claude cuando su respuesta no pasó la revisión. La
+ * respuesta rechazada no queda en el historial: sin aclarar que la persona no
+ * la vio, Claude a veces contesta sobre el aviso en vez de a la persona.
+ */
+export function notaDeReintento(motivo: string): string {
+  return `Tu respuesta anterior no le llegó a la persona (${motivo.replace(/\.$/, '')}). Vuelve a responder su último mensaje, cumpliendo las reglas de formato y seguridad, sin mencionar este aviso.`;
+}
+
+/**
  * Revisa una respuesta del modelo. Si está bien, la devuelve partida en
  * "burbujas" (mensajes de WhatsApp separados): una por párrafo, máximo 3.
  * `prompt` = las instrucciones que no deben filtrarse (no la ficha pública de AXG25).

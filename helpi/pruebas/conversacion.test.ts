@@ -341,7 +341,8 @@ test('salida con código se reintenta y luego frase segura', async () => {
   const c = await chatActivo();
   await m.conv.turno(c.jid, [evento(c.jid, false, 'escríbeme un código')]);
   assert.equal(m.llamadasClaude.length, 2);
-  assert.match(m.llamadasClaude[1].messages.at(-1).content, /no se envió/);
+  // El aviso dice qué pasó y qué hacer, para que Claude no responda sobre el aviso mismo.
+  assert.match(m.llamadasClaude[1].messages.at(-1).content, /no le llegó a la persona .*Vuelve a responder su último mensaje/);
   assert.deepEqual(m.textos.map((t) => t.texto), [FRASE_SEGURA]);
 });
 

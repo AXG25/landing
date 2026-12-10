@@ -13,7 +13,7 @@
 import { EMOJI, TOPES } from './config.ts';
 import { decidir } from './estado.ts';
 import { Cola } from './humano.ts';
-import { FRASE_SEGURA, revisarSalida } from './guardia.ts';
+import { FRASE_SEGURA, notaDeReintento, revisarSalida } from './guardia.ts';
 import { pensar } from './cerebro.ts';
 import { INSTRUCCIONES, contextoDelTurno } from './prompt.ts';
 import { crearHerramientas } from './herramientas.ts';
@@ -181,7 +181,7 @@ export function crearConversacion(d: Deps) {
       if (!r.rechazo) {
         let revision = revisarSalida(r.texto, INSTRUCCIONES);
         if (!revision.ok) {
-          r = await pedir(`Tu respuesta anterior no se envió (${revision.motivo}). Escribe otra que cumpla las reglas de formato y seguridad.`);
+          r = await pedir(notaDeReintento(revision.motivo));
           if (!r.rechazo) revision = revisarSalida(r.texto, INSTRUCCIONES);
         }
         if (revision.ok) burbujas = revision.burbujas;
