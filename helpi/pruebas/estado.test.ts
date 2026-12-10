@@ -1,4 +1,4 @@
-// Pruebas de decidir(): cuándo habla Helpi en un chat (tabla de la sección 1 del diseño).
+// Pruebas de decidir(): cuándo habla Helpy en un chat (tabla de la sección 1 del diseño).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decidir } from '../src/estado.ts';
@@ -15,12 +15,12 @@ test('cliente con 📲 activa', () => {
   assert.equal(decidir(chat('activo'), cliente('📲 otra vez'), ahora).responder, true);
 });
 
-test('cliente sin 📲 en chat inactivo: Helpi no se mete', () => {
+test('cliente sin 📲 en chat inactivo: Helpy no se mete', () => {
   assert.deepEqual(decidir(chat('inactivo'), cliente('hola Abi'), ahora),
     { estado: 'inactivo', silencioHasta: null, responder: false, retomar: false });
 });
 
-test('cliente sin 📲 en chat activo: Helpi responde', () => {
+test('cliente sin 📲 en chat activo: Helpy responde', () => {
   assert.equal(decidir(chat('activo'), cliente('el martes me sirve'), ahora).responder, true);
 });
 
@@ -50,9 +50,9 @@ test('✋ gana sobre 📲', () => {
 test('dueño sin emoji silencia 30 min', () => {
   const r = decidir(chat('activo'), abiezer('Hola Carlos, soy Abiezer'), ahora);
   assert.deepEqual(r, { estado: 'activo', silencioHasta: en(30), responder: false, retomar: false });
-  // Mientras dure el silencio, el cliente no recibe respuesta de Helpi.
+  // Mientras dure el silencio, el cliente no recibe respuesta de Helpy.
   assert.equal(decidir({ estado: r.estado, silencioHasta: r.silencioHasta }, cliente('listo'), en(10)).responder, false);
-  // En un chat inactivo también: si la persona luego manda 📲, Helpi no se mete mientras Abiezer habla.
+  // En un chat inactivo también: si la persona luego manda 📲, Helpy no se mete mientras Abiezer habla.
   assert.equal(decidir(chat('inactivo'), abiezer('qué más'), ahora).silencioHasta?.getTime(), en(30).getTime());
 });
 

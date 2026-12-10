@@ -1,5 +1,5 @@
 // Traduce los avisos que manda Evolution (la conexión con WhatsApp) a un
-// formato simple, `Entrante`, que es lo único que el resto de Helpi entiende.
+// formato simple, `Entrante`, que es lo único que el resto de Helpy entiende.
 //
 // Evolution manda muchos tipos de aviso; aquí se descarta todo lo que no sea un
 // mensaje nuevo de una persona en un chat privado.
@@ -16,7 +16,7 @@ const CHAT_PRIVADO = /@(s\.whatsapp\.net|lid)$/;
 const NO_ES_MENSAJE = ['reactionMessage', 'protocolMessage', 'senderKeyDistributionMessage'];
 
 /**
- * Devuelve el mensaje traducido, o null si Helpi debe ignorar el aviso.
+ * Devuelve el mensaje traducido, o null si Helpy debe ignorar el aviso.
  * `ahora` se recibe como parámetro para poder probar con una hora fija.
  */
 export function leerEvento(cuerpo: unknown, ahora: Date): Entrante | null {

@@ -1,5 +1,5 @@
 // La guardia: revisa lo que entra (mensajes del cliente) y lo que sale (las
-// respuestas de Helpi) antes de enviarlo. Es la última defensa: aunque alguien
+// respuestas de Helpy) antes de enviarlo. Es la última defensa: aunque alguien
 // logre engañar al modelo, lo que el código rechaza aquí nunca llega al cliente.
 //
 // Se rechaza una respuesta si tiene:
@@ -7,13 +7,13 @@
 //   - enlaces que no sean de axg25.com;
 //   - teléfonos que no sean el de AXG25;
 //   - más de 600 caracteres;
-//   - 8 o más palabras seguidas copiadas de las instrucciones de Helpi.
+//   - 8 o más palabras seguidas copiadas de las instrucciones de Helpy.
 // Si se rechaza, quien llama a la guardia le pide otra respuesta al modelo una vez;
 // si vuelve a fallar, envía FRASE_SEGURA.
 
 import { EMOJI, NUMERO_AXG25, TOPES } from './config.ts';
 
-/** Lo que Helpi dice cuando no puede dar una respuesta segura. */
+/** Lo que Helpy dice cuando no puede dar una respuesta segura. */
 export const FRASE_SEGURA = 'Eso lo vemos mejor en la llamada con Abiezer 🙂 ¿Te busco un espacio?';
 
 /**
@@ -84,7 +84,7 @@ const EMOJIS_DE_CONTROL = new RegExp(`${EMOJI.arranca}|${EMOJI.para}[\\u{FE0F}\\
  */
 export function revisarSalida(t: string, prompt: string):
   { ok: true; burbujas: string[] } | { ok: false; motivo: string } {
-  // Helpi nunca le manda 📲 ni ✋ al cliente: le cambiarían el estado del chat.
+  // Helpy nunca le manda 📲 ni ✋ al cliente: le cambiarían el estado del chat.
   const texto = t.replace(EMOJIS_DE_CONTROL, '').replace(/[ \t]{2,}/g, ' ').trim();
 
   if (!texto) return { ok: false, motivo: 'La respuesta quedó vacía.' };

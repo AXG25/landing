@@ -1,4 +1,4 @@
-// El cerebro de Helpi: la llamada a Claude (modelo Haiku 5.5).
+// El cerebro de Helpy: la llamada a Claude (modelo Haiku 5.5).
 //
 // En cada turno se le manda a Claude:
 //   - el prompt de sistema fijo (en caché, ver prompt.ts);

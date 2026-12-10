@@ -1,4 +1,4 @@
-// Arma Helpi en un solo archivo (dist/helpi.mjs) y lo sube a EasyPanel.
+// Arma Helpy en un solo archivo (dist/helpi.mjs) y lo sube a EasyPanel.
 //
 //   node scripts/desplegar.ts --solo-build   solo arma dist/helpi.mjs
 //   node scripts/desplegar.ts                arma y despliega en EasyPanel
@@ -59,13 +59,13 @@ export function unirEnv(existente: string, nuevas: Record<string, string>): stri
 }
 
 /**
- * A dónde le pasa Helpi la copia de cada evento: a donde se la pasaba el bot.
- * Si el FORWARD_URL del bot ya apunta a Helpi, copiarlo haría que Helpi se
+ * A dónde le pasa Helpy la copia de cada evento: a donde se la pasaba el bot.
+ * Si el FORWARD_URL del bot ya apunta a Helpy, copiarlo haría que Helpy se
  * reenviara todo a sí mismo sin fin: en ese caso hay que ponerlo a mano.
  */
 export function reenvioParaN8n(forwardDelBot: string): string {
   if (forwardDelBot.includes('n8n_helpi'))
-    throw new Error('El FORWARD_URL del bot ya apunta a Helpi: pon a mano N8N_FORWARD_URL (el webhook de n8n) en el servicio helpi.');
+    throw new Error('El FORWARD_URL del bot ya apunta a Helpy: pon a mano N8N_FORWARD_URL (el webhook de n8n) en el servicio helpi.');
   return forwardDelBot;
 }
 
@@ -116,7 +116,7 @@ async function desplegar(): Promise<void> {
   const existe = (tipo: string, nombre: string) =>
     services.some((s: any) => s.projectName === PROYECTO && s.type === tipo && s.name === nombre);
 
-  // 1. La base de datos propia de Helpi (Postgres). La contraseña no se imprime.
+  // 1. La base de datos propia de Helpy (Postgres). La contraseña no se imprime.
   if (!existe('postgres', BASE_DE_DATOS)) {
     const password = aleatorio();
     secretos.push(password);
@@ -133,11 +133,11 @@ async function desplegar(): Promise<void> {
     console.log(`Creado el servicio ${SERVICIO}.`);
   }
   await cambiar('services.app.updateSourceImage', { ...servicio, image: 'node:22-alpine' });
-  // Sin "zero downtime": dos copias de Helpi a la vez podrían mandar un recordatorio dos veces.
+  // Sin "zero downtime": dos copias de Helpy a la vez podrían mandar un recordatorio dos veces.
   const arranque = "sh -c 'base64 -d /app/helpi.b64 | gunzip -c > /tmp/helpi.mjs && exec node /tmp/helpi.mjs'";
   await cambiar('services.app.updateDeploy', { ...servicio, deploy: { command: arranque, replicas: 1, zeroDowntime: false } });
 
-  // 3. Montajes: el archivo de Helpi y el .env de la web (solo lectura de la clave de Anthropic).
+  // 3. Montajes: el archivo de Helpy y el .env de la web (solo lectura de la clave de Anthropic).
   const montajes: any[] = await leer('mounts.listMounts', servicio);
   const archivo = { type: 'file', mountPath: '/app/helpi.b64', content: comprimido };
   const i = montajes.findIndex((m) => m.type === 'file' && m.mountPath === archivo.mountPath);
@@ -146,7 +146,7 @@ async function desplegar(): Promise<void> {
   if (!montajes.some((m) => m.type === 'bind' && m.mountPath === '/run/axg25/landing.env'))
     await cambiar('mounts.createMount', { ...servicio, values: { type: 'bind', hostPath: ENV_WEB, mountPath: '/run/axg25/landing.env' } });
 
-  // 4. Variables: las del bot se copian sin mostrarlas; lo que ya tenga Helpi se respeta.
+  // 4. Variables: las del bot se copian sin mostrarlas; lo que ya tenga Helpy se respeta.
   const bot = leerEnv((await leer('services.app.inspectService', { projectName: PROYECTO, serviceName: 'bot' })).env);
   secretos.push(...Object.values(bot));
   for (const clave of ['EVO_KEY', 'GROUP_JID', 'OPENAI_API_KEY', 'FORWARD_URL'])
@@ -159,7 +159,7 @@ async function desplegar(): Promise<void> {
     INSTANCE: 'abi',
     GROUP_JID: bot.GROUP_JID,
     OPENAI_API_KEY: bot.OPENAI_API_KEY,
-    // Helpi le sigue pasando a n8n la copia de cada evento (si ya estaba, se respeta).
+    // Helpy le sigue pasando a n8n la copia de cada evento (si ya estaba, se respeta).
     N8N_FORWARD_URL: leerEnv(actual).N8N_FORWARD_URL ?? reenvioParaN8n(bot.FORWARD_URL),
     DATABASE_URL: databaseUrl,
     TZ: 'America/Bogota',
@@ -169,7 +169,7 @@ async function desplegar(): Promise<void> {
   console.log(`Variables listas: ${Object.keys(leerEnv(env)).join(', ')}.`);
 
   // 5. Desplegar y esperar a que el contenedor lleve 30 s seguidos corriendo
-  // (si Helpi se cae al arrancar, Docker crea otro contenedor y la cuenta vuelve a cero).
+  // (si Helpy se cae al arrancar, Docker crea otro contenedor y la cuenta vuelve a cero).
   const inicio = Date.now() / 1000;
   await cambiar('services.app.deployService', servicio);
   console.log('Desplegando…');
@@ -178,11 +178,11 @@ async function desplegar(): Promise<void> {
     const contenedores: any[] = await leer('projects.getDockerContainers', { service: `${PROYECTO}_${SERVICIO}` }).catch(() => []);
     const nuevo = contenedores.find((c) => c.State === 'running' && c.Created >= inicio - 5);
     if (nuevo && Date.now() / 1000 - nuevo.Created >= 30) {
-      console.log(`Helpi está corriendo (${nuevo.Status}).`);
+      console.log(`Helpy está corriendo (${nuevo.Status}).`);
       return;
     }
   }
-  throw new Error('Helpi no se quedó corriendo 30 s seguidos. Revisa sus registros (Logs) en EasyPanel.');
+  throw new Error('Helpy no se quedó corriendo 30 s seguidos. Revisa sus registros (Logs) en EasyPanel.');
 }
 
 // Solo corre si se ejecuta este archivo (las pruebas lo importan sin desplegar nada).

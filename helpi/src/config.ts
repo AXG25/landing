@@ -1,4 +1,4 @@
-// Configuración de Helpi: las reglas fijas (horarios, topes, emojis) y las
+// Configuración de Helpy: las reglas fijas (horarios, topes, emojis) y las
 // variables de entorno que se ponen en EasyPanel (claves, direcciones).
 //
 // Si cambias una regla de negocio (por ejemplo, el horario de las llamadas),
@@ -22,21 +22,21 @@ export const TOPES = {
   esperaMs: 6000,        // espera 6 s a que el cliente termine de escribir antes de contestar
   mensajesHora: 30,      // más de 30 mensajes del cliente en una hora = abuso → se pausa
   largoMax: 2000,        // un mensaje de más de 2.000 caracteres = abuso → se pausa
-  salidaMax: 600,        // las respuestas de Helpi no pasan de 600 caracteres
-  silencioMin: 30,       // si Abiezer escribe sin emoji, Helpi se calla 30 minutos
-  vozCada: 6,            // como mucho una nota de voz cada 6 mensajes de Helpi
-  gastoDiarioUsd: 2,     // si Claude cuesta más de USD 2 en un día, Helpi se pausa
+  salidaMax: 600,        // las respuestas de Helpy no pasan de 600 caracteres
+  silencioMin: 30,       // si Abiezer escribe sin emoji, Helpy se calla 30 minutos
+  vozCada: 6,            // como mucho una nota de voz cada 6 mensajes de Helpy
+  gastoDiarioUsd: 2,     // si Claude cuesta más de USD 2 en un día, Helpy se pausa
   edadMaxS: 120,         // mensajes de hace más de 2 min (llegan al reconectar) se ignoran
 };
 
-/** Los emojis que controlan a Helpi. */
+/** Los emojis que controlan a Helpy. */
 export const EMOJI = {
-  arranca: '📲',   // en un mensaje del cliente o de Abiezer: Helpi atiende el chat
-  para: '✋',      // en un mensaje de Abiezer: Helpi se calla en ese chat
+  arranca: '📲',   // en un mensaje del cliente o de Abiezer: Helpy atiende el chat
+  para: '✋',      // en un mensaje de Abiezer: Helpy se calla en ese chat
   bot: '🤖 ',      // prefijo de los avisos en el grupo; el bot personal ignora lo que empieza así
 };
 
-/** El número de AXG25 (el único teléfono que Helpi puede escribir en un mensaje). */
+/** El número de AXG25 (el único teléfono que Helpy puede escribir en un mensaje). */
 export const NUMERO_AXG25 = '573025479797';
 
 /** Archivo de la web con la clave de Anthropic, montado en el contenedor (solo lectura). */

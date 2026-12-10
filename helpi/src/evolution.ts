@@ -1,5 +1,5 @@
 // Cliente de Evolution API: la conexión con WhatsApp (instancia "abi", el número
-// de AXG25). Con esto Helpi envía textos y notas de voz, marca mensajes como
+// de AXG25). Con esto Helpy envía textos y notas de voz, marca mensajes como
 // leídos y descarga los audios que manda el cliente.
 //
 // `delay` hace que WhatsApp muestre «escribiendo…» (o «grabando audio…») durante

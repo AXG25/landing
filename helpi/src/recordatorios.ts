@@ -1,11 +1,11 @@
 // Recordatorios y cierre de cada llamada agendada.
 //
-// Cada minuto, Helpi revisa las llamadas y pregunta aquí qué toca hacer:
+// Cada minuto, Helpy revisa las llamadas y pregunta aquí qué toca hacer:
 //   - recordar_dia:  el día anterior, de 9:00 a. m. a medianoche (dice «mañana»).
 //                    Solo si se agendó (o se movió) antes de esas 9:00: si la
 //                    acaba de confirmar, sobra.
 //   - recordar_hora: 1 hora antes.
-//   - terminar:      al acabar la media hora, Helpi se pausa en ese chat
+//   - terminar:      al acabar la media hora, Helpy se pausa en ese chat
 //                    (desde ahí la conversación es de Abiezer).
 //   - avisar_post:   10 minutos después, le pregunta a Abiezer en el grupo si
 //                    hablaron (sección 1b del diseño).
@@ -48,7 +48,7 @@ export function accionesPendientes(l: Llamada, ahora: Date): Accion[] {
   return acciones;
 }
 
-/** El texto que Helpi le manda al cliente en cada recordatorio (sin nombre, saluda sin él). */
+/** El texto que Helpy le manda al cliente en cada recordatorio (sin nombre, saluda sin él). */
 export function textoRecordatorio(a: 'recordar_dia' | 'recordar_hora', nombre: string, inicio: Date): string {
   if (a === 'recordar_dia')
     return `Hola${nombre ? ` ${nombre}` : ''} 👋 Te recuerdo que mañana a las ${formatearHora(inicio)} tienes la llamada con Abiezer, por aquí por WhatsApp. Si necesitas moverla, me dices.`;
@@ -57,7 +57,7 @@ export function textoRecordatorio(a: 'recordar_dia' | 'recordar_hora', nombre: s
 
 /**
  * La revisión de cada minuto: recordatorios, cierre de llamadas y aviso a Abiezer.
- * Cada marca se guarda ANTES de enviar: si Helpi se cae a mitad de camino, al
+ * Cada marca se guarda ANTES de enviar: si Helpy se cae a mitad de camino, al
  * volver no repite el mensaje (prefiere no mandarlo a mandarlo dos veces).
  */
 export async function tick(d: Deps, ahora: Date): Promise<void> {
@@ -114,7 +114,7 @@ async function revisar(d: Deps, l: Llamada, ahora: Date): Promise<void> {
       await d.db.guardarContacto(l.jid, { estado: 'pausado', silencioHasta: null });
     } else if (a === 'avisar_post') {
       await d.db.actualizarLlamada(l.id, { avisoPost: true });
-      await avisar(d, `¿Hablaste con ${nombre || `+${numeroDe(c.destino)}`}? Si no se conectó, entra a su chat y manda 📲: Helpi le ofrece otro horario. https://wa.me/${numeroDe(c.destino)}`);
+      await avisar(d, `¿Hablaste con ${nombre || `+${numeroDe(c.destino)}`}? Si no se conectó, entra a su chat y manda 📲: Helpy le ofrece otro horario. https://wa.me/${numeroDe(c.destino)}`);
     }
   }
 }

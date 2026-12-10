@@ -1,4 +1,4 @@
-// Pruebas de leerEvento: cómo Helpi traduce lo que manda Evolution.
+// Pruebas de leerEvento: cómo Helpy traduce lo que manda Evolution.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { leerEvento } from '../src/eventos.ts';

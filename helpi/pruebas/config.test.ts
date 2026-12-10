@@ -1,4 +1,4 @@
-// Pruebas de config.ts: que Helpi se niegue a arrancar si le falta una variable
+// Pruebas de config.ts: que Helpy se niegue a arrancar si le falta una variable
 // obligatoria (y diga cuál), y que los valores por defecto sean los esperados.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

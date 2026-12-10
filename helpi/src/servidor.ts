@@ -1,10 +1,10 @@
-// El servidor web de Helpi (puerto 3000 dentro de EasyPanel). Rutas:
+// El servidor web de Helpy (puerto 3000 dentro de EasyPanel). Rutas:
 //
 //   POST /evolution     Aquí llegan los avisos de WhatsApp. El bot personal de
-//                       Abiezer se los reenvía a Helpi, y Helpi le pasa una copia
+//                       Abiezer se los reenvía a Helpy, y Helpy le pasa una copia
 //                       a n8n (como antes), para que nada se pierda.
-//   GET  /salud         Responde "ok" si Helpi está vivo.
-//   GET  /chat-activo   ¿Helpi está atendiendo este chat? Lo pregunta el bot
+//   GET  /salud         Responde "ok" si Helpy está vivo.
+//   GET  /chat-activo   ¿Helpy está atendiendo este chat? Lo pregunta el bot
 //                       personal antes de su respuesta de "modo ausente", para
 //                       que nadie reciba dos respuestas.
 
@@ -37,9 +37,9 @@ export function crearServidor(h: {
           partes.push(parte);
         }
         const crudo = Buffer.concat(partes).toString('utf8');
-        responder(200, 'ok'); // se contesta ya: Evolution no tiene que esperar a Helpi
+        responder(200, 'ok'); // se contesta ya: Evolution no tiene que esperar a Helpy
 
-        // Copia para n8n, tal cual llegó. Si falla, no afecta a Helpi.
+        // Copia para n8n, tal cual llegó. Si falla, no afecta a Helpy.
         if (h.reenviarA)
           fetch(h.reenviarA, { method: 'POST', headers: { 'content-type': 'application/json' }, body: crudo, signal: AbortSignal.timeout(10_000) })
             .catch((error) => console.error('No pude reenviar a n8n:', error.message));

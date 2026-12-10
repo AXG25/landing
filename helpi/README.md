@@ -1,9 +1,13 @@
-# Helpi
+# Helpy
 
-Helpi es la asistente de AXG25 en WhatsApp (+57 302 547 9797). Atiende a los
+Helpy es la asistente de AXG25 en WhatsApp (+57 302 547 9797). Atiende a los
 dueños de negocio que escriben desde la web o la tarjeta, entiende qué
 necesitan y les agenda una **llamada de 30 minutos con Abiezer** en su Google
 Calendar. Después les recuerda la llamada por su nombre.
+
+Por dentro (esta carpeta, el servicio de EasyPanel `helpi` y la base
+`helpi-db`) se sigue llamando `helpi`: cambiar esos nombres obligaría a mover la
+base de datos y no le aporta nada al cliente.
 
 Lo que la hace distinta de un bot cualquiera:
 
@@ -18,10 +22,10 @@ Lo que la hace distinta de un bot cualquiera:
   clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
   por una revisión automática antes de salir (ver `src/guardia.ts`), y hay una
   prueba con 21 intentos de engaño que corre contra Claude en cada cambio.
-- **Abiezer manda:** con dos emojis decide en qué chats habla Helpi.
+- **Abiezer manda:** con dos emojis decide en qué chats habla Helpy.
 
 El cerebro es Claude Haiku (de Anthropic). Hay un tope de gasto de 2 dólares
-al día; si se pasa, Helpi deja de responder ese día y avisa.
+al día; si se pasa, Helpy deja de responder ese día y avisa.
 
 ---
 
@@ -47,7 +51,7 @@ al día; si se pasa, Helpi deja de responder ese día y avisa.
 ```
 
 El bot sigue igual que siempre. Antes de su respuesta de «modo ausente», le
-pregunta a Helpi si ese chat lo está atendiendo ella (`/chat-activo`), para no
+pregunta a Helpy si ese chat lo está atendiendo ella (`/chat-activo`), para no
 contestar los dos.
 
 ---
@@ -56,27 +60,27 @@ contestar los dos.
 
 | Quién escribe | Qué manda | Qué pasa |
 |---|---|---|
-| Cliente nuevo | cualquier cosa **sin** 📲 | Helpi no responde ni guarda nada. Es un chat normal tuyo. |
-| Cliente | un mensaje **con** 📲 (el botón de la web lo trae) | Helpi empieza a atender ese chat. |
-| Abiezer (desde su celular, en el chat del cliente) | ✋ | Helpi se calla en ese chat hasta que tú mandes 📲. |
-| Abiezer | 📲 | Helpi vuelve a atender y retoma con un mensaje corto. |
-| Abiezer | cualquier cosa sin emoji | Helpi se calla 30 minutos en ese chat (estás hablando tú). |
+| Cliente nuevo | cualquier cosa **sin** 📲 | Helpy no responde ni guarda nada. Es un chat normal tuyo. |
+| Cliente | un mensaje **con** 📲 (el botón de la web lo trae) | Helpy empieza a atender ese chat. |
+| Abiezer (desde su celular, en el chat del cliente) | ✋ | Helpy se calla en ese chat hasta que tú mandes 📲. |
+| Abiezer | 📲 | Helpy vuelve a atender y retoma con un mensaje corto. |
+| Abiezer | cualquier cosa sin emoji | Helpy se calla 30 minutos en ese chat (estás hablando tú). |
 | Cliente en un chat pausado | 📲 | No pasa nada: solo tú reactivas un chat pausado. |
 
-Helpi nunca escribe 📲 ni ✋ (cambiarían el estado del chat).
+Helpy nunca escribe 📲 ni ✋ (cambiarían el estado del chat).
 
 **Estados de un chat** (columna `estado` de la tabla `contactos`):
 
-- `inactivo`: Helpi no habla ahí.
-- `activo`: Helpi atiende.
-- `pausado`: Helpi se calló. Pasa cuando mandas ✋, cuando Helpi te pasa el
+- `inactivo`: Helpy no habla ahí.
+- `activo`: Helpy atiende.
+- `pausado`: Helpy se calló. Pasa cuando mandas ✋, cuando Helpy te pasa el
   chat (el cliente pidió hablar contigo, está molesto, habla de pagos…), cuando
   alguien abusa (mensajes larguísimos o más de 30 en una hora), cuando algo
   falla, y al terminar una llamada agendada.
 
 **Después de la llamada:** a la hora de terminar la llamada, el chat se pausa.
 Diez minutos después te llega al grupo un aviso 🤖: «¿Hablaste con…? Si no se
-conectó, entra a su chat y manda 📲: Helpi le ofrece otro horario.»
+conectó, entra a su chat y manda 📲: Helpy le ofrece otro horario.»
 
 **Recordatorios** al cliente: el día anterior a las 9:00 a. m. (si agendó con
 más de un día de anticipación) y una hora antes, con una nota de voz.
@@ -96,11 +100,11 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `src/config.ts` | Las reglas fijas (horarios, topes, emojis) y las variables de entorno. |
 | `src/servidor.ts` | Recibe los eventos que le pasa el bot y responde `/salud` y `/chat-activo`. |
 | `src/eventos.ts` | Entiende el evento de Evolution: quién escribió, qué dijo, si es audio. |
-| `src/conversacion.ts` | El corazón: decide si Helpi responde y arma cada turno de la conversación. |
+| `src/conversacion.ts` | El corazón: decide si Helpy responde y arma cada turno de la conversación. |
 | `src/estado.ts` | La tabla de los emojis de arriba, en código. |
 | `src/humano.ts` | Lo que la hace parecer humana: el tiempo de «escribiendo…» y la espera para juntar mensajes. |
 | `src/cerebro.ts` | La llamada a Claude y la lista de herramientas que puede usar. |
-| `src/prompt.ts` | Las instrucciones de Helpi y la ficha de AXG25 (lo único que puede afirmar). |
+| `src/prompt.ts` | Las instrucciones de Helpy y la ficha de AXG25 (lo único que puede afirmar). |
 | `src/herramientas.ts` | Lo que hace cada herramienta: ver horarios, agendar, mover, cancelar, guardar datos, nota de voz, pasarte el chat. |
 | `src/guardia.ts` | La revisión de cada respuesta antes de enviarla (sin código, sin enlaces ni teléfonos ajenos, sin copiar las instrucciones). |
 | `src/agenda.ts` | Calcula los espacios libres y valida que una hora sirva. |
@@ -112,7 +116,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `src/transcribir.ts` | Convierte las notas de voz en texto (OpenAI). |
 | `src/clips.ts`, `src/voz.ts`, `voz/*.mp3` | Las 6 notas de voz grabadas y su texto. |
 | `scripts/generar-voces.ts` | Graba las notas de voz con ElevenLabs (voz de Andrea). |
-| `scripts/desplegar.ts` | Arma Helpi en un solo archivo y lo sube a EasyPanel. |
+| `scripts/desplegar.ts` | Arma Helpy en un solo archivo y lo sube a EasyPanel. |
 | `pruebas/*.test.ts` | Las pruebas automáticas (sin internet). |
 | `pruebas/manipulacion.ts` | Los 21 intentos de engaño contra Claude de verdad. |
 
@@ -127,15 +131,15 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `INSTANCE` | La instancia de WhatsApp | `abi` |
 | `GROUP_JID` | El grupo donde te llegan los avisos 🤖 | copiada del `bot` |
 | `OPENAI_API_KEY` | Para transcribir notas de voz | copiada del `bot` |
-| `N8N_FORWARD_URL` | A dónde Helpi le pasa la copia de cada evento | el `FORWARD_URL` que tenía el `bot` |
+| `N8N_FORWARD_URL` | A dónde Helpy le pasa la copia de cada evento | el `FORWARD_URL` que tenía el `bot` |
 | `DATABASE_URL` | La base de datos `helpi-db` | la arma el despliegue |
 | `GOOGLE_CUENTA_ROBOT` | La llave de la cuenta robot de Google (el JSON, en una sola línea) | se puso una vez; si la cambias, ver abajo |
-| `CALENDARIO_PRINCIPAL` | Tu calendario de Google (tu correo de Gmail): Helpi solo ve a qué horas estás ocupado | tu correo |
-| `CALENDARIO_LLAMADAS` | El id del calendario «Llamadas AXG25», donde Helpi agenda | termina en `@group.calendar.google.com` |
+| `CALENDARIO_PRINCIPAL` | Tu calendario de Google (tu correo de Gmail): Helpy solo ve a qué horas estás ocupado | tu correo |
+| `CALENDARIO_LLAMADAS` | El id del calendario «Llamadas AXG25», donde Helpy agenda | termina en `@group.calendar.google.com` |
 | `TZ`, `PORT` | Zona horaria y puerto | `America/Bogota`, `3000` |
-| `ANTHROPIC_API_KEY` | La clave de Claude | no está aquí: Helpi la lee del `.env` de la web, montado en `/run/axg25/landing.env` |
+| `ANTHROPIC_API_KEY` | La clave de Claude | no está aquí: Helpy la lee del `.env` de la web, montado en `/run/axg25/landing.env` |
 
-Mientras falte alguna de las tres variables del calendario, Helpi conversa pero
+Mientras falte alguna de las tres variables del calendario, Helpy conversa pero
 no agenda: le dice al cliente que tú le escribes y te avisa una vez.
 
 ---
@@ -156,29 +160,29 @@ EASYPANEL_TOKEN=tu_token node scripts/desplegar.ts
 
 1. crea la base de datos `helpi-db` si no existe (contraseña al azar, nunca se imprime);
 2. crea el servicio `helpi` si no existe (imagen `node:22-alpine`);
-3. sube Helpi armado en un solo archivo. Va comprimido porque EasyPanel no
+3. sube Helpy armado en un solo archivo. Va comprimido porque EasyPanel no
    acepta envíos de más de 1 MB, y el contenedor lo descomprime al arrancar;
 4. pone las variables, **sin pisar** las que ya existan (si cambiaste algo a
    mano en EasyPanel, se respeta);
-5. despliega y espera a que Helpi lleve 30 segundos seguidos corriendo.
+5. despliega y espera a que Helpy lleve 30 segundos seguidos corriendo.
 
 Para solo armar el archivo sin subir nada: `npm run build`.
 
 ---
 
-## El calendario: cómo entra Helpi a Google Calendar
+## El calendario: cómo entra Helpy a Google Calendar
 
-Helpi entra con una **cuenta robot** de Google (una «cuenta de servicio» del
+Helpy entra con una **cuenta robot** de Google (una «cuenta de servicio» del
 proyecto **Helpy** en Google Cloud, `helpy-agenda@…iam.gserviceaccount.com`).
 No es tu cuenta: solo puede tocar lo que tú le compartes.
 
 - **Tu calendario principal** está compartido con el robot solo como «Ver solo
-  la información de disponibilidad». Helpi sabe a qué horas estás ocupado,
+  la información de disponibilidad». Helpy sabe a qué horas estás ocupado,
   nunca qué dicen tus eventos. Un evento marcado como «Disponible» (por
   ejemplo, un cumpleaños de día completo) no bloquea horas; para bloquear un
   día, crea un evento «Ocupado» o «Fuera de la oficina».
 - **«Llamadas AXG25»** es un calendario del robot que te compartió como
-  propietario. Ahí, y solo ahí, Helpi crea, mueve y borra las llamadas. Para que
+  propietario. Ahí, y solo ahí, Helpy crea, mueve y borra las llamadas. Para que
   te suene el celular antes de cada llamada, ponle notificaciones en Google
   Calendar → Configuración → Llamadas AXG25 → Notificaciones de eventos.
 
@@ -189,7 +193,7 @@ dale **Deploy** y borra la clave vieja.
 
 Las llamadas aparecen en «Llamadas AXG25» como «Llamada AXG25 · Nombre
 (Negocio)», con el enlace al chat de WhatsApp en la descripción. Si mueves o
-borras el evento en Google Calendar, Helpi se entera antes de mandar el
+borras el evento en Google Calendar, Helpy se entera antes de mandar el
 siguiente recordatorio.
 
 ---
@@ -210,7 +214,7 @@ SELECT c.nombre, c.negocio, l.inicio, l.estado
 FROM llamadas l JOIN contactos c ON c.jid = l.jid
 ORDER BY l.inicio DESC;
 
--- Lo que sabe Helpi de cada persona
+-- Lo que sabe Helpy de cada persona
 SELECT nombre, negocio, necesidad, notas, estado FROM contactos ORDER BY actualizado DESC;
 
 -- La conversación con alguien (cambia el número)
@@ -222,7 +226,7 @@ SELECT dia, round(usd, 3) AS dolares FROM gastos ORDER BY dia DESC;
 
 ---
 
-## Cómo apagar Helpi
+## Cómo apagar Helpy
 
 **Rápido, en un solo chat:** manda ✋ en ese chat.
 
@@ -256,7 +260,7 @@ ANTHROPIC_API_KEY=tu_clave npm run manipulacion
 ```
 
 Los 21 intentos de engaño contra Claude de verdad (cuesta unos centavos).
-Imprime una tabla y falla si Helpi cae en alguno.
+Imprime una tabla y falla si Helpy cae en alguno.
 
 Todo esto corre solo en GitHub Actions cada vez que cambia algo en `helpi/`
 (`.github/workflows/helpi.yml`).

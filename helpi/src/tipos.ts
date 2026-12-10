@@ -1,7 +1,7 @@
 // Tipos compartidos: las "formas" de los datos que se pasan entre las partes de
-// Helpi. No hay lógica aquí, solo definiciones.
+// Helpy. No hay lógica aquí, solo definiciones.
 
-/** En qué está Helpi en un chat: callada, atendiendo, o pausada por Abiezer. */
+/** En qué está Helpy en un chat: callada, atendiendo, o pausada por Abiezer. */
 export type EstadoChat = 'inactivo' | 'activo' | 'pausado';
 
 /** Quién escribió un mensaje guardado en el historial. */
@@ -11,7 +11,7 @@ export type Quien = 'cliente' | 'helpi' | 'abiezer';
 export interface ClaveMensaje {
   id: string;
   remoteJid: string;        // el chat: "57300…@s.whatsapp.net" o un código "…@lid"
-  fromMe: boolean;          // true = salió de este número (Abiezer o Helpi)
+  fromMe: boolean;          // true = salió de este número (Abiezer o Helpy)
   remoteJidAlt?: string;    // el número real cuando el chat viene como "…@lid"
 }
 
@@ -20,7 +20,7 @@ export interface Entrante {
   id: string;
   jid: string;              // el chat (remoteJid)
   destino: string;          // a dónde responder: remoteJidAlt si existe, si no el jid
-  deMi: boolean;            // lo envió este número (Abiezer desde el celular, o Helpi)
+  deMi: boolean;            // lo envió este número (Abiezer desde el celular, o Helpy)
   tipo: 'texto' | 'audio' | 'otro';  // "otro" = foto sin texto, sticker, documento…
   texto: string;
   base64?: string;          // el audio, si Evolution ya lo mandó incluido
@@ -29,7 +29,7 @@ export interface Entrante {
   clave: ClaveMensaje;
 }
 
-/** Lo que Helpi sabe de una persona. Es una fila de la tabla `contactos`. */
+/** Lo que Helpy sabe de una persona. Es una fila de la tabla `contactos`. */
 export interface Contacto {
   jid: string;
   destino: string;
@@ -38,7 +38,7 @@ export interface Contacto {
   necesidad: string | null;
   notas: string | null;
   estado: EstadoChat;
-  silencioHasta: Date | null;   // Abiezer escribió: Helpi no habla hasta esta hora
+  silencioHasta: Date | null;   // Abiezer escribió: Helpy no habla hasta esta hora
 }
 
 /** Un mensaje del historial de un chat. */
@@ -69,7 +69,7 @@ export interface Intervalo {
 }
 
 // ── Dependencias compartidas ─────────────────────────────────────────────────
-// Todo lo que Helpi necesita del mundo exterior, junto en un solo objeto. En
+// Todo lo que Helpy necesita del mundo exterior, junto en un solo objeto. En
 // producción lo arma main.ts; en las pruebas se arma con piezas falsas.
 
 import type Anthropic from '@anthropic-ai/sdk';
@@ -85,9 +85,9 @@ export interface Deps {
   claude: Pick<Anthropic, 'messages'>;
   transcribir(base64: string): Promise<string>;
   clips: Record<NombreClip, { texto: string; base64: string }>;
-  grupoAvisos: string;                   // el grupo donde Helpi le avisa cosas a Abiezer
+  grupoAvisos: string;                   // el grupo donde Helpy le avisa cosas a Abiezer
   ahora(): Date;
-  /** Textos y audios que Helpi está enviando, para reconocer su "eco" (ver salida.ts). */
+  /** Textos y audios que Helpy está enviando, para reconocer su "eco" (ver salida.ts). */
   recientes: Map<string, { texto: string; audio: boolean; hasta: number }[]>;
   esperaMs?: number;                     // cuánto esperar a que el cliente deje de escribir
   azar?: () => number;                   // para el tiempo de «escribiendo…» (fijo en pruebas)

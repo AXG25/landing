@@ -1,4 +1,4 @@
-// Pruebas de la agenda: qué espacios ofrece Helpi y cuáles acepta.
+// Pruebas de la agenda: qué espacios ofrece Helpy y cuáles acepta.
 // Todas las horas son de Colombia (UTC−5).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

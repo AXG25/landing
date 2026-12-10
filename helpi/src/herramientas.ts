@@ -31,7 +31,7 @@ export function crearHerramientas(d: Deps, chat: Chat) {
     if (d.cal) return d.cal;
     if (!avisadosSinCalendario.has(d)) {
       avisadosSinCalendario.add(d);
-      await avisar(d, 'Helpi no puede agendar todavía: falta conectar el calendario (GOOGLE_CUENTA_ROBOT, CALENDARIO_PRINCIPAL y CALENDARIO_LLAMADAS). Mientras tanto le digo a la gente que tú le escribes.');
+      await avisar(d, 'Helpy no puede agendar todavía: falta conectar el calendario (GOOGLE_CUENTA_ROBOT, CALENDARIO_PRINCIPAL y CALENDARIO_LLAMADAS). Mientras tanto le digo a la gente que tú le escribes.');
     }
     return null;
   }
@@ -80,7 +80,7 @@ export function crearHerramientas(d: Deps, chat: Chat) {
       const evento = {
         inicio: v.inicio, fin,
         titulo: `Llamada AXG25 · ${datos.nombre ?? 'cliente'}${datos.negocio ? ` (${datos.negocio})` : ''}`,
-        descripcion: `WhatsApp: +${numeroDe(chat.destino)}\nNecesita: ${datos.necesidad ?? '—'}\nChat: ${enlace}\n\nAgendada por Helpi.`,
+        descripcion: `WhatsApp: +${numeroDe(chat.destino)}\nNecesita: ${datos.necesidad ?? '—'}\nChat: ${enlace}\n\nAgendada por Helpy.`,
         // Si Google tarda, el evento pudo quedar creado: al reintentar con la misma
         // clave, el script devuelve ese evento en vez de crear otro.
         clave: `${chat.jid}|${isoColombia(v.inicio)}`,
@@ -161,7 +161,7 @@ export function crearHerramientas(d: Deps, chat: Chat) {
     async enviar_nota_de_voz({ clip }) {
       if (!NOMBRES_CLIPS.includes(clip)) return 'Ese clip no existe.';
       if (h.clipPendiente) return 'No enviada: ya va una nota de voz en esta respuesta.';
-      // Como mucho una nota de voz cada `vozCada` mensajes de Helpi.
+      // Como mucho una nota de voz cada `vozCada` mensajes de Helpy.
       const historial = await d.db.historial(chat.jid, 40);
       const deHelpi = historial.filter((m) => m.quien === 'helpi');
       const ultimaVoz = deHelpi.findLastIndex((m) => m.audio);
@@ -172,7 +172,7 @@ export function crearHerramientas(d: Deps, chat: Chat) {
 
     async pasar_a_abiezer({ motivo }) {
       await d.db.guardarContacto(chat.jid, { estado: 'pausado', silencioHasta: null });
-      await avisar(d, `🙋 ${await nombreDelChat()} necesita que le escribas: ${corto(motivo, 300) ?? 'sin motivo'}. Helpi ya no responde en ese chat. ${enlace}`);
+      await avisar(d, `🙋 ${await nombreDelChat()} necesita que le escribas: ${corto(motivo, 300) ?? 'sin motivo'}. Helpy ya no responde en ese chat. ${enlace}`);
       return 'Listo: Abiezer queda a cargo. Dile que él le escribe pronto.';
     },
   };

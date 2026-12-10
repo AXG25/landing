@@ -1,7 +1,7 @@
-// Ritmo humano: que Helpi no conteste como una máquina.
+// Ritmo humano: que Helpy no conteste como una máquina.
 //
 // 1. Espera a que el cliente termine de escribir: si alguien manda tres mensajes
-//    seguidos, Helpi responde una sola vez, 6 segundos después del último.
+//    seguidos, Helpy responde una sola vez, 6 segundos después del último.
 // 2. Mientras "escribe", WhatsApp muestra «escribiendo…» durante un tiempo que
 //    depende del largo del mensaje (ver msEscribiendo).
 // 3. Nunca responde dos veces a la vez en el mismo chat: si llegan mensajes
@@ -60,7 +60,7 @@ export class Cola {
     const c = this.chats.get(jid);
     if (!c) return;
     c.reloj = undefined;
-    // Si Helpi todavía está respondiendo, este lote sale apenas termine.
+    // Si Helpy todavía está respondiendo, este lote sale apenas termine.
     if (c.ocupado) { c.tocaAlTerminar = true; return; }
     const lote = c.pendientes.splice(0);
     if (lote.length === 0) return;

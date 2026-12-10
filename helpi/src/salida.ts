@@ -1,8 +1,8 @@
-// Todo lo que Helpi envía: mensajes al cliente, notas de voz y avisos a Abiezer.
+// Todo lo que Helpy envía: mensajes al cliente, notas de voz y avisos a Abiezer.
 //
-// El "eco": cuando Helpi envía un mensaje, WhatsApp (vía Evolution) lo vuelve a
+// El "eco": cuando Helpy envía un mensaje, WhatsApp (vía Evolution) lo vuelve a
 // avisar como un mensaje "enviado desde este número", a veces antes de que
-// Evolution le devuelva a Helpi el id del mensaje. Si Helpi no lo reconociera,
+// Evolution le devuelva a Helpy el id del mensaje. Si Helpy no lo reconociera,
 // creería que lo escribió Abiezer y se callaría 30 minutos. Por eso, antes de
 // enviar, anota el texto en `recientes`; esEco() lo busca ahí y en la tabla
 // `enviados`.
@@ -19,7 +19,7 @@ export interface Chat { jid: string; destino: string }
 /** El número sin "@s.whatsapp.net" (para los enlaces wa.me). */
 export const numeroDe = (destino: string) => destino.split('@')[0];
 
-/** Anota lo que Helpi está por enviar, bajo el chat y bajo su número. */
+/** Anota lo que Helpy está por enviar, bajo el chat y bajo su número. */
 function anotar(d: Deps, chat: Chat, marca: { texto: string; audio: boolean }) {
   const ahora = d.ahora().getTime();
   const lista = (d.recientes.get(chat.jid) ?? []).filter((m) => m.hasta > ahora);
@@ -28,7 +28,7 @@ function anotar(d: Deps, chat: Chat, marca: { texto: string; audio: boolean }) {
   d.recientes.set(chat.destino, lista);
 }
 
-/** ¿Este mensaje "mío" es en realidad uno que envió Helpi? */
+/** ¿Este mensaje "mío" es en realidad uno que envió Helpy? */
 export async function esEco(d: Deps, e: Entrante): Promise<boolean> {
   if (await d.db.esEnviado(e.id)) return true;
   const ahora = d.ahora().getTime();

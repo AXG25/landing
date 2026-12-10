@@ -174,7 +174,7 @@ test('al terminar la llamada se pausa el chat y 10 min después se avisa a Abiez
   await tick(m.d, h('2026-12-10T15:40:00'));
   await tick(m.d, h('2026-12-10T15:41:00'));
   assert.equal(deMarta().length, 1);
-  assert.match(deMarta()[0], /^🤖 ¿Hablaste con Marta\? Si no se conectó, entra a su chat y manda 📲: Helpi le ofrece otro horario\. https:\/\/wa\.me\/57300\d+$/);
+  assert.match(deMarta()[0], /^🤖 ¿Hablaste con Marta\? Si no se conectó, entra a su chat y manda 📲: Helpy le ofrece otro horario\. https:\/\/wa\.me\/57300\d+$/);
   assert.equal((await db.ultimaLlamada(jid))?.avisoPost, true);
 });
 

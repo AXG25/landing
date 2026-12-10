@@ -1,4 +1,4 @@
-// La agenda de Abiezer: qué espacios puede ofrecer Helpi y cuáles acepta.
+// La agenda de Abiezer: qué espacios puede ofrecer Helpy y cuáles acepta.
 //
 // Todo aquí es cálculo puro (no habla con Google ni con nadie): recibe la hora
 // actual y la lista de momentos ocupados, y devuelve espacios. Así se puede

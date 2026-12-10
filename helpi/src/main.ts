@@ -1,4 +1,4 @@
-// El arranque de Helpi: lee la configuración, conecta todo y se queda
+// El arranque de Helpy: lee la configuración, conecta todo y se queda
 // escuchando. Es lo que corre en el contenedor de EasyPanel (helpi.mjs, el
 // archivo armado a partir de este).
 //
@@ -8,7 +8,7 @@
 //   3. Clientes: WhatsApp (Evolution), calendario, Claude, transcripción.
 //   4. Servidor web en el puerto 3000 (por ahí llegan los mensajes).
 //   5. Cada minuto: recordatorios y cierre de llamadas.
-// Si algo grave falla, Helpi se apaga con un error y Docker lo vuelve a prender.
+// Si algo grave falla, Helpy se apaga con un error y Docker lo vuelve a prender.
 
 import pg from 'pg';
 import Anthropic from '@anthropic-ai/sdk';
@@ -53,7 +53,7 @@ const servidor = crearServidor({
   reenviarA: cfg.reenviarA ?? undefined,
 });
 servidor.listen(cfg.puerto, () => {
-  console.log(`Helpi escuchando en el puerto ${cfg.puerto}${d.cal ? '' : ' (sin calendario todavía)'}`);
+  console.log(`Helpy escuchando en el puerto ${cfg.puerto}${d.cal ? '' : ' (sin calendario todavía)'}`);
 });
 
 // Revisión de cada minuto. Si una revisión tarda más de un minuto, no se encima con la siguiente.
@@ -72,7 +72,7 @@ setInterval(async () => {
 
 // Un error que nadie atrapó: mejor reiniciar limpio que seguir en un estado raro.
 process.on('unhandledRejection', (error) => {
-  console.error('Error no manejado, Helpi se reinicia:', error);
+  console.error('Error no manejado, Helpy se reinicia:', error);
   process.exit(1);
 });
 // EasyPanel pide apagar con SIGTERM al desplegar una versión nueva.

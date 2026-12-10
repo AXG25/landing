@@ -13,7 +13,7 @@ test('unirEnv sin variables previas deja solo las nuevas', () => {
   assert.equal(unirEnv('', { PORT: '3000', INSTANCE: 'abi' }), 'PORT=3000\nINSTANCE=abi');
 });
 
-test('reenvioParaN8n no copia el FORWARD_URL del bot si ya apunta a Helpi (sería un bucle)', () => {
+test('reenvioParaN8n no copia el FORWARD_URL del bot si ya apunta a Helpy (sería un bucle)', () => {
   assert.equal(reenvioParaN8n('http://n8n_n8n:5678/webhook/abc'), 'http://n8n_n8n:5678/webhook/abc');
   assert.throws(() => reenvioParaN8n('http://n8n_helpi:3000/evolution'), /N8N_FORWARD_URL/);
 });

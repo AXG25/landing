@@ -1,4 +1,4 @@
-// Pruebas de la conversación completa: mensajes que llegan, Helpi que piensa y
+// Pruebas de la conversación completa: mensajes que llegan, Helpy que piensa y
 // responde, herramientas de agenda y avisos al dueño. Todo con piezas falsas
 // (WhatsApp, calendario, Claude y transcripción) y una base de datos en memoria.
 import { test, before } from 'node:test';
@@ -45,7 +45,7 @@ interface Opciones {
   eco?: boolean;                           // simular el eco de Evolution antes de devolver el id
   ahora?: Date;
   reloj?: () => Date;                      // un reloj que avanza (reemplaza a ahora)
-  alEnviar?: (conv: ReturnType<typeof crearConversacion>) => Promise<void>; // pasa algo mientras Helpi envía
+  alEnviar?: (conv: ReturnType<typeof crearConversacion>) => Promise<void>; // pasa algo mientras Helpy envía
 }
 
 function montar(o: Opciones = {}) {
@@ -155,11 +155,11 @@ test('chat sin 📲 no responde', async () => {
 });
 
 test('cliente con 📲 recibe respuesta en burbujas con escribiendo', async () => {
-  const m = montar({ guion: [responde('¡Hola! Soy Helpi 👋\n\n¿Qué negocio tienes?')] });
+  const m = montar({ guion: [responde('¡Hola! Soy Helpy 👋\n\n¿Qué negocio tienes?')] });
   const c = nuevoChat();
   await m.conv.alRecibir(evento(c.jid, false, '📲 Hola, vengo de la web'));
   await hasta(() => m.textos.length === 2);
-  assert.deepEqual(m.textos.map((t) => t.texto), ['¡Hola! Soy Helpi 👋', '¿Qué negocio tienes?']);
+  assert.deepEqual(m.textos.map((t) => t.texto), ['¡Hola! Soy Helpy 👋', '¿Qué negocio tienes?']);
   for (const t of m.textos) assert.ok(t.delay >= 2000 && t.delay <= 12000, String(t.delay));
   assert.equal((await db.contactoDe(c.jid))?.estado, 'activo');
 
@@ -178,14 +178,14 @@ test('cliente con 📲 recibe respuesta en burbujas con escribiendo', async () =
   assert.deepEqual(h.map((x) => x.quien), ['cliente', 'helpi', 'helpi']);
 });
 
-test('eco de Helpi antes de conocer el id no cuenta como Abiezer', async () => {
+test('eco de Helpy antes de conocer el id no cuenta como Abiezer', async () => {
   const m = montar({ eco: true, guion: [responde('¡Hola! ¿Qué negocio tienes?')] });
   const c = nuevoChat();
   await m.conv.alRecibir(evento(c.jid, false, '📲 Hola'));
   await hasta(() => m.textos.length === 1);
   const contacto = await db.contactoDe(c.jid);
   assert.equal(contacto?.estado, 'activo');
-  assert.equal(contacto?.silencioHasta, null, 'Helpi no se calló a sí misma');
+  assert.equal(contacto?.silencioHasta, null, 'Helpy no se calló a sí misma');
   assert.ok(!(await db.historial(c.jid)).some((x) => x.quien === 'abiezer'));
 });
 
@@ -405,7 +405,7 @@ test('sticker o foto sin texto recibe una respuesta fija', async () => {
 
 // ── Revisión final ──────────────────────────────────────────────────────────
 
-test('un mensaje que llega mientras Helpi responde va después de su respuesta en el historial', async () => {
+test('un mensaje que llega mientras Helpy responde va después de su respuesta en el historial', async () => {
   const c = await chatActivo();
   let t = AHORA.getTime();
   let primera = true;
@@ -414,7 +414,7 @@ test('un mensaje que llega mientras Helpi responde va después de su respuesta e
     alEnviar: async (cv) => {
       if (!primera) return;
       primera = false;
-      // El cliente escribe mientras Helpi está «escribiendo…»: su mensaje tiene hora de antes que la burbuja.
+      // El cliente escribe mientras Helpy está «escribiendo…»: su mensaje tiene hora de antes que la burbuja.
       await cv.alRecibir(evento(c.jid, false, '¿y cuánto dura la llamada?', { fecha: new Date(t) }));
       t += 8000;
     },

@@ -1,4 +1,4 @@
-// Graba las notas de voz de Helpi con la voz de Andrea en ElevenLabs (la misma
+// Graba las notas de voz de Helpy con la voz de Andrea en ElevenLabs (la misma
 // voz de Yuli en la web) y las guarda en voz/*.mp3. Se corre una sola vez, o
 // cuando cambie algún texto en src/clips.ts:
 //
@@ -18,8 +18,8 @@ mkdirSync(new URL('../voz/', import.meta.url), { recursive: true });
 for (const nombre of NOMBRES_CLIPS) {
   const archivo = new URL(`../voz/${nombre}.mp3`, import.meta.url);
   if (existsSync(archivo) && !todas) continue;
-  // ElevenLabs lee "Helpi" en inglés raro; "Jélpi" suena como debe.
-  const texto = TEXTOS_CLIPS[nombre].replaceAll('Helpi', 'Jélpi');
+  // ElevenLabs lee "Helpy" en inglés raro; "Jélpi" suena como debe.
+  const texto = TEXTOS_CLIPS[nombre].replaceAll('Helpy', 'Jélpi');
   const r = await fetch(URL_VOZ, {
     method: 'POST',
     // Sin clave en el entorno no se manda la cabecera (en la sesión de Claude la pone el proxy).

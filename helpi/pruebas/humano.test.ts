@@ -1,4 +1,4 @@
-// Pruebas del ritmo humano: cuánto "escribe" Helpi y cómo agrupa los mensajes.
+// Pruebas del ritmo humano: cuánto "escribe" Helpy y cómo agrupa los mensajes.
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { msEscribiendo, Cola } from '../src/humano.ts';
@@ -50,7 +50,7 @@ test('mensajes que llegan durante un turno van al siguiente turno', async (t) =>
   await vaciar();
   assert.deepEqual(lotes, [['a']]);      // empezó el primer turno
 
-  cola.encolar('c', m('b'));             // llegan mientras Helpi está respondiendo
+  cola.encolar('c', m('b'));             // llegan mientras Helpy está respondiendo
   cola.encolar('c', m('c'));
   t.mock.timers.tick(6000);              // ya pasaron 6 s, pero el turno sigue
   await vaciar();

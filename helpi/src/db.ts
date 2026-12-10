@@ -1,11 +1,11 @@
-// La memoria de Helpi: una base de datos PostgreSQL propia ("helpi-db" en
+// La memoria de Helpy: una base de datos PostgreSQL propia ("helpi-db" en
 // EasyPanel). Se puede mirar desde pgAdmin. Tablas:
 //
 //   contactos  una fila por chat: nombre, negocio, necesidad, notas y el estado
-//              de Helpi en ese chat (inactivo / activo / pausado).
+//              de Helpy en ese chat (inactivo / activo / pausado).
 //   mensajes   el historial de cada chat: quién dijo qué y cuándo.
 //   llamadas   las llamadas agendadas, con marcas de los recordatorios enviados.
-//   enviados   los ids de WhatsApp de lo que mandó Helpi, para no confundir sus
+//   enviados   los ids de WhatsApp de lo que mandó Helpy, para no confundir sus
 //              propios mensajes con los que escribe Abiezer desde el celular.
 //   gastos     lo que se gastó en Claude cada día (para el tope diario).
 //
@@ -27,7 +27,7 @@ const TABLAS = [
     necesidad       text,
     notas           text,
     estado          text NOT NULL DEFAULT 'inactivo' CHECK (estado IN ('inactivo', 'activo', 'pausado')),
-    silencio_hasta  timestamptz,                -- Abiezer escribió: Helpi calla hasta esta hora
+    silencio_hasta  timestamptz,                -- Abiezer escribió: Helpy calla hasta esta hora
     creado          timestamptz NOT NULL DEFAULT now(),
     actualizado     timestamptz NOT NULL DEFAULT now()
   )`,
@@ -128,7 +128,7 @@ export function crearDb(q: Consulta) {
     },
 
     /**
-     * ¿Helpi está atendiendo este chat? Acepta el chat ("…@s.whatsapp.net",
+     * ¿Helpy está atendiendo este chat? Acepta el chat ("…@s.whatsapp.net",
      * "…@lid") o solo el número ("573001112233"), que es lo que tiene el bot personal.
      */
     async estaActivo(chatONumero: string): Promise<boolean> {
@@ -152,8 +152,8 @@ export function crearDb(q: Consulta) {
 
     /**
      * Los últimos `n` mensajes del chat, del más viejo al más nuevo, en el orden
-     * en que Helpi los guardó (no por la hora de WhatsApp): un mensaje que el
-     * cliente mandó mientras Helpi escribía va después de la respuesta de Helpi,
+     * en que Helpy los guardó (no por la hora de WhatsApp): un mensaje que el
+     * cliente mandó mientras Helpy escribía va después de la respuesta de Helpy,
      * porque es lo que todavía falta contestar.
      */
     async historial(jid: string, n = 40): Promise<Mensaje[]> {

@@ -1,7 +1,7 @@
 {
   "name": "helpi",
   "private": true,
-  "description": "Helpi: la asistente de WhatsApp de AXG25 que agenda llamadas con Abiezer.",
+  "description": "Helpy: la asistente de WhatsApp de AXG25 que agenda llamadas con Abiezer.",
   "type": "module",
   "engines": {
     "node": ">=22.18"

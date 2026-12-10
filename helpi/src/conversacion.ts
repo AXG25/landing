@@ -1,13 +1,13 @@
-// El corazón de Helpi: qué hacer con cada mensaje que llega.
+// El corazón de Helpy: qué hacer con cada mensaje que llega.
 //
-//   alRecibir(e)  decide quién escribió (el cliente, Abiezer o el eco de Helpi)
+//   alRecibir(e)  decide quién escribió (el cliente, Abiezer o el eco de Helpy)
 //                 y qué pasa con el chat (ver estado.ts). Si toca responder,
 //                 pone el mensaje en la cola (espera a que el cliente termine).
 //   turno(…)      una respuesta completa: marca leído, transcribe audios,
 //                 piensa con Claude, revisa la respuesta (guardia) y la envía
 //                 en burbujas con «escribiendo…».
 //
-// Privacidad: si alguien escribe sin 📲 y Helpi no lo conoce, no se guarda
+// Privacidad: si alguien escribe sin 📲 y Helpy no lo conoce, no se guarda
 // nada. Lo mismo con los chats personales de Abiezer.
 
 import { EMOJI, TOPES } from './config.ts';
@@ -38,7 +38,7 @@ export function crearConversacion(d: Deps) {
   /** Guarda en el historial lo que dijo el cliente. */
   const guardar = (jid: string, e: Entrante, texto: string, audio: boolean) =>
     d.db.guardarMensaje(jid, { quien: 'cliente', texto: texto.slice(0, TOPES.largoMax), audio, fecha: e.fecha, waId: e.id });
-  /** Lo guarda tal cual llegó (sin transcribir), cuando Helpi no va a responder. */
+  /** Lo guarda tal cual llegó (sin transcribir), cuando Helpy no va a responder. */
   const guardarCrudo = (jid: string, e: Entrante) =>
     guardar(jid, e, e.texto || (e.tipo === 'audio' ? '(nota de voz)' : '(foto, sticker o archivo)'), e.tipo === 'audio');
 
@@ -60,7 +60,7 @@ export function crearConversacion(d: Deps) {
 
   async function alEscribirCliente(e: Entrante) {
     const ahora = d.ahora();
-    // Alguien que Helpi no conoce y no trae 📲: no es asunto de Helpi.
+    // Alguien que Helpy no conoce y no trae 📲: no es asunto de Helpy.
     if (!(await d.db.contactoDe(e.jid)) && !e.texto.includes(EMOJI.arranca)) return;
     const c = await d.db.contacto(e.jid, e.destino);
     const dec = decidir(c, { quien: 'cliente', texto: e.texto }, ahora);
@@ -73,7 +73,7 @@ export function crearConversacion(d: Deps) {
       if (largo || enLaHora >= TOPES.mensajesHora) {
         await d.db.guardarContacto(e.jid, { estado: 'pausado', silencioHasta: null });
         await guardarCrudo(e.jid, e);
-        await avisar(d, `⚠️ Pausé a Helpi en el chat de ${quien(c)}: ${largo ? 'mandó un mensaje larguísimo' : 'mandó demasiados mensajes en una hora'}. Revísalo: ${enlace(c)} — si todo está bien, manda 📲 ahí.`);
+        await avisar(d, `⚠️ Pausé a Helpy en el chat de ${quien(c)}: ${largo ? 'mandó un mensaje larguísimo' : 'mandó demasiados mensajes en una hora'}. Revísalo: ${enlace(c)} — si todo está bien, manda 📲 ahí.`);
         return;
       }
     }
@@ -86,7 +86,7 @@ export function crearConversacion(d: Deps) {
   async function alEscribirAbiezer(e: Entrante) {
     const anterior = await d.db.contactoDe(e.jid);
     const conEmoji = e.texto.includes(EMOJI.para) || e.texto.includes(EMOJI.arranca);
-    // Un chat personal de Abiezer (Helpi nunca estuvo ahí): no se toca ni se guarda.
+    // Un chat personal de Abiezer (Helpy nunca estuvo ahí): no se toca ni se guarda.
     if (!anterior && !conEmoji) return;
     const c = anterior ?? (await d.db.contacto(e.jid, e.destino));
     const dec = decidir(c, { quien: 'abiezer', texto: e.texto }, d.ahora());
@@ -158,7 +158,7 @@ export function crearConversacion(d: Deps) {
       if ((await d.db.sumarGasto(hoy(), 0)) >= TOPES.gastoDiarioUsd) {
         if (diaAvisoGasto !== hoy()) {
           diaAvisoGasto = hoy();
-          await avisar(d, `💸 Se acabó el presupuesto de hoy para Claude (USD ${TOPES.gastoDiarioUsd}). Helpi no responde en ningún chat hasta mañana: revisa los chats nuevos.`);
+          await avisar(d, `💸 Se acabó el presupuesto de hoy para Claude (USD ${TOPES.gastoDiarioUsd}). Helpy no responde en ningún chat hasta mañana: revisa los chats nuevos.`);
         }
         return;
       }
@@ -196,7 +196,7 @@ export function crearConversacion(d: Deps) {
       console.error(`Error en el turno de ${jid}:`, error);
       await d.db.guardarContacto(jid, { estado: 'pausado', silencioHasta: null }).catch(() => {});
       await enviarTexto(d, chat, ERROR_AL_CLIENTE).catch(() => {});
-      await avisar(d, `Algo falló en el chat de ${quien(c)} y pausé a Helpi ahí. Escríbele tú; si quieres que Helpi siga, manda 📲 en ese chat. ${enlace(c)}\nDetalle: ${String(error).slice(0, 200)}`);
+      await avisar(d, `Algo falló en el chat de ${quien(c)} y pausé a Helpy ahí. Escríbele tú; si quieres que Helpy siga, manda 📲 en ese chat. ${enlace(c)}\nDetalle: ${String(error).slice(0, 200)}`);
     } finally {
       if (usd > 0) await d.db.sumarGasto(hoy(), usd).catch((err) => console.error('No se pudo anotar el gasto:', err));
     }

@@ -23,7 +23,7 @@ test('recordatorio del día antes a las 9:00', () => {
 test('recordatorio de 1 hora antes, sin repetir el del día', () => {
   assert.deepEqual(accionesPendientes(llamada({ recordadoDia: true }), h('2026-12-10T13:59:00')), []);
   assert.deepEqual(accionesPendientes(llamada({ recordadoDia: true }), h('2026-12-10T14:00:00')), ['recordar_hora']);
-  // Si el del día no salió (Helpi estaba apagado), ya no tiene sentido mandarlo.
+  // Si el del día no salió (Helpy estaba apagado), ya no tiene sentido mandarlo.
   assert.deepEqual(accionesPendientes(llamada(), h('2026-12-10T14:00:00')), ['recordar_hora']);
 });
 

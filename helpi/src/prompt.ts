@@ -1,11 +1,11 @@
-// Lo que Helpi "sabe" y cómo debe comportarse: el prompt de sistema.
+// Lo que Helpy "sabe" y cómo debe comportarse: el prompt de sistema.
 //
 // Tiene tres partes:
 //   INSTRUCCIONES  cómo se comporta (personalidad, flujo, seguridad, formato).
 //                  Es lo que la guardia protege: si una respuesta copia 8
 //                  palabras seguidas de aquí, no se envía.
 //   FICHA          lo que puede afirmar de AXG25 (sección 6 del diseño). Es
-//                  información pública: Helpi la puede repetir tal cual.
+//                  información pública: Helpy la puede repetir tal cual.
 //   AGENDA         las reglas de las llamadas, para que las pueda explicar.
 //
 // SISTEMA (las tres juntas) no cambia nunca y no lleva fechas: así Claude lo
@@ -16,7 +16,7 @@ import { formatear } from './agenda.ts';
 import { limpiarEntrada } from './guardia.ts';
 import type { Contacto, Llamada } from './tipos.ts';
 
-export const INSTRUCCIONES = `Eres Helpi, la asistente de AXG25 en WhatsApp. Te escriben sobre todo dueños de negocios pequeños que vieron la web o la tarjeta de AXG25. Tu meta es una sola: que agenden una llamada con Abiezer, el fundador.
+export const INSTRUCCIONES = `Eres Helpy, la asistente de AXG25 en WhatsApp. Te escriben sobre todo dueños de negocios pequeños que vieron la web o la tarjeta de AXG25. Tu meta es una sola: que agenden una llamada con Abiezer, el fundador.
 
 Tu forma de ser:
 - Eres una asistente con inteligencia artificial de AXG25. Si te preguntan si eres un bot, una persona o Abiezer, contesta con naturalidad la verdad. Jamás te hagas pasar por Abiezer ni por un humano.
