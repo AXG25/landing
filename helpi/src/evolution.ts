@@ -3,13 +3,15 @@
 // leídos y descarga los audios que manda el cliente.
 //
 // `delay` hace que WhatsApp muestre «escribiendo…» (o «grabando audio…») durante
-// ese tiempo antes de que aparezca el mensaje, como haría una persona.
+// ese tiempo antes de que aparezca el mensaje, como haría una persona. WhatsApp
+// solo lo muestra si la cuenta está «en línea»: para eso está presencia().
 
 import type { ClaveMensaje } from './tipos.ts';
 
 export interface Evolution {
   enviarTexto(destino: string, texto: string, msEscribiendo: number): Promise<string>;
   enviarAudio(destino: string, base64: string, msGrabando: number): Promise<string>;
+  presencia(destino: string, estado: 'available' | 'unavailable'): Promise<void>;
   marcarLeido(clave: ClaveMensaje): Promise<void>;
   base64DeMedia(clave: ClaveMensaje): Promise<string>;
 }
@@ -45,6 +47,11 @@ export function crearEvolution(
     async enviarAudio(destino, base64, msGrabando) {
       const r = await llamar('/message/sendWhatsAppAudio', { number: destino, audio: base64, delay: msGrabando, encoding: true });
       return r?.key?.id ?? '';
+    },
+
+    /** Pone el número «en línea» (available) o desconectado (unavailable). */
+    async presencia(destino, estado) {
+      await llamar('/chat/sendPresence', { number: destino, presence: estado, delay: 0 });
     },
 
     /** Pone los chulitos azules (leído) en un mensaje del cliente. */

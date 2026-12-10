@@ -53,6 +53,7 @@ interface Opciones {
 function montar(o: Opciones = {}) {
   const textos: { destino: string; texto: string; delay: number }[] = [];
   const audios: string[] = [];
+  const orden: string[] = []; // lo que ve la persona, en orden: presencia, textos y audios
   const grupo: string[] = [];
   const llamadasClaude: any[] = [];
   const creados: any[] = [];
@@ -64,12 +65,14 @@ function montar(o: Opciones = {}) {
     async enviarTexto(destino: string, texto: string, delay: number) {
       if (destino === 'g@g.us') { grupo.push(texto); return `G${++n}`; }
       textos.push({ destino, texto, delay });
+      orden.push('texto');
       if (o.alEnviar) await o.alEnviar(conv);
       // Evolution avisa el mensaje propio ("fromMe") antes de contestar con su id.
       if (o.eco) await conv.alRecibir(evento(destino, true, texto));
       return `H${++n}`;
     },
-    async enviarAudio(destino: string) { audios.push(destino); return `A${++n}`; },
+    async enviarAudio(destino: string, _base64: string, delay: number) { audios.push(destino); orden.push(`audio ${delay}`); return `A${++n}`; },
+    async presencia(_destino: string, estado: string) { orden.push(estado); },
     async marcarLeido() {},
     async base64DeMedia() { return 'T2dnUw=='; },
   };
@@ -99,14 +102,15 @@ function montar(o: Opciones = {}) {
       },
     },
   };
-  const clips = Object.fromEntries(NOMBRES_CLIPS.map((c) => [c, { texto: `clip ${c}`, base64: 'QUJD' }])) as Deps['clips'];
+  // 4.000 bytes de mp3 a 32 kbps: un segundo de audio.
+  const clips = Object.fromEntries(NOMBRES_CLIPS.map((c) => [c, { texto: `clip ${c}`, base64: Buffer.alloc(4000).toString('base64') }])) as Deps['clips'];
   const d: Deps = {
     db, evo, cal, claude: claude as any, clips,
     transcribir: async () => 'quiero agendar el viernes',
     grupoAvisos: 'g@g.us', ahora: o.reloj ?? (() => o.ahora ?? AHORA), recientes: new Map(), esperaMs: 0, azar: () => 0.5,
   };
   conv = crearConversacion(d);
-  return { d, conv, textos, audios, grupo, llamadasClaude, creados };
+  return { d, conv, textos, audios, orden, grupo, llamadasClaude, creados };
 }
 
 /** Espera hasta que `cond` se cumpla (máximo 2 s). */
@@ -323,6 +327,14 @@ test('enviar_nota_de_voz manda el clip después del texto', async () => {
 });
 
 // ── Defensas ────────────────────────────────────────────────────────────────
+
+test('mientras responde sale «en línea», y «grabando audio…» dura lo que dura el audio', async () => {
+  // Sin «en línea», WhatsApp no muestra «escribiendo…» ni «grabando audio…» (la instancia tiene alwaysOnline apagado).
+  const m = montar({ guion: [usa('enviar_nota_de_voz', { clip: 'saludo' }), responde('¡Hola! Cuéntame de tu negocio.')] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'hola')]);
+  assert.deepEqual(m.orden, ['available', 'texto', 'audio 1000', 'unavailable']);
+});
 
 test('salida con código se reintenta y luego frase segura', async () => {
   const m = montar({ guion: [responde('Claro:\n```js\nalert(1)\n```'), responde('function x() {}')] });

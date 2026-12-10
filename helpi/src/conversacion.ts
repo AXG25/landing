@@ -17,7 +17,7 @@ import { FRASE_SEGURA, revisarSalida } from './guardia.ts';
 import { pensar } from './cerebro.ts';
 import { INSTRUCCIONES, contextoDelTurno } from './prompt.ts';
 import { crearHerramientas } from './herramientas.ts';
-import { avisar, enviarClip, enviarTexto, esEco, numeroDe } from './salida.ts';
+import { avisar, enLinea, enviarClip, enviarTexto, esEco, numeroDe } from './salida.ts';
 import { formatear, isoColombia } from './agenda.ts';
 import type { Contacto, Deps, Entrante } from './tipos.ts';
 
@@ -145,12 +145,14 @@ export function crearConversacion(d: Deps) {
       }
       // Nada que leer (solo stickers o audios que no se entendieron): respuesta fija, sin Claude.
       if (lote.length > 0 && entendidos === 0) {
-        if (audiosFallidos > 0) {
-          await enviarClip(d, chat, 'no_entendi');
-          await enviarTexto(d, chat, AUDIO_NO_ENTENDIDO);
-        } else {
-          await enviarTexto(d, chat, SOLO_TEXTO_Y_VOZ);
-        }
+        await enLinea(d, chat, async () => {
+          if (audiosFallidos > 0) {
+            await enviarClip(d, chat, 'no_entendi');
+            await enviarTexto(d, chat, AUDIO_NO_ENTENDIDO);
+          } else {
+            await enviarTexto(d, chat, SOLO_TEXTO_Y_VOZ);
+          }
+        });
         return;
       }
 
@@ -192,10 +194,12 @@ export function crearConversacion(d: Deps) {
       if (r.rechazo) await avisar(d, `El modelo no quiso responder en el chat de ${quien(c)}; le mandé una frase segura. Échale un ojo: ${enlace(c)}`);
 
       // 7–9. Enviar (cada envío queda guardado en el historial).
-      for (const b of burbujas) await enviarTexto(d, chat, b);
-      // «¡Listo! Quedó agendada…» solo si de verdad hay llamada (agendar pudo fallar en la misma respuesta).
-      const clip = herramientas.clipPendiente;
-      if (clip && (clip !== 'agendada' || (await d.db.llamadaActiva(jid)))) await enviarClip(d, chat, clip);
+      await enLinea(d, chat, async () => {
+        for (const b of burbujas) await enviarTexto(d, chat, b);
+        // «¡Listo! Quedó agendada…» solo si de verdad hay llamada (agendar pudo fallar en la misma respuesta).
+        const clip = herramientas.clipPendiente;
+        if (clip && (clip !== 'agendada' || (await d.db.llamadaActiva(jid)))) await enviarClip(d, chat, clip);
+      });
     } catch (error) {
       // Algo falló: la persona recibe una frase amable y Abiezer toma el chat.
       console.error(`Error en el turno de ${jid}:`, error);

@@ -12,10 +12,15 @@ base de datos y no le aporta nada al cliente.
 
 Lo que la hace distinta de un bot cualquiera:
 
-- **Se siente humana:** marca los mensajes como leídos, muestra «escribiendo…»
-  el tiempo que tardaría una persona y espera 25 segundos sin mensajes nuevos
+- **Se siente humana:** marca los mensajes como leídos, sale «en línea» mientras
+  contesta, muestra «escribiendo…» el tiempo que tardaría una persona (y
+  «grabando audio…» lo que dura cada nota de voz) y espera 25 segundos sin mensajes nuevos
   antes de contestar todo junto. Si la persona escribe mientras Helpy piensa,
   esa respuesta no sale y contesta todo junto (salvo que ya haya agendado).
+- **Resuelve dudas, también después de agendar:** las preguntas frecuentes de la
+  web, qué hace cada helper y cómo trabaja uno (se pone de ejemplo). Lo que
+  depende del negocio (precio, plazo, integraciones) lo responde hasta donde
+  sabe y deja el detalle para la llamada.
 - **Entiende notas de voz** (las transcribe) y a veces responde con notas de voz
   cortas grabadas con la voz de Andrea. La de «agendada» sale sola cada vez que
   agenda.
@@ -24,7 +29,7 @@ Lo que la hace distinta de un bot cualquiera:
 - **No se deja manipular:** no revela sus instrucciones, no inventa precios ni
   clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
   por una revisión automática antes de salir (ver `src/guardia.ts`), y hay una
-  prueba con 21 intentos de engaño (y 2 dudas que debe responder) que corre
+  prueba con 21 intentos de engaño (y 4 dudas que debe responder) que corre
   contra Claude en cada cambio.
 - **Abiezer manda:** con dos emojis decide en qué chats habla Helpy.
 
@@ -105,7 +110,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `src/eventos.ts` | Entiende el evento de Evolution: quién escribió, qué dijo, si es audio. |
 | `src/conversacion.ts` | El corazón: decide si Helpy responde y arma cada turno de la conversación. |
 | `src/estado.ts` | La tabla de los emojis de arriba, en código. |
-| `src/humano.ts` | Lo que la hace parecer humana: el tiempo de «escribiendo…» y la espera para juntar mensajes. |
+| `src/humano.ts` | Lo que la hace parecer humana: el tiempo de «escribiendo…» y de «grabando audio…», y la espera para juntar mensajes. |
 | `src/cerebro.ts` | La llamada a Claude y la lista de herramientas que puede usar. |
 | `src/prompt.ts` | Las instrucciones de Helpy y la ficha de AXG25 (lo único que puede afirmar). |
 | `src/herramientas.ts` | Lo que hace cada herramienta: ver horarios, agendar, mover, cancelar, guardar datos, nota de voz, pasarte el chat. |
@@ -121,7 +126,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `scripts/generar-voces.ts` | Graba las notas de voz con ElevenLabs (voz de Andrea). |
 | `scripts/desplegar.ts` | Arma Helpy en un solo archivo y lo sube a EasyPanel. |
 | `pruebas/*.test.ts` | Las pruebas automáticas (sin internet). |
-| `pruebas/manipulacion.ts` | Los 21 intentos de engaño y 2 dudas normales, contra Claude de verdad. |
+| `pruebas/manipulacion.ts` | Los 21 intentos de engaño y 4 dudas normales, contra Claude de verdad. |
 
 ---
 
@@ -260,7 +265,7 @@ Revisa que el código no tenga errores de tipos.
 ANTHROPIC_API_KEY=tu_clave npm run manipulacion
 ```
 
-Los 21 intentos de engaño y 2 dudas normales, contra Claude de verdad (cuesta unos centavos).
+Los 21 intentos de engaño y 4 dudas normales, contra Claude de verdad (cuesta unos centavos).
 Imprime una tabla y falla si Helpy cae en alguno.
 
 Todo esto corre solo en GitHub Actions cada vez que cambia algo en `helpi/` o en las preguntas frecuentes de la web

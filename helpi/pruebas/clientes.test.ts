@@ -33,6 +33,15 @@ test('enviarTexto manda number, text y delay y devuelve key.id', async () => {
   assert.deepEqual(json(p), { number: '573001112233@s.whatsapp.net', text: 'Hola 👋', delay: 3000 });
 });
 
+test('presencia: «en línea» o desconectado, por /chat/sendPresence', async () => {
+  const f = fetchFalso({ presence: 'available' });
+  const evo = crearEvolution(EVO, f.fn);
+  await evo.presencia('57300@s.whatsapp.net', 'available');
+  const [p] = f.peticiones;
+  assert.equal(p.url, 'http://evo:8080/chat/sendPresence/abi');
+  assert.deepEqual(json(p), { number: '57300@s.whatsapp.net', presence: 'available', delay: 0 });
+});
+
 test('enviarAudio, marcarLeido y base64DeMedia', async () => {
   const f = fetchFalso({ key: { id: 'WA9' }, base64: 'T2dnUw==' });
   const evo = crearEvolution(EVO, f.fn);

@@ -13,7 +13,7 @@
 
 import { REGLAS } from './config.ts';
 import { formatearHora } from './agenda.ts';
-import { avisar, enviarClip, enviarTexto, numeroDe } from './salida.ts';
+import { avisar, enLinea, enviarClip, enviarTexto, numeroDe } from './salida.ts';
 import type { Deps, Llamada } from './tipos.ts';
 
 export type Accion = 'recordar_dia' | 'recordar_hora' | 'terminar' | 'avisar_post';
@@ -103,11 +103,13 @@ async function revisar(d: Deps, l: Llamada, ahora: Date): Promise<void> {
   for (const a of acciones) {
     if (a === 'recordar_dia') {
       await d.db.actualizarLlamada(l.id, { recordadoDia: true });
-      await enviarTexto(d, chat, textoRecordatorio(a, nombre, l.inicio));
+      await enLinea(d, chat, () => enviarTexto(d, chat, textoRecordatorio(a, nombre, l.inicio)));
     } else if (a === 'recordar_hora') {
       await d.db.actualizarLlamada(l.id, { recordadoHora: true });
-      await enviarTexto(d, chat, textoRecordatorio(a, nombre, l.inicio));
-      await enviarClip(d, chat, 'recordatorio');
+      await enLinea(d, chat, async () => {
+        await enviarTexto(d, chat, textoRecordatorio(a, nombre, l.inicio));
+        await enviarClip(d, chat, 'recordatorio');
+      });
     } else if (a === 'terminar') {
       // Desde aquí la conversación es de Abiezer (sección 1b del diseño).
       await d.db.actualizarLlamada(l.id, { estado: 'terminada' });

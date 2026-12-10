@@ -8,7 +8,7 @@
 // `enviados`.
 
 import { EMOJI } from './config.ts';
-import { msEscribiendo } from './humano.ts';
+import { msEscribiendo, msGrabando } from './humano.ts';
 import type { NombreClip } from './clips.ts';
 import type { Deps, Entrante } from './tipos.ts';
 
@@ -55,9 +55,24 @@ export async function enviarTexto(d: Deps, chat: Chat, texto: string): Promise<v
 export async function enviarClip(d: Deps, chat: Chat, nombre: NombreClip): Promise<void> {
   const clip = d.clips[nombre];
   anotar(d, chat, { texto: '', audio: true });
-  const id = await d.evo.enviarAudio(chat.destino, clip.base64, msEscribiendo(clip.texto, d.azar));
+  const id = await d.evo.enviarAudio(chat.destino, clip.base64, msGrabando(clip.base64));
   if (id) await d.db.marcarEnviado(id);
   await d.db.guardarMensaje(chat.jid, { quien: 'helpi', texto: clip.texto, audio: true, fecha: d.ahora(), waId: id || undefined });
+}
+
+/**
+ * Envía con Helpy «en línea» y la desconecta al terminar, como una persona que
+ * abre WhatsApp, contesta y lo cierra. Sin esto WhatsApp no muestra «escribiendo…»
+ * ni «grabando audio…» (la instancia de Evolution tiene alwaysOnline apagado).
+ * Si la presencia falla, el mensaje igual sale.
+ */
+export async function enLinea(d: Deps, chat: Chat, enviar: () => Promise<void>): Promise<void> {
+  await d.evo.presencia(chat.destino, 'available').catch((error) => console.error('No pude ponerme en línea:', error));
+  try {
+    await enviar();
+  } finally {
+    await d.evo.presencia(chat.destino, 'unavailable').catch(() => {});
+  }
 }
 
 /**

@@ -17,6 +17,15 @@ const MAX_MS = 12_000;
 const VARIACION = 0.15; // ±15 %, para que no siempre tarde lo mismo
 
 /**
+ * Cuántos milisegundos mostrar «grabando audio…» antes de una nota de voz: lo
+ * que dura el audio. Los mp3 se graban a 32 kbps (mp3_22050_32 en
+ * scripts/generar-voces.ts), o sea 4 bytes por milisegundo.
+ */
+export function msGrabando(base64: string): number {
+  return Math.round(Buffer.byteLength(base64, 'base64') / 4);
+}
+
+/**
  * Cuántos milisegundos mostrar «escribiendo…» antes de enviar `texto`:
  * unas 5 letras por segundo, entre 2 y 12 segundos, con un poco de azar.
  * `azar` se puede cambiar en las pruebas para que el resultado sea fijo.

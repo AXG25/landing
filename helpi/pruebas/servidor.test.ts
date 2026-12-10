@@ -83,6 +83,7 @@ function montar(evento: { inicio: Date } | null | 'igual') {
     evo: {
       async enviarTexto(destino, texto) { (destino === 'g@g.us' ? grupo : textos).push(texto); return `H${++n}`; },
       async enviarAudio(destino) { audios.push(destino); return `A${++n}`; },
+      async presencia() {},
       async marcarLeido() {},
       async base64DeMedia() { return ''; },
     },

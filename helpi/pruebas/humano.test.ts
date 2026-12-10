@@ -1,12 +1,21 @@
 // Pruebas del ritmo humano: cuánto "escribe" Helpy y cómo agrupa los mensajes.
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { msEscribiendo, Cola } from '../src/humano.ts';
+import { readFileSync } from 'node:fs';
+import { msEscribiendo, msGrabando, Cola } from '../src/humano.ts';
 import type { Entrante } from '../src/tipos.ts';
 
 const vaciar = () => new Promise((r) => setImmediate(r)); // deja correr las promesas pendientes
 const m = (id: string) => ({ id, jid: 'c@s.whatsapp.net', texto: id }) as Entrante;
 const ids = (lote: Entrante[]) => lote.map((e) => e.id);
+
+test('msGrabando: «grabando audio…» dura lo que dura la nota de voz', () => {
+  // Los mp3 son de 32 kbps: 32 000 bytes son 8 segundos de audio.
+  assert.equal(msGrabando(Buffer.alloc(32_000).toString('base64')), 8000);
+  // El saludo de verdad dura 7,7 s (medido con ffprobe).
+  const saludo = msGrabando(readFileSync(new URL('../voz/saludo.mp3', import.meta.url)).toString('base64'));
+  assert.ok(saludo > 7500 && saludo < 8000, `el saludo dio ${saludo} ms`);
+});
 
 test('msEscribiendo: mínimo 2 s, máximo 12 s, ±15 % al azar', () => {
   assert.equal(msEscribiendo('hola', () => 0.5), 2000);
