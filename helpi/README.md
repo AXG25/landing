@@ -38,7 +38,7 @@ al día; si se pasa, Helpy deja de responder ese día y avisa.
  Evolution API  (instancia «abi», conectada al número de AXG25)
         │  webhook: cada mensaje
         ▼
- bot  (el bot personal de Abiezer: mensajes programados, modo ausente)
+ bot  (el bot personal de Abiezer: mensajes programados, alertas)
         │  FORWARD_URL: le pasa una copia de cada evento a…
         ▼
  helpi  (n8n ya no recibe nada)
@@ -50,9 +50,8 @@ al día; si se pasa, Helpy deja de responder ese día y avisa.
    └── Evolution API (manda los mensajes y las notas de voz)
 ```
 
-El bot sigue igual que siempre. Antes de su respuesta de «modo ausente», le
-pregunta a Helpy si ese chat lo está atendiendo ella (`/chat-activo`), para no
-contestar los dos.
+El bot ya no tiene «modo ausente» (se le quitó el 2026-12-10): a quien escribe
+solo le contesta Helpy, así nadie recibe dos respuestas.
 
 ---
 
@@ -98,7 +97,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 |---|---|
 | `src/main.ts` | Arranca todo: lee la configuración, conecta la base de datos y prende el servidor y los recordatorios. |
 | `src/config.ts` | Las reglas fijas (horarios, topes, emojis) y las variables de entorno. |
-| `src/servidor.ts` | Recibe los eventos que le pasa el bot y responde `/salud` y `/chat-activo`. |
+| `src/servidor.ts` | Recibe los eventos que le pasa el bot y responde `/salud`. |
 | `src/eventos.ts` | Entiende el evento de Evolution: quién escribió, qué dijo, si es audio. |
 | `src/conversacion.ts` | El corazón: decide si Helpy responde y arma cada turno de la conversación. |
 | `src/estado.ts` | La tabla de los emojis de arriba, en código. |

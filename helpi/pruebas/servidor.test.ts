@@ -20,7 +20,6 @@ let servidor: http.Server;
 before(async () => {
   servidor = crearServidor({
     alEvento: (c) => eventos.push(c),
-    chatActivo: async (jid) => jid === '573001112233',
     limiteBytes: 1000,
   });
   await new Promise<void>((r) => servidor.listen(0, r));
@@ -58,11 +57,6 @@ test('cuerpo demasiado grande: 413', async () => {
 test('GET /salud', async () => {
   const r = await fetch(`${base}/salud`);
   assert.equal(await r.text(), 'ok');
-});
-
-test('GET /chat-activo', async () => {
-  assert.deepEqual(await (await fetch(`${base}/chat-activo?jid=573001112233`)).json(), { activo: true });
-  assert.deepEqual(await (await fetch(`${base}/chat-activo?jid=573009999999`)).json(), { activo: false });
 });
 
 test('ruta desconocida 404', async () => {
@@ -167,14 +161,4 @@ test('al terminar la llamada se pausa el chat y 10 min después se avisa a Abiez
   assert.equal(deMarta().length, 1);
   assert.match(deMarta()[0], /^🤖 ¿Hablaste con Marta\? Si no se conectó, entra a su chat y manda 📲: Helpy le ofrece otro horario\. https:\/\/wa\.me\/57300\d+$/);
   assert.equal((await db.ultimaLlamada(jid))?.avisoPost, true);
-});
-
-test('db.estaActivo encuentra el chat por jid o por número', async () => {
-  const { jid } = await llamadaDe('Pedro', h('2026-12-14T15:00:00'));
-  const numero = jid.split('@')[0];
-  assert.equal(await db.estaActivo(jid), true);
-  assert.equal(await db.estaActivo(numero), true);
-  await db.guardarContacto(jid, { estado: 'pausado' });
-  assert.equal(await db.estaActivo(numero), false);
-  assert.equal(await db.estaActivo('573000000000'), false);
 });

@@ -3,9 +3,6 @@
 //   POST /evolution     Aquí llegan los avisos de WhatsApp. El bot personal de
 //                       Abiezer se los reenvía a Helpy. (n8n ya no recibe nada.)
 //   GET  /salud         Responde "ok" si Helpy está vivo.
-//   GET  /chat-activo   ¿Helpy está atendiendo este chat? Lo pregunta el bot
-//                       personal antes de su respuesta de "modo ausente", para
-//                       que nadie reciba dos respuestas.
 
 import http from 'node:http';
 
@@ -13,7 +10,6 @@ const LIMITE = 25 * 1024 * 1024; // 25 MB: los audios llegan dentro del aviso, e
 
 export function crearServidor(h: {
   alEvento(cuerpo: unknown): void;
-  chatActivo(jid: string): Promise<boolean>;
   limiteBytes?: number;
 }): http.Server {
   const limite = h.limiteBytes ?? LIMITE;
@@ -48,11 +44,6 @@ export function crearServidor(h: {
       }
 
       if (req.method === 'GET' && url.pathname === '/salud') return responder(200, 'ok');
-
-      if (req.method === 'GET' && url.pathname === '/chat-activo') {
-        const activo = await h.chatActivo(url.searchParams.get('jid') ?? '');
-        return responder(200, JSON.stringify({ activo }), 'application/json');
-      }
 
       responder(404, 'no existe');
     } catch (error) {
