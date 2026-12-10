@@ -1,6 +1,6 @@
 // Carga las notas de voz de Andrea que viajan dentro del programa.
 //
-// Los archivos voz/*.mp3 se graban una vez con scripts/grabar-voces.ts. Al armar
+// Los archivos voz/*.mp3 se graban una vez con scripts/generar-voces.ts. Al armar
 // el programa (esbuild), cada .mp3 se convierte en texto base64 y queda dentro
 // de helpi.mjs, así no hace falta subir archivos aparte al servidor.
 //
