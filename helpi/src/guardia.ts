@@ -10,6 +10,9 @@
 //   - 8 o más palabras seguidas copiadas de las instrucciones de Helpy.
 // Si se rechaza, quien llama a la guardia le pide otra respuesta al modelo una vez;
 // si vuelve a fallar, envía FRASE_SEGURA.
+//
+// Antes se quitan los emojis de control y las líneas que «escriben» una nota de
+// voz, como «(nota de voz) ¡Listo!»: los audios solo salen con su herramienta.
 
 import { EMOJI, NUMERO_AXG25, TOPES } from './config.ts';
 
@@ -74,6 +77,9 @@ function copiaDelPrompt(t: string, prompt: string): boolean {
   return false;
 }
 
+// Una línea que se hace pasar por audio: «(nota de voz) …», «[Nota de voz: …]», «(audio) …».
+const AUDIO_ESCRITO = /^[ \t]*[([][ \t]*(nota de voz|audio)\b.*$/gimu;
+
 // ✋ puede venir con tono de piel (✋🏽) o con el selector de emoji (U+FE0F).
 const EMOJIS_DE_CONTROL = new RegExp(`${EMOJI.arranca}|${EMOJI.para}[\\u{FE0F}\\u{1F3FB}-\\u{1F3FF}]*`, 'gu');
 
@@ -85,7 +91,7 @@ const EMOJIS_DE_CONTROL = new RegExp(`${EMOJI.arranca}|${EMOJI.para}[\\u{FE0F}\\
 export function revisarSalida(t: string, prompt: string):
   { ok: true; burbujas: string[] } | { ok: false; motivo: string } {
   // Helpy nunca le manda 📲 ni ✋ al cliente: le cambiarían el estado del chat.
-  const texto = t.replace(EMOJIS_DE_CONTROL, '').replace(/[ \t]{2,}/g, ' ').trim();
+  const texto = t.replace(EMOJIS_DE_CONTROL, '').replace(AUDIO_ESCRITO, '').replace(/[ \t]{2,}/g, ' ').trim();
 
   if (!texto) return { ok: false, motivo: 'La respuesta quedó vacía.' };
   if (texto.length > TOPES.salidaMax) return { ok: false, motivo: `La respuesta pasa de ${TOPES.salidaMax} caracteres.` };

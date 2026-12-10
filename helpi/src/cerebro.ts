@@ -53,14 +53,17 @@ export const HERRAMIENTAS: Tool[] = [
 /**
  * Convierte el historial guardado en los mensajes que entiende Claude.
  * Los mensajes seguidos del mismo lado se juntan en uno solo.
+ * Las notas de voz de Helpy no se muestran: siempre van junto a un texto que
+ * dice lo mismo, y si Claude las viera escritas, las imitaría en texto.
  */
 function armarMensajes(historial: Mensaje[]): MessageParam[] {
   const salida: { role: 'user' | 'assistant'; content: string }[] = [];
   for (const m of historial) {
+    if (m.quien === 'helpi' && m.audio) continue;
     const role = m.quien === 'helpi' ? 'assistant' : 'user';
     const etiqueta = m.quien === 'abiezer' ? 'abiezer' : 'cliente';
     const contenido = m.quien === 'helpi'
-      ? `${m.audio ? '(nota de voz) ' : ''}${m.texto}`
+      ? m.texto
       : `<${etiqueta}>${m.audio ? '(audio) ' : ''}${limpiarEntrada(m.texto)}</${etiqueta}>`;
     const ultimo = salida.at(-1);
     if (ultimo?.role === role) ultimo.content += `\n${contenido}`;

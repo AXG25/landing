@@ -16,6 +16,8 @@ const MIN = 60_000;
 const DIA = 24 * 60 * MIN;
 const NO_DISPONIBLE = 'La agenda no está disponible en este momento. Dile que Abiezer le escribe para cuadrar la hora y usa pasar_a_abiezer.';
 const AGENDA_CAIDA = 'No pude consultar la agenda en este momento.';
+// Herramientas que cambian algo que la persona tiene que saber ya.
+const ACCIONES = new Set(['agendar', 'mover_llamada', 'cancelar_llamada', 'pasar_a_abiezer']);
 
 // Para avisarle a Abiezer una sola vez que falta conectar el calendario.
 const avisadosSinCalendario = new WeakSet<Deps>();
@@ -106,6 +108,8 @@ export function crearHerramientas(d: Deps, chat: Chat) {
         throw error;
       }
       await avisar(d, `📅 Nueva llamada: ${datos.nombre ?? 'sin nombre'}${datos.negocio ? ` (${datos.negocio})` : ''}, ${formatear(v.inicio)}. ${enlace}`);
+      // La nota de voz «agendada» sale siempre, sin depender de que el modelo la pida.
+      h.clipPendiente = 'agendada';
       return `Agendada para el ${formatear(v.inicio)}. Confírmale el día y la hora.`;
     },
 
@@ -178,10 +182,13 @@ export function crearHerramientas(d: Deps, chat: Chat) {
   };
 
   const h = {
-    /** El clip que pidió el modelo en este turno (se envía después del texto). */
+    /** El clip de este turno (se envía después del texto). */
     clipPendiente: null as NombreClip | null,
+    /** ¿Agendó, movió, canceló o pasó el chat en este turno? Entonces la respuesta sale sí o sí. */
+    actuo: false,
     async ejecutar(nombre: string, input: any): Promise<string> {
       const accion = acciones[nombre];
+      if (ACCIONES.has(nombre)) h.actuo = true;
       return accion ? accion(input ?? {}) : 'Herramienta desconocida.';
     },
   };

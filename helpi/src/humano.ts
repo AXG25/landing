@@ -1,11 +1,12 @@
 // Ritmo humano: que Helpy no conteste como una máquina.
 //
 // 1. Espera a que el cliente termine de escribir: si alguien manda tres mensajes
-//    seguidos, Helpy responde una sola vez, 6 segundos después del último.
+//    seguidos, Helpy responde una sola vez, 10 segundos después del último.
 // 2. Mientras "escribe", WhatsApp muestra «escribiendo…» durante un tiempo que
 //    depende del largo del mensaje (ver msEscribiendo).
 // 3. Nunca responde dos veces a la vez en el mismo chat: si llegan mensajes
-//    mientras está respondiendo, los atiende en la siguiente vuelta.
+//    mientras está respondiendo, los atiende en la siguiente vuelta (y si llegan
+//    antes de que envíe, conversacion.ts bota esa respuesta y contesta todo junto).
 
 import { TOPES } from './config.ts';
 import type { Entrante } from './tipos.ts';
@@ -45,6 +46,11 @@ export class Cola {
   constructor(procesar: (jid: string, lote: Entrante[]) => Promise<void>, esperaMs: number = TOPES.esperaMs) {
     this.procesar = procesar;
     this.esperaMs = esperaMs;
+  }
+
+  /** ¿Hay mensajes de este chat esperando turno? (la persona siguió escribiendo) */
+  tienePendientes(jid: string): boolean {
+    return (this.chats.get(jid)?.pendientes.length ?? 0) > 0;
   }
 
   /** Agrega un mensaje y vuelve a empezar la cuenta de espera de ese chat. */

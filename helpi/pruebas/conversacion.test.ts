@@ -2,6 +2,7 @@
 // responde, herramientas de agenda y avisos al dueño. Todo con piezas falsas
 // (WhatsApp, calendario, Claude y transcripción) y una base de datos en memoria.
 import { test, before } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { PGlite } from '@electric-sql/pglite';
 import { crearDb } from '../src/db.ts';
@@ -46,6 +47,7 @@ interface Opciones {
   ahora?: Date;
   reloj?: () => Date;                      // un reloj que avanza (reemplaza a ahora)
   alEnviar?: (conv: ReturnType<typeof crearConversacion>) => Promise<void>; // pasa algo mientras Helpy envía
+  alPensar?: (conv: ReturnType<typeof crearConversacion>) => Promise<void>; // pasa algo mientras Claude piensa
 }
 
 function montar(o: Opciones = {}) {
@@ -92,6 +94,7 @@ function montar(o: Opciones = {}) {
     messages: {
       async create(p: unknown) {
         llamadasClaude.push(structuredClone(p));
+        if (o.alPensar) await o.alPensar(conv);
         return guion.shift() ?? responde('Listo 🙂');
       },
     },
@@ -131,6 +134,13 @@ test('la ficha, la agenda y la frase segura pasan la guardia (no cuentan como fi
   assert.ok(SISTEMA.includes(FICHA) && SISTEMA.includes(AGENDA) && SISTEMA.includes(INSTRUCCIONES));
   // La hora actual va en el contexto del turno, nunca en el prompt fijo (así queda en caché).
   assert.ok(!SISTEMA.includes('Ahora es'));
+});
+
+test('la ficha responde todas las preguntas frecuentes de axg25.com', () => {
+  const web = readFileSync(new URL('../../src/app/page.tsx', import.meta.url), 'utf8');
+  const preguntas = [...web.slice(web.indexOf('const FAQ')).matchAll(/\bq: "([^"]+)"/g)].map((x) => x[1]);
+  assert.ok(preguntas.length >= 8, 'no encontré las preguntas de la web');
+  for (const p of preguntas) assert.ok(FICHA.includes(p), `falta en la ficha: ${p}`);
 });
 
 test('contextoDelTurno trae la hora, los datos como datos y la nota', () => {
@@ -424,6 +434,66 @@ test('un mensaje que llega mientras Helpy responde va después de su respuesta e
   const mensajes = llamadasClaude[1].messages;
   assert.deepEqual(mensajes.map((m: any) => m.role), ['user', 'assistant', 'user', 'system']);
   assert.match(mensajes[2].content, /cuánto dura/);
+});
+
+test('si la persona escribe mientras Helpy piensa, esa respuesta no sale y contesta todo junto', async () => {
+  const c = await chatActivo();
+  let primera = true;
+  const { conv, llamadasClaude, textos } = montar({
+    guion: [responde('¡Hola! ¿Qué negocio tienes?'), responde('Qué bien, un restaurante. ¿Qué quieres resolver?')],
+    alPensar: async (cv) => {
+      if (!primera) return;
+      primera = false;
+      await cv.alRecibir(evento(c.jid, false, 'tengo un restaurante'));
+    },
+  });
+  await conv.alRecibir(evento(c.jid, false, 'hola'));
+  await hasta(() => textos.length === 1);
+  await unRato();
+  assert.deepEqual(textos.map((t) => t.texto), ['Qué bien, un restaurante. ¿Qué quieres resolver?']);
+  assert.equal(llamadasClaude.length, 2);
+  assert.equal(llamadasClaude[1].messages[0].content, '<cliente>hola</cliente>\n<cliente>tengo un restaurante</cliente>');
+});
+
+test('si ya agendó, la respuesta sale aunque la persona siga escribiendo', async () => {
+  const c = await chatActivo();
+  let primera = true;
+  const { conv, textos } = montar({
+    guion: [usa('agendar', { inicio: '2026-12-11T09:00:00-05:00', nombre: 'Ana', negocio: null, necesidad: null }), responde('Listo, quedó el viernes a las 9.'), responde('De nada 🙂')],
+    alPensar: async (cv) => {
+      if (!primera) return;
+      primera = false;
+      await cv.alRecibir(evento(c.jid, false, 'gracias'));
+    },
+  });
+  await conv.alRecibir(evento(c.jid, false, 'el viernes a las 9'));
+  await hasta(() => textos.length === 2);
+  assert.deepEqual(textos.map((t) => t.texto), ['Listo, quedó el viernes a las 9.', 'De nada 🙂']);
+});
+
+test('al agendar sale sola la nota de voz «agendada», aunque hace poco salió el saludo', async () => {
+  const c = await chatActivo();
+  await db.guardarMensaje(c.jid, { quien: 'helpi', texto: 'clip saludo', audio: true, fecha: AHORA });
+  const { conv, audios } = montar({
+    guion: [usa('agendar', { inicio: '2026-12-11T09:00:00-05:00', nombre: 'Ana', negocio: null, necesidad: null }), responde('Listo, quedó el viernes a las 9.')],
+  });
+  await conv.alRecibir(evento(c.jid, false, 'el viernes a las 9'));
+  await hasta(() => audios.length === 1);
+  const h = await db.historial(c.jid);
+  assert.deepEqual(h.at(-1), { quien: 'helpi', texto: 'clip agendada', audio: true, fecha: AHORA });
+});
+
+test('Claude no ve las notas de voz de Helpy escritas como texto (así no las imita)', async () => {
+  const c = await chatActivo();
+  await db.guardarMensaje(c.jid, { quien: 'cliente', texto: 'hola', audio: false, fecha: AHORA });
+  await db.guardarMensaje(c.jid, { quien: 'helpi', texto: '¡Hola! ¿Qué negocio tienes?', audio: false, fecha: AHORA });
+  await db.guardarMensaje(c.jid, { quien: 'helpi', texto: 'clip saludo', audio: true, fecha: AHORA });
+  const { conv, llamadasClaude } = montar();
+  await conv.alRecibir(evento(c.jid, false, 'una tienda'));
+  await hasta(() => llamadasClaude.length === 1);
+  const vistos = JSON.stringify(llamadasClaude[0].messages);
+  assert.ok(!vistos.includes('nota de voz') && !vistos.includes('clip saludo'), vistos);
+  assert.equal(llamadasClaude[0].messages[1].content, '¡Hola! ¿Qué negocio tienes?');
 });
 
 test('mover_llamada cuenta como agendada de nuevo (los recordatorios se calculan desde ahí)', async () => {

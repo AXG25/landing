@@ -66,6 +66,14 @@ test('una respuesta vacía se rechaza', () => {
   rechaza('   ');
 });
 
+test('una nota de voz escrita como texto se quita: los audios solo salen con su herramienta', () => {
+  assert.deepEqual(
+    acepta('Listo, Andrea. Tu llamada quedó para el viernes.\n(nota de voz) ¡Listo, Andrea! Tu llamada quedó agendada.'),
+    ['Listo, Andrea. Tu llamada quedó para el viernes.'],
+  );
+  rechaza('[Nota de voz: ¡hola!]');      // si eso era todo, queda vacía
+});
+
 test('cuatro párrafos quedan en tres burbujas', () => {
   assert.deepEqual(acepta('Uno.\n\nDos.\n\n\nTres.\n\nCuatro.'), ['Uno.', 'Dos.', 'Tres.\n\nCuatro.']);
 });

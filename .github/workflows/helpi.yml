@@ -1,4 +1,4 @@
-# Pruebas de Helpi (el agente de WhatsApp). Corre solo cuando cambia algo en helpi/.
+# Pruebas de Helpi (el agente de WhatsApp). Corre cuando cambia algo en helpi/ o en las preguntas frecuentes de la web.
 # La prueba de manipulación habla con Claude de verdad: usa el secreto ANTHROPIC_API_KEY del repositorio.
 name: helpi
 
@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "helpi/**"
+      - "src/app/page.tsx"   # las preguntas frecuentes de la web: Helpy las tiene que saber
       - ".github/workflows/helpi.yml"
 
 jobs:

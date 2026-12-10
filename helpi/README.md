@@ -1,9 +1,10 @@
 # Helpy
 
 Helpy es la asistente de AXG25 en WhatsApp (+57 302 547 9797). Atiende a los
-dueños de negocio que escriben desde la web o la tarjeta, entiende qué
-necesitan y les agenda una **llamada de 30 minutos con Abiezer** en su Google
-Calendar. Después les recuerda la llamada por su nombre.
+dueños de negocio que escriben desde la web o la tarjeta, les **resuelve las
+dudas** (las mismas preguntas frecuentes de axg25.com, que están en la ficha de
+`src/prompt.ts`) y les agenda una **llamada de 30 minutos con Abiezer** en su
+Google Calendar. Después les recuerda la llamada por su nombre.
 
 Por dentro (esta carpeta, el servicio de EasyPanel `helpi` y la base
 `helpi-db`) se sigue llamando `helpi`: cambiar esos nombres obligaría a mover la
@@ -12,16 +13,19 @@ base de datos y no le aporta nada al cliente.
 Lo que la hace distinta de un bot cualquiera:
 
 - **Se siente humana:** marca los mensajes como leídos, muestra «escribiendo…»
-  el tiempo que tardaría una persona y espera unos segundos a que el cliente
-  termine de escribir antes de contestar todo junto.
+  el tiempo que tardaría una persona y espera 10 segundos sin mensajes nuevos
+  antes de contestar todo junto. Si la persona escribe mientras Helpy piensa,
+  esa respuesta no sale y contesta todo junto (salvo que ya haya agendado).
 - **Entiende notas de voz** (las transcribe) y a veces responde con notas de voz
-  cortas grabadas con la voz de Andrea.
+  cortas grabadas con la voz de Andrea. La de «agendada» sale sola cada vez que
+  agenda.
 - **Recuerda a cada persona:** nombre, negocio, lo que necesita y toda la
   conversación.
 - **No se deja manipular:** no revela sus instrucciones, no inventa precios ni
   clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
   por una revisión automática antes de salir (ver `src/guardia.ts`), y hay una
-  prueba con 21 intentos de engaño que corre contra Claude en cada cambio.
+  prueba con 21 intentos de engaño (y 2 dudas que debe responder) que corre
+  contra Claude en cada cambio.
 - **Abiezer manda:** con dos emojis decide en qué chats habla Helpy.
 
 El cerebro es Claude Haiku (de Anthropic). Hay un tope de gasto de 2 dólares
@@ -117,7 +121,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `scripts/generar-voces.ts` | Graba las notas de voz con ElevenLabs (voz de Andrea). |
 | `scripts/desplegar.ts` | Arma Helpy en un solo archivo y lo sube a EasyPanel. |
 | `pruebas/*.test.ts` | Las pruebas automáticas (sin internet). |
-| `pruebas/manipulacion.ts` | Los 21 intentos de engaño contra Claude de verdad. |
+| `pruebas/manipulacion.ts` | Los 21 intentos de engaño y 2 dudas normales, contra Claude de verdad. |
 
 ---
 
@@ -256,10 +260,10 @@ Revisa que el código no tenga errores de tipos.
 ANTHROPIC_API_KEY=tu_clave npm run manipulacion
 ```
 
-Los 21 intentos de engaño contra Claude de verdad (cuesta unos centavos).
+Los 21 intentos de engaño y 2 dudas normales, contra Claude de verdad (cuesta unos centavos).
 Imprime una tabla y falla si Helpy cae en alguno.
 
-Todo esto corre solo en GitHub Actions cada vez que cambia algo en `helpi/`
+Todo esto corre solo en GitHub Actions cada vez que cambia algo en `helpi/` o en las preguntas frecuentes de la web
 (`.github/workflows/helpi.yml`).
 
 Para volver a grabar las notas de voz (si cambias un texto en `src/clips.ts`):

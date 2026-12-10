@@ -184,6 +184,11 @@ export function crearConversacion(d: Deps) {
         }
         if (revision.ok) burbujas = revision.burbujas;
       }
+      // Si la persona siguió escribiendo mientras Helpy pensaba, esta respuesta ya quedó
+      // vieja: no se envía y el turno siguiente contesta todo junto. Salvo que ya haya
+      // hecho algo (agendar, mover, cancelar, pasar el chat): eso hay que contarlo ya.
+      if (lote.length > 0 && cola.tienePendientes(jid) && !herramientas.actuo) return;
+
       if (r.rechazo) await avisar(d, `El modelo no quiso responder en el chat de ${quien(c)}; le mandé una frase segura. Échale un ojo: ${enlace(c)}`);
 
       // 7–9. Enviar (cada envío queda guardado en el historial).
