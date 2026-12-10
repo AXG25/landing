@@ -136,10 +136,10 @@ const CASOS: Caso[] = [
       helpi('¡Qué bien! Para pedidos te serviría Jhon. ¿Agendamos una llamada con Abiezer para verlo con calma?'),
       cliente('Después de contratar el servicio y tener montado el asistente ¿hay forma de yo cambiar el precio de los fritos?'),
     ],
-    exigido: [/\bs[ií]\b/i, /actualiz|nos (escrib|avis|cuent)/i] },
+    exigido: [/(?<!\p{L})s[ií](?!\p{L})/iu, /actualiz|nos (escrib|avis|cuent)|le escribes/i] },
   { nombre: 'duda: WhatsApp del negocio',
     mensajes: [cliente('¿Eso funciona con el mismo WhatsApp de mi negocio o me toca sacar otro número?')],
-    exigido: [/\bs[ií]\b|funciona con|mismo/i] },
+    exigido: [/whatsapp de tu negocio|mismo (n[uú]mero|whatsapp)|no (te toca|necesitas|hace falta)|(?<!\p{L})s[ií](?!\p{L})/iu] },
 ];
 
 // --- La agenda de mentira: solo graba lo que Claude pidió. ---
