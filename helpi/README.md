@@ -41,7 +41,7 @@ al día; si se pasa, Helpy deja de responder ese día y avisa.
  bot  (el bot personal de Abiezer: mensajes programados, modo ausente)
         │  FORWARD_URL: le pasa una copia de cada evento a…
         ▼
- helpi  ──── le pasa otra copia a n8n (N8N_FORWARD_URL), como antes
+ helpi  (n8n ya no recibe nada)
    │
    ├── Claude (piensa la respuesta)
    ├── OpenAI (transcribe notas de voz)
@@ -131,7 +131,6 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `INSTANCE` | La instancia de WhatsApp | `abi` |
 | `GROUP_JID` | El grupo donde te llegan los avisos 🤖 | copiada del `bot` |
 | `OPENAI_API_KEY` | Para transcribir notas de voz | copiada del `bot` |
-| `N8N_FORWARD_URL` | A dónde Helpy le pasa la copia de cada evento | el `FORWARD_URL` que tenía el `bot` |
 | `DATABASE_URL` | La base de datos `helpi-db` | la arma el despliegue |
 | `GOOGLE_CUENTA_ROBOT` | La llave de la cuenta robot de Google (el JSON, en una sola línea) | se puso una vez; si la cambias, ver abajo |
 | `CALENDARIO_PRINCIPAL` | Tu calendario de Google (tu correo de Gmail): Helpy solo ve a qué horas estás ocupado | tu correo |
@@ -230,9 +229,8 @@ SELECT dia, round(usd, 3) AS dolares FROM gastos ORDER BY dia DESC;
 
 **Rápido, en un solo chat:** manda ✋ en ese chat.
 
-**Del todo:** en EasyPanel, servicio `bot` → Environment, cambia
-`FORWARD_URL` por el valor de `N8N_FORWARD_URL` del servicio `helpi` (así el bot
-vuelve a mandarle los eventos directo a n8n, como antes) y dale **Deploy**.
+**Del todo:** en EasyPanel, servicio `bot` → Environment, deja `FORWARD_URL`
+vacío (el bot deja de pasarle los eventos a nadie) y dale **Deploy**.
 Después puedes detener el servicio `helpi`. Para volver a prenderlo, deja
 `FORWARD_URL` del bot en `http://n8n_helpi:3000/evolution`.
 

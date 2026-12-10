@@ -14,41 +14,32 @@ import type { Deps } from '../src/tipos.ts';
 // ── Servidor ────────────────────────────────────────────────────────────────
 
 const eventos: unknown[] = [];
-const copias: string[] = [];
 let base = '';
-const sumidero = http.createServer((req, res) => {
-  let cuerpo = '';
-  req.on('data', (t) => (cuerpo += t));
-  req.on('end', () => { copias.push(cuerpo); res.end('ok'); });
-});
 let servidor: http.Server;
 
 before(async () => {
-  await new Promise<void>((r) => sumidero.listen(0, r));
   servidor = crearServidor({
     alEvento: (c) => eventos.push(c),
     chatActivo: async (jid) => jid === '573001112233',
-    reenviarA: `http://127.0.0.1:${(sumidero.address() as AddressInfo).port}/webhook`,
     limiteBytes: 1000,
   });
   await new Promise<void>((r) => servidor.listen(0, r));
   base = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}`;
 });
-after(() => { servidor.close(); sumidero.close(); });
+after(() => { servidor.close(); });
 
 async function hasta(cond: () => boolean) {
   for (let i = 0; i < 200 && !cond(); i++) await new Promise((r) => setTimeout(r, 5));
   assert.ok(cond(), 'no pasó a tiempo');
 }
 
-test('POST /evolution responde ok y reenvía copia', async () => {
+test('POST /evolution responde ok y le pasa el aviso a Helpy', async () => {
   const cuerpo = JSON.stringify({ event: 'messages.upsert', data: { x: 1 } });
   const r = await fetch(`${base}/evolution`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: cuerpo });
   assert.equal(r.status, 200);
   assert.equal(await r.text(), 'ok');
-  await hasta(() => eventos.length === 1 && copias.length === 1);
+  await hasta(() => eventos.length === 1);
   assert.deepEqual(eventos[0], { event: 'messages.upsert', data: { x: 1 } });
-  assert.equal(copias[0], cuerpo, 'la copia para n8n va tal cual llegó');
 });
 
 test('POST /evolution con JSON roto responde ok y no hace nada', async () => {

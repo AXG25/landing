@@ -49,7 +49,6 @@ export interface Config {
   anthropicClave: string;
   baseDeDatos: string;            // DATABASE_URL de Postgres
   calendario: ConfigCalendario | null;  // null hasta que estén la cuenta robot y los dos calendarios
-  reenviarA: string | null;       // la copia de cada evento para n8n
   puerto: number;
 }
 
@@ -87,7 +86,6 @@ export function leerConfig(env: Record<string, string | undefined> = process.env
     anthropicClave: falta('ANTHROPIC_API_KEY'),
     baseDeDatos: falta('DATABASE_URL'),
     calendario: robot && principal && llamadas ? { cuenta: cuentaRobot(robot), principal, llamadas } : null,
-    reenviarA: env.N8N_FORWARD_URL?.trim() || null,
     puerto: Number(env.PORT ?? 3000),
   };
 }

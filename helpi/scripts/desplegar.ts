@@ -58,17 +58,6 @@ export function unirEnv(existente: string, nuevas: Record<string, string>): stri
   return lineas.join('\n');
 }
 
-/**
- * A dónde le pasa Helpy la copia de cada evento: a donde se la pasaba el bot.
- * Si el FORWARD_URL del bot ya apunta a Helpy, copiarlo haría que Helpy se
- * reenviara todo a sí mismo sin fin: en ese caso hay que ponerlo a mano.
- */
-export function reenvioParaN8n(forwardDelBot: string): string {
-  if (forwardDelBot.includes('n8n_helpi'))
-    throw new Error('El FORWARD_URL del bot ya apunta a Helpy: pon a mano N8N_FORWARD_URL (el webhook de n8n) en el servicio helpi.');
-  return forwardDelBot;
-}
-
 /** Lee "CLAVE=valor" por línea a un objeto. */
 function leerEnv(texto: string): Record<string, string> {
   return Object.fromEntries(texto.split('\n').filter((l) => l.includes('=')).map((l) => {
@@ -149,7 +138,7 @@ async function desplegar(): Promise<void> {
   // 4. Variables: las del bot se copian sin mostrarlas; lo que ya tenga Helpy se respeta.
   const bot = leerEnv((await leer('services.app.inspectService', { projectName: PROYECTO, serviceName: 'bot' })).env);
   secretos.push(...Object.values(bot));
-  for (const clave of ['EVO_KEY', 'GROUP_JID', 'OPENAI_API_KEY', 'FORWARD_URL'])
+  for (const clave of ['EVO_KEY', 'GROUP_JID', 'OPENAI_API_KEY'])
     if (!bot[clave]?.trim()) throw new Error(`El servicio bot no tiene ${clave}; no puedo copiarla.`);
   const actual = (await leer('services.app.inspectService', servicio)).env ?? '';
   secretos.push(...Object.values(leerEnv(actual)));
@@ -159,8 +148,6 @@ async function desplegar(): Promise<void> {
     INSTANCE: 'abi',
     GROUP_JID: bot.GROUP_JID,
     OPENAI_API_KEY: bot.OPENAI_API_KEY,
-    // Helpy le sigue pasando a n8n la copia de cada evento (si ya estaba, se respeta).
-    N8N_FORWARD_URL: leerEnv(actual).N8N_FORWARD_URL ?? reenvioParaN8n(bot.FORWARD_URL),
     DATABASE_URL: databaseUrl,
     TZ: 'America/Bogota',
     PORT: '3000',

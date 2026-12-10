@@ -50,7 +50,6 @@ const servidor = crearServidor({
     if (e) void conversacion.alRecibir(e);
   },
   chatActivo: (jid) => db.estaActivo(jid),
-  reenviarA: cfg.reenviarA ?? undefined,
 });
 servidor.listen(cfg.puerto, () => {
   console.log(`Helpy escuchando en el puerto ${cfg.puerto}${d.cal ? '' : ' (sin calendario todavía)'}`);
