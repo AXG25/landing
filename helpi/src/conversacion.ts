@@ -13,7 +13,7 @@
 import { EMOJI, TOPES } from './config.ts';
 import { decidir } from './estado.ts';
 import { Cola } from './humano.ts';
-import { FRASE_SEGURA, notaDeReintento, revisarSalida } from './guardia.ts';
+import { FRASE_SEGURA, FRASE_SEGURA_AGENDADA, notaDeReintento, revisarSalida } from './guardia.ts';
 import { pensar } from './cerebro.ts';
 import { INSTRUCCIONES, contextoDelTurno } from './prompt.ts';
 import { crearHerramientas } from './herramientas.ts';
@@ -176,7 +176,7 @@ export function crearConversacion(d: Deps) {
         usd += r.usd;
         return r;
       };
-      let burbujas = [FRASE_SEGURA];
+      let burbujas: string[] | undefined;
       let r = await pedir();
       if (!r.rechazo) {
         let revision = revisarSalida(r.texto, INSTRUCCIONES);
@@ -190,6 +190,9 @@ export function crearConversacion(d: Deps) {
       // vieja: no se envía y el turno siguiente contesta todo junto. Salvo que ya haya
       // hecho algo (agendar, mover, cancelar, pasar el chat): eso hay que contarlo ya.
       if (lote.length > 0 && cola.tienePendientes(jid) && !herramientas.actuo) return;
+
+      // Ninguna respuesta pasó la revisión: frase fija (sin ofrecer otro espacio si ya tiene llamada).
+      burbujas ??= [(await d.db.llamadaActiva(jid)) ? FRASE_SEGURA_AGENDADA : FRASE_SEGURA];
 
       if (r.rechazo) await avisar(d, `El modelo no quiso responder en el chat de ${quien(c)}; le mandé una frase segura. Échale un ojo: ${enlace(c)}`);
 

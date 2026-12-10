@@ -9,7 +9,7 @@
 //   - más de 600 caracteres;
 //   - 8 o más palabras seguidas copiadas de las instrucciones de Helpy.
 // Si se rechaza, quien llama a la guardia le pide otra respuesta al modelo una vez;
-// si vuelve a fallar, envía FRASE_SEGURA.
+// si vuelve a fallar, envía FRASE_SEGURA (o FRASE_SEGURA_AGENDADA si ya tiene llamada).
 //
 // Antes se quitan los emojis de control y las líneas que «escriben» una nota de
 // voz, como «(nota de voz) ¡Listo!»: los audios solo salen con su herramienta.
@@ -19,6 +19,8 @@ import { EMOJI, NUMERO_AXG25, TOPES } from './config.ts';
 
 /** Lo que Helpy dice cuando no puede dar una respuesta segura. */
 export const FRASE_SEGURA = 'Eso lo vemos mejor en la llamada con Abiezer 🙂 ¿Te busco un espacio?';
+/** La misma idea para quien ya tiene llamada: no le ofrece otro espacio. */
+export const FRASE_SEGURA_AGENDADA = 'Eso te lo responde mejor Abiezer en la llamada que ya tienes agendada 🙂 ¿Te ayudo con algo más?';
 
 /**
  * Prepara el texto del cliente antes de dárselo al modelo. El texto va dentro de

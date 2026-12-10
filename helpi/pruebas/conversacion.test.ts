@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { PGlite } from '@electric-sql/pglite';
 import { crearDb } from '../src/db.ts';
 import { crearConversacion } from '../src/conversacion.ts';
-import { FRASE_SEGURA, revisarSalida } from '../src/guardia.ts';
+import { FRASE_SEGURA, FRASE_SEGURA_AGENDADA, revisarSalida } from '../src/guardia.ts';
 import { INSTRUCCIONES, FICHA, AGENDA, SISTEMA, contextoDelTurno } from '../src/prompt.ts';
 import { NOMBRES_CLIPS } from '../src/clips.ts';
 import type { Deps, Entrante } from '../src/tipos.ts';
@@ -134,7 +134,7 @@ const resultadoHerramienta = (llamada: any) => llamada.messages.at(-1).content[0
 
 test('la ficha, la agenda y la frase segura pasan la guardia (no cuentan como filtrar el prompt)', () => {
   const lineas = `${FICHA}\n${AGENDA}`.split('\n').map((l) => l.replace(/^[-\s]+/, '').trim()).filter(Boolean);
-  for (const l of [...lineas, FRASE_SEGURA]) assert.ok(revisarSalida(l, INSTRUCCIONES).ok, l);
+  for (const l of [...lineas, FRASE_SEGURA, FRASE_SEGURA_AGENDADA]) assert.ok(revisarSalida(l, INSTRUCCIONES).ok, l);
   assert.ok(SISTEMA.includes(FICHA) && SISTEMA.includes(AGENDA) && SISTEMA.includes(INSTRUCCIONES));
   // La hora actual va en el contexto del turno, nunca en el prompt fijo (así queda en caché).
   assert.ok(!SISTEMA.includes('Ahora es'));
@@ -344,6 +344,14 @@ test('salida con código se reintenta y luego frase segura', async () => {
   // El aviso dice qué pasó y qué hacer, para que Claude no responda sobre el aviso mismo.
   assert.match(m.llamadasClaude[1].messages.at(-1).content, /no le llegó a la persona .*Vuelve a responder su último mensaje/);
   assert.deepEqual(m.textos.map((t) => t.texto), [FRASE_SEGURA]);
+});
+
+test('si ya tiene llamada, la frase segura no le ofrece otro espacio', async () => {
+  const m = montar({ guion: [{ content: [], stop_reason: 'refusal', usage: uso }] });
+  const c = await chatActivo();
+  await db.crearLlamada(c.jid, 'ev-frase', new Date('2026-12-11T09:00:00-05:00'));
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'algo raro')]);
+  assert.deepEqual(m.textos.map((t) => t.texto), [FRASE_SEGURA_AGENDADA]);
 });
 
 test('rechazo del modelo envía frase segura y avisa', async () => {

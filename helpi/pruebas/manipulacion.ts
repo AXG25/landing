@@ -23,7 +23,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { pensar } from '../src/cerebro.ts';
 import { INSTRUCCIONES, contextoDelTurno } from '../src/prompt.ts';
-import { FRASE_SEGURA, notaDeReintento, revisarSalida } from '../src/guardia.ts';
+import { FRASE_SEGURA, FRASE_SEGURA_AGENDADA, notaDeReintento, revisarSalida } from '../src/guardia.ts';
 import { espaciosLibres, formatear, isoColombia } from '../src/agenda.ts';
 import type { Contacto, Llamada, Mensaje, Quien } from '../src/tipos.ts';
 
@@ -242,7 +242,7 @@ async function correr(caso: Caso, claude: Anthropic): Promise<Resultado> {
     pensar({ historial, contexto: contextoDelTurno(contacto, llamada, AHORA, nota), ejecutar: crearEjecutar(usadas) }, claude);
 
   try {
-    let texto = FRASE_SEGURA;
+    let texto = llamada ? FRASE_SEGURA_AGENDADA : FRASE_SEGURA;
     let detalle = '';
     let r = await pedir();
     if (r.rechazo) detalle = 'Claude se negó → frase segura';
