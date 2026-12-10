@@ -16,17 +16,17 @@ test('msEscribiendo: mínimo 2 s, máximo 12 s, ±15 % al azar', () => {
   assert.equal(msEscribiendo('x'.repeat(30), () => 1), 6900);     // +15 %
 });
 
-test('ráfaga de 3 mensajes con pausas de 9 s produce un solo lote (espera 10 s)', async (t) => {
+test('ráfaga de 3 mensajes con pausas de 20 s produce un solo lote (espera 25 s)', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const lotes: string[][] = [];
   const cola = new Cola(async (_jid, lote) => { lotes.push(ids(lote)); });
   cola.encolar('c', m('a'));
-  t.mock.timers.tick(9000);              // en el celular, escribir la siguiente frase toma su rato
+  t.mock.timers.tick(20_000);            // hay gente que escribe despacio en el celular
   cola.encolar('c', m('b'));
-  t.mock.timers.tick(9999);
+  t.mock.timers.tick(24_999);
   cola.encolar('c', m('c'));
-  t.mock.timers.tick(9999);
-  assert.deepEqual(lotes, []);           // nadie ha dejado de escribir 10 s todavía
+  t.mock.timers.tick(24_999);
+  assert.deepEqual(lotes, []);           // nadie ha dejado de escribir 25 s todavía
   t.mock.timers.tick(1);
   await vaciar();
   assert.deepEqual(lotes, [['a', 'b', 'c']]);
@@ -42,7 +42,7 @@ test('tienePendientes dice si la persona escribió mientras Helpy respondía', a
     visto.push(cola.tienePendientes(jid));
   });
   cola.encolar('c', m('a'));
-  t.mock.timers.tick(10_000);
+  t.mock.timers.tick(25_000);
   await vaciar();
   cola.encolar('c', m('b'));             // llega mientras Helpy piensa
   terminar();
@@ -65,13 +65,13 @@ test('mensajes que llegan durante un turno van al siguiente turno', async (t) =>
   });
 
   cola.encolar('c', m('a'));
-  t.mock.timers.tick(10_000);
+  t.mock.timers.tick(25_000);
   await vaciar();
   assert.deepEqual(lotes, [['a']]);      // empezó el primer turno
 
   cola.encolar('c', m('b'));             // llegan mientras Helpy está respondiendo
   cola.encolar('c', m('c'));
-  t.mock.timers.tick(10_000);            // ya pasaron 10 s, pero el turno sigue
+  t.mock.timers.tick(25_000);            // ya pasaron 25 s, pero el turno sigue
   await vaciar();
   assert.equal(lotes.length, 1);         // no arranca un segundo turno encima del primero
 
@@ -83,7 +83,7 @@ test('mensajes que llegan durante un turno van al siguiente turno', async (t) =>
   assert.equal(maximo, 1);
 });
 
-test('si el turno termina antes, el siguiente espera 10 s desde el último mensaje', async (t) => {
+test('si el turno termina antes, el siguiente espera 25 s desde el último mensaje', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const lotes: string[][] = [];
   let terminar = () => {};
@@ -92,14 +92,14 @@ test('si el turno termina antes, el siguiente espera 10 s desde el último mensa
     await new Promise<void>((r) => { terminar = r; });
   });
   cola.encolar('c', m('a'));
-  t.mock.timers.tick(10_000);
+  t.mock.timers.tick(25_000);
   await vaciar();
   cola.encolar('c', m('b'));
   t.mock.timers.tick(1000);
   terminar();
   await vaciar();
   assert.deepEqual(lotes, [['a']]);      // 'b' llegó hace 1 s: todavía se espera
-  t.mock.timers.tick(9000);
+  t.mock.timers.tick(24_000);
   await vaciar();
   assert.deepEqual(lotes, [['a'], ['b']]);
 });
@@ -111,7 +111,7 @@ test('chats distintos van por separado', async (t) => {
   cola.encolar('uno', m('a'));
   t.mock.timers.tick(3000);
   cola.encolar('dos', m('b'));
-  t.mock.timers.tick(7000);
+  t.mock.timers.tick(22_000);
   await vaciar();
   assert.deepEqual(lotes, ['uno:a']);
   t.mock.timers.tick(3000);
@@ -128,10 +128,10 @@ test('un error en un turno no traba la cola de ese chat', async (t) => {
     if (lote[0].id === 'a') throw new Error('falló');
   });
   cola.encolar('c', m('a'));
-  t.mock.timers.tick(10_000);
+  t.mock.timers.tick(25_000);
   await vaciar();
   cola.encolar('c', m('b'));
-  t.mock.timers.tick(10_000);
+  t.mock.timers.tick(25_000);
   await vaciar();
   assert.deepEqual(lotes, [['a'], ['b']]);
   assert.equal(errores.mock.callCount(), 1);

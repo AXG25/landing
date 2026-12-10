@@ -13,7 +13,7 @@ base de datos y no le aporta nada al cliente.
 Lo que la hace distinta de un bot cualquiera:
 
 - **Se siente humana:** marca los mensajes como leídos, muestra «escribiendo…»
-  el tiempo que tardaría una persona y espera 10 segundos sin mensajes nuevos
+  el tiempo que tardaría una persona y espera 25 segundos sin mensajes nuevos
   antes de contestar todo junto. Si la persona escribe mientras Helpy piensa,
   esa respuesta no sale y contesta todo junto (salvo que ya haya agendado).
 - **Entiende notas de voz** (las transcribe) y a veces responde con notas de voz

@@ -19,7 +19,7 @@ export const REGLAS = {
 
 /** Ritmo humano, límites anti-abuso y tope de gasto. */
 export const TOPES = {
-  esperaMs: 10_000,      // espera 10 s a que el cliente termine de escribir antes de contestar
+  esperaMs: 25_000,      // espera 25 s a que el cliente termine de escribir (hay gente que escribe muy despacio)
   mensajesHora: 30,      // más de 30 mensajes del cliente en una hora = abuso → se pausa
   largoMax: 2000,        // un mensaje de más de 2.000 caracteres = abuso → se pausa
   salidaMax: 600,        // las respuestas de Helpy no pasan de 600 caracteres
