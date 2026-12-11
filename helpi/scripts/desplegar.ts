@@ -25,8 +25,9 @@ const SERVICIO = 'helpi';
 const BASE_DE_DATOS = 'helpi-db';
 // El grupo «Solicitudes de helpy» (solo Abiezer): aquí llegan los avisos de Helpy.
 const GRUPO_AVISOS = '120363436845154766@g.us';
-// El .env de la web (lo escribe el despliegue de la web en el VPS). De ahí sale ANTHROPIC_API_KEY.
-const ENV_WEB = '/var/www/landing/.next/standalone/.env.production.local';
+// Las claves de la web (las escribe deploy.yml en el VPS). De ahí sale ANTHROPIC_API_KEY.
+// Fuera de .next/standalone: ese despliegue borra la carpeta entera y Helpy se quedaría sin clave.
+const ENV_WEB = '/var/www/landing/claves.env';
 
 /** Arma dist/helpi.mjs a partir de src/main.ts. */
 export async function armar(): Promise<string> {
@@ -134,8 +135,10 @@ async function desplegar(): Promise<void> {
   const i = montajes.findIndex((m) => m.type === 'file' && m.mountPath === archivo.mountPath);
   if (i >= 0) await cambiar('mounts.updateMount', { ...servicio, index: i, values: archivo });
   else await cambiar('mounts.createMount', { ...servicio, values: archivo });
-  if (!montajes.some((m) => m.type === 'bind' && m.mountPath === '/run/axg25/landing.env'))
-    await cambiar('mounts.createMount', { ...servicio, values: { type: 'bind', hostPath: ENV_WEB, mountPath: '/run/axg25/landing.env' } });
+  const claves = { type: 'bind', hostPath: ENV_WEB, mountPath: '/run/axg25/landing.env' };
+  const j = montajes.findIndex((m) => m.type === 'bind' && m.mountPath === claves.mountPath);
+  if (j < 0) await cambiar('mounts.createMount', { ...servicio, values: claves });
+  else if (montajes[j].hostPath !== ENV_WEB) await cambiar('mounts.updateMount', { ...servicio, index: j, values: claves });
 
   // 4. Variables: las del bot se copian sin mostrarlas; lo que ya tenga Helpy se respeta.
   const bot = leerEnv((await leer('services.app.inspectService', { projectName: PROYECTO, serviceName: 'bot' })).env);

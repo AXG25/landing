@@ -144,7 +144,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `CALENDARIO_PRINCIPAL` | Tu calendario de Google (tu correo de Gmail): Helpy solo ve a qué horas estás ocupado | tu correo |
 | `CALENDARIO_LLAMADAS` | El id del calendario «Llamadas AXG25», donde Helpy agenda | termina en `@group.calendar.google.com` |
 | `TZ`, `PORT` | Zona horaria y puerto | `America/Bogota`, `3000` |
-| `ANTHROPIC_API_KEY` | La clave de Claude | no está aquí: Helpy la lee del `.env` de la web, montado en `/run/axg25/landing.env` |
+| `ANTHROPIC_API_KEY` | La clave de Claude | no está aquí: Helpy la lee de `/var/www/landing/claves.env` (lo escribe `deploy.yml` de la web y nunca lo borra), montado en `/run/axg25/landing.env` |
 
 Mientras falte alguna de las tres variables del calendario, Helpy conversa pero
 no agenda: le dice al cliente que tú le escribes y te avisa una vez.

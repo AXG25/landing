@@ -65,8 +65,10 @@ jobs:
             rm -f deploy.tar.gz
             echo "After extract:"
             ls -la .next/standalone/server.js
-            # Mafe's demo chat: Next's standalone server loads this file at start; root-only
-            (umask 077; printf 'ANTHROPIC_API_KEY=%s\nSTATS_FILE=/var/www/landing/stats.json\n' '${{ secrets.ANTHROPIC_API_KEY }}' > .next/standalone/.env.production.local)
+            # Mafe's demo chat: Next's standalone server loads this file at start; root-only.
+            # claves.env lives outside standalone (rewritten in place, never deleted): Helpy mounts it.
+            (umask 077; printf 'ANTHROPIC_API_KEY=%s\nSTATS_FILE=/var/www/landing/stats.json\n' '${{ secrets.ANTHROPIC_API_KEY }}' > claves.env)
+            cp -p claves.env .next/standalone/.env.production.local
             echo "Restarting PM2..."
             pm2 restart ecosystem.config.js --env production || pm2 start ecosystem.config.js --env production
             pm2 save
