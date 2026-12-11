@@ -17,12 +17,12 @@ test('msGrabando: «grabando audio…» dura lo que dura la nota de voz', () => 
   assert.ok(saludo > 7500 && saludo < 8000, `el saludo dio ${saludo} ms`);
 });
 
-test('msEscribiendo: mínimo 2 s, máximo 12 s, ±15 % al azar', () => {
-  assert.equal(msEscribiendo('hola', () => 0.5), 2000);
-  assert.equal(msEscribiendo('x'.repeat(200), () => 0.5), 12000);
-  assert.equal(msEscribiendo('x'.repeat(30), () => 0.5), 6000);   // 30 letras a 5 por segundo
-  assert.equal(msEscribiendo('x'.repeat(30), () => 0), 5100);     // −15 %
-  assert.equal(msEscribiendo('x'.repeat(30), () => 1), 6900);     // +15 %
+test('msEscribiendo: mínimo 1,5 s, máximo 7 s, ±15 % al azar', () => {
+  assert.equal(msEscribiendo('hola', () => 0.5), 1500);
+  assert.equal(msEscribiendo('x'.repeat(200), () => 0.5), 7000);
+  assert.equal(msEscribiendo('x'.repeat(40), () => 0.5), 5000);   // 40 letras a 8 por segundo
+  assert.equal(msEscribiendo('x'.repeat(40), () => 0), 4250);     // −15 %
+  assert.equal(msEscribiendo('x'.repeat(40), () => 1), 5750);     // +15 %
 });
 
 test('ráfaga de 3 mensajes con pausas de 20 s produce un solo lote (espera 25 s)', async (t) => {

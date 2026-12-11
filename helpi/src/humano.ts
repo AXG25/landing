@@ -11,9 +11,10 @@
 import { TOPES } from './config.ts';
 import type { Entrante } from './tipos.ts';
 
-const LETRAS_POR_SEGUNDO = 5;
-const MIN_MS = 2000;
-const MAX_MS = 12_000;
+// Alguien que escribe rápido en el celular: hasta 3 mensajes seguidos tardan como mucho ~21 s.
+const LETRAS_POR_SEGUNDO = 8;
+const MIN_MS = 1500;
+const MAX_MS = 7000;
 const VARIACION = 0.15; // ±15 %, para que no siempre tarde lo mismo
 
 /**
@@ -27,7 +28,7 @@ export function msGrabando(base64: string): number {
 
 /**
  * Cuántos milisegundos mostrar «escribiendo…» antes de enviar `texto`:
- * unas 5 letras por segundo, entre 2 y 12 segundos, con un poco de azar.
+ * unas 8 letras por segundo, entre 1,5 y 7 segundos, con un poco de azar.
  * `azar` se puede cambiar en las pruebas para que el resultado sea fijo.
  */
 export function msEscribiendo(texto: string, azar: () => number = Math.random): number {
