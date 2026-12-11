@@ -23,6 +23,8 @@ const PANEL = 'https://panel.axg25.com/api/trpc/';
 const PROYECTO = 'n8n';                 // el proyecto de EasyPanel donde viven Evolution, el bot y n8n
 const SERVICIO = 'helpi';
 const BASE_DE_DATOS = 'helpi-db';
+// El grupo «Solicitudes de helpy» (solo Abiezer): aquí llegan los avisos de Helpy.
+const GRUPO_AVISOS = '120363436845154766@g.us';
 // El .env de la web (lo escribe el despliegue de la web en el VPS). De ahí sale ANTHROPIC_API_KEY.
 const ENV_WEB = '/var/www/landing/.next/standalone/.env.production.local';
 
@@ -138,7 +140,7 @@ async function desplegar(): Promise<void> {
   // 4. Variables: las del bot se copian sin mostrarlas; lo que ya tenga Helpy se respeta.
   const bot = leerEnv((await leer('services.app.inspectService', { projectName: PROYECTO, serviceName: 'bot' })).env);
   secretos.push(...Object.values(bot));
-  for (const clave of ['EVO_KEY', 'GROUP_JID', 'OPENAI_API_KEY'])
+  for (const clave of ['EVO_KEY', 'OPENAI_API_KEY'])
     if (!bot[clave]?.trim()) throw new Error(`El servicio bot no tiene ${clave}; no puedo copiarla.`);
   const actual = (await leer('services.app.inspectService', servicio)).env ?? '';
   secretos.push(...Object.values(leerEnv(actual)));
@@ -146,7 +148,7 @@ async function desplegar(): Promise<void> {
     EVO_URL: 'http://n8n_evolution-api:8080',
     EVO_KEY: bot.EVO_KEY,
     INSTANCE: 'abi',
-    GROUP_JID: bot.GROUP_JID,
+    GROUP_JID: GRUPO_AVISOS,
     OPENAI_API_KEY: bot.OPENAI_API_KEY,
     DATABASE_URL: databaseUrl,
     TZ: 'America/Bogota',

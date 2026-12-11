@@ -174,10 +174,13 @@ export function crearHerramientas(d: Deps, chat: Chat) {
       return 'Listo: la nota de voz sale después de tu texto.';
     },
 
-    async pasar_a_abiezer({ motivo }) {
-      await d.db.guardarContacto(chat.jid, { estado: 'pausado', silencioHasta: null });
-      await avisar(d, `🙋 ${await nombreDelChat()} necesita que le escribas: ${corto(motivo, 300) ?? 'sin motivo'}. Helpy ya no responde en ese chat. ${enlace}`);
-      return 'Listo: Abiezer queda a cargo. Dile que él le escribe pronto.';
+    async pasar_a_abiezer({ motivo, seguir }) {
+      if (!seguir) await d.db.guardarContacto(chat.jid, { estado: 'pausado', silencioHasta: null });
+      const despues = seguir ? 'Helpy sigue resolviendo sus dudas mientras tanto' : 'Helpy ya no responde en ese chat';
+      await avisar(d, `🙋 ${await nombreDelChat()} necesita que le escribas: ${corto(motivo, 300) ?? 'sin motivo'}. ${despues}. ${enlace}`);
+      return seguir
+        ? 'Listo: Abiezer ya sabe y le escribe pronto. Sigue resolviendo sus dudas, pero eso lo decide él: no lo prometas ni vuelvas a ofrecerlo.'
+        : 'Listo: Abiezer queda a cargo. Dile que él le escribe pronto.';
     },
   };
 

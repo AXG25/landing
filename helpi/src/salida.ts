@@ -76,7 +76,7 @@ export async function enLinea(d: Deps, chat: Chat, enviar: () => Promise<void>):
 }
 
 /**
- * Le avisa algo a Abiezer en el grupo «Mensajes programados». Empieza con 🤖
+ * Le avisa algo a Abiezer en el grupo «Solicitudes de helpy». Empieza con 🤖
  * para que el bot personal no lo tome como una orden. Nunca lanza error: se usa
  * justamente cuando algo ya salió mal.
  */

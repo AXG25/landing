@@ -137,7 +137,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `EVO_URL` | Dirección interna de Evolution API | `http://n8n_evolution-api:8080` |
 | `EVO_KEY` | Clave de Evolution | copiada del servicio `bot` |
 | `INSTANCE` | La instancia de WhatsApp | `abi` |
-| `GROUP_JID` | El grupo donde te llegan los avisos 🤖 | copiada del `bot` |
+| `GROUP_JID` | El grupo donde te llegan los avisos 🤖 | «Solicitudes de helpy» (`GRUPO_AVISOS` en `scripts/desplegar.ts`) |
 | `OPENAI_API_KEY` | Para transcribir notas de voz | copiada del `bot` |
 | `DATABASE_URL` | La base de datos `helpi-db` | la arma el despliegue |
 | `GOOGLE_CUENTA_ROBOT` | La llave de la cuenta robot de Google (el JSON, en una sola línea) | se puso una vez; si la cambias, ver abajo |

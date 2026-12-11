@@ -44,7 +44,7 @@ const ARCHIVO_CLAVES_WEB = '/run/axg25/landing.env';
 
 export interface Config {
   evolution: { url: string; clave: string; instancia: string };
-  grupoAvisos: string;            // id del grupo «Mensajes programados»
+  grupoAvisos: string;            // id del grupo «Solicitudes de helpy»
   openaiClave: string;            // para transcribir audios
   anthropicClave: string;
   baseDeDatos: string;            // DATABASE_URL de Postgres

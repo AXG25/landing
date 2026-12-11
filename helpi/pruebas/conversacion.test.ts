@@ -320,13 +320,26 @@ test('sin calendario conectado las herramientas de agenda responden no disponibl
   assert.equal(m.grupo.filter((g) => g.includes('calendario')).length, 1, 'avisa una sola vez');
 });
 
-test('pasar_a_abiezer pausa el chat', async () => {
-  const m = montar({ guion: [usa('pasar_a_abiezer', { motivo: 'quiere hablar con una persona' }), responde('Listo, Abiezer te escribe pronto.')] });
+test('pasar_a_abiezer con seguir = false pausa el chat', async () => {
+  const m = montar({ guion: [usa('pasar_a_abiezer', { motivo: 'quiere hablar con una persona', seguir: false }), responde('Listo, Abiezer te escribe pronto.')] });
   const c = await chatActivo();
   await m.conv.turno(c.jid, [evento(c.jid, false, 'quiero hablar con una persona')]);
   assert.equal((await db.contactoDe(c.jid))?.estado, 'pausado');
   assert.ok(m.grupo.some((g) => g.includes('quiere hablar con una persona')));
   assert.deepEqual(m.textos.map((t) => t.texto), ['Listo, Abiezer te escribe pronto.']);
+});
+
+test('pasar_a_abiezer con seguir = true avisa y Helpy sigue atendiendo', async () => {
+  const m = montar({ guion: [
+    usa('pasar_a_abiezer', { motivo: 'pide una llamada un domingo', seguir: true }), responde('Eso lo decide Abiezer, él te escribe pronto.'),
+    responde('Sí, un helper puede mandar notas de voz.'),
+  ] });
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, '¿y no puede ser el domingo?')]);
+  assert.equal((await db.contactoDe(c.jid))?.estado, 'activo');
+  assert.ok(m.grupo.some((g) => g.includes('pide una llamada un domingo') && g.includes('sigue resolviendo')));
+  await m.conv.turno(c.jid, [evento(c.jid, false, '¿los helpers mandan audios?')]);
+  assert.deepEqual(m.textos.map((t) => t.texto), ['Eso lo decide Abiezer, él te escribe pronto.', 'Sí, un helper puede mandar notas de voz.']);
 });
 
 test('enviar_nota_de_voz manda el clip después del texto', async () => {

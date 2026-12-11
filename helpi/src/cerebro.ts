@@ -47,7 +47,9 @@ export const HERRAMIENTAS: Tool[] = [
     { nombre: textoOpcional, negocio: textoOpcional, necesidad: textoOpcional, nota: textoOpcional }),
   herramienta('enviar_nota_de_voz', 'Envía una nota de voz corta grabada, además de tu texto.',
     { clip: { type: 'string', enum: [...NOMBRES_CLIPS] } }),
-  herramienta('pasar_a_abiezer', 'Le pasa este chat a Abiezer: le avisa y tú dejas de responder aquí.', { motivo: texto }),
+  herramienta('pasar_a_abiezer',
+    'Le avisa a Abiezer que tiene que escribirle a esta persona. seguir = true si solo falta una decisión suya y tú puedes seguir resolviendo dudas; false para dejar de responder aquí.',
+    { motivo: texto, seguir: { type: 'boolean' } }),
 ];
 
 /**
