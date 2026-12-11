@@ -1,4 +1,4 @@
-# Diagnóstico de solo lectura del VPS (disco y errores de los contenedores). Temporal: se borra al terminar.
+# Diagnóstico de solo lectura del VPS (actividad y errores de Evolution). Temporal: se borra al terminar.
 name: diagnostico
 
 on:
@@ -20,13 +20,15 @@ jobs:
         run: |
           ssh -i ~/.ssh/deploy_key ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
             D=docker; $D ps >/dev/null 2>&1 || D="sudo -n docker"
-            echo "=== disco"; df -h -x tmpfs -x overlay 2>/dev/null; df -i / | tail -1
-            echo "=== docker (uso)"; $D system df 2>&1 | head -8
-            for s in evolution-api evolution-api-db helpi bot; do
-              c=$($D ps -q --filter "name=n8n_${s}\." | head -1)
-              echo "=== $s ($c): errores ultimas 3 h"
-              # solo líneas de error, recortadas: nada de contenido de mensajes ni claves
-              $D logs --since 3h "$c" 2>&1 | grep -iE "error|enospc|no space|fatal|panic|timeout|ECONN|could not" \
-                | sed -E 's/[A-Za-z0-9_-]{24,}/[x]/g' | cut -c1-220 | tail -25
-            done
+            c=$($D ps -q --filter "name=n8n_evolution-api\." | head -1)
+            echo "=== evolution: contenedor $c, arrancó $($D inspect -f '{{.State.StartedAt}}' $c)"
+            # Sin contenido: se corta todo desde el primer "{" o comilla, y se tapan números largos y claves.
+            limpiar() { sed -E 's/\x1b\[[0-9;]*m//g; s/[{"].*//; s/[0-9]{6,}/[n]/g; s/[A-Za-z0-9_-]{24,}/[x]/g' | cut -c1-170; }
+            echo "=== cuántas líneas por tipo (desde que arrancó)"
+            $D logs "$c" 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -oE '(LOG|INFO|WARN|ERROR|DEBUG|VERBOSE|DARK|WEBHOOKS|WEBSOCKET) +\[[A-Za-z]+\]( \[[a-z]+\])?' | sort | uniq -c | sort -rn | head -25
+            echo "=== señales de Baileys / conexión"
+            $D logs "$c" 2>&1 | grep -iE "decrypt|fail|stream|closed|close|reconnect|offline|retry|bad.?mac|session|405|408|428|440|500|503|timed|error" | limpiar | tail -40
+            echo "=== últimas 30 líneas"
+            $D logs --tail 30 "$c" 2>&1 | limpiar
+            echo "=== hora del servidor"; date -u
           EOF
