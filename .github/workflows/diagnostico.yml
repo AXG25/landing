@@ -1,0 +1,37 @@
+# Diagnóstico de solo lectura del VPS (eventos de Baileys en Evolution). Temporal: se borra al terminar.
+name: diagnostico
+
+on:
+  push:
+    branches: [claude/keen-curie-ujphhu]
+    paths: [".github/workflows/diagnostico.yml"]
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+      - name: Esperar a que Evolution lleve unos minutos corriendo
+        run: sleep 150
+      - name: Mirar
+        run: |
+          ssh -i ~/.ssh/deploy_key ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
+            D=docker; $D ps >/dev/null 2>&1 || D="sudo -n docker"
+            c=$($D ps -q --filter "name=n8n_evolution-api\." | head -1)
+            echo "=== evolution: contenedor $c, arrancó $($D inspect -f '{{.State.StartedAt}}' $c); ahora $(date -u +%H:%M:%S)"
+            $D logs "$c" 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' > /tmp/evo.log
+            # Solo el texto fijo de cada evento de Baileys ("msg"), sin contenido: números y claves tapados.
+            msgs() { grep -oE '"msg":"[^"]{0,90}' | sed -E 's/"msg":"//; s/[0-9]{3,}/[n]/g; s/[A-Za-z0-9_-]{20,}/[x]/g'; }
+            echo "=== eventos de Baileys (cuántos de cada uno)"
+            msgs < /tmp/evo.log | sort | uniq -c | sort -rn | head -45
+            echo "=== eventos de Baileys en el último minuto y medio"
+            tail -c 400000 /tmp/evo.log | grep -E "\"time\":" | awk -v t=$(( ($(date +%s) - 90) * 1000 )) 'match($0,/"time":[0-9]+/){ if (substr($0,RSTART+7,RLENGTH-7)+0 > t) print }' | msgs | sort | uniq -c | sort -rn | head -25
+            echo "=== líneas de Baileys por minuto"
+            grep -oE '"time":[0-9]{10}' /tmp/evo.log | cut -c8-17 | awk '{print strftime("%H:%M", $1/1)}' | uniq -c | tail -12
+            rm -f /tmp/evo.log
+          EOF
