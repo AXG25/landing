@@ -1,0 +1,32 @@
+# Diagnóstico de solo lectura del VPS (disco y errores de los contenedores). Temporal: se borra al terminar.
+name: diagnostico
+
+on:
+  push:
+    branches: [claude/keen-curie-ujphhu]
+    paths: [".github/workflows/diagnostico.yml"]
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+      - name: Mirar
+        run: |
+          ssh -i ~/.ssh/deploy_key ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
+            D=docker; $D ps >/dev/null 2>&1 || D="sudo -n docker"
+            echo "=== disco"; df -h -x tmpfs -x overlay 2>/dev/null; df -i / | tail -1
+            echo "=== docker (uso)"; $D system df 2>&1 | head -8
+            for s in evolution-api evolution-api-db helpi bot; do
+              c=$($D ps -q --filter "name=n8n_${s}\." | head -1)
+              echo "=== $s ($c): errores ultimas 3 h"
+              # solo líneas de error, recortadas: nada de contenido de mensajes ni claves
+              $D logs --since 3h "$c" 2>&1 | grep -iE "error|enospc|no space|fatal|panic|timeout|ECONN|could not" \
+                | sed -E 's/[A-Za-z0-9_-]{24,}/[x]/g' | cut -c1-220 | tail -25
+            done
+          EOF
