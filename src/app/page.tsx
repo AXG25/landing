@@ -2,6 +2,7 @@ import Figure from "@/components/landing/Figure";
 import Team from "@/components/landing/Team";
 import ContactForm from "@/components/landing/ContactForm";
 import Play from "@/components/landing/Play";
+import Plans from "@/components/landing/Plans";
 import feet from "@/components/landing/feet.json";
 import StickyCTA from "@/components/landing/StickyCTA";
 import Stats from "@/components/landing/Stats";
@@ -9,6 +10,7 @@ import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import { WORKERS } from "@/components/landing/workers";
 import { Plus } from "lucide-react";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { getRates } from "@/lib/plans";
 
 const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
 
@@ -48,7 +50,16 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   { q: "¿Y si le preguntan algo que no sabe?", a: "No inventa. Responde solo con la información de tu negocio y, si no tiene la respuesta, te pasa la conversación." },
   { q: "¿Necesito saber de tecnología?", a: "No. Nos cuentas cómo atiendes y nosotros lo armamos, lo conectamos y lo cuidamos. Tú solo lo pruebas antes de que empiece a atender." },
   { q: "¿Puedo cambiar precios, horarios o servicios después?", a: "Sí. Nos escribes y lo actualizamos. Además, lo vamos mejorando con lo que preguntan tus clientes." },
-  { q: "¿Cuánto cuesta y en cuánto tiempo queda listo?", a: "Depende de lo que haga tu helper y de cómo atiendes hoy. En una llamada corta por WhatsApp te damos el precio y la fecha de entrega exactos." },
+  {
+    q: "¿Cuánto cuesta y en cuánto tiempo queda listo?",
+    a: (
+      <>
+        Hay cuatro{" "}
+        <a href="#planes" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">planes mensuales</a>
+        , desde 35 USD al mes. La fecha de entrega depende de lo que haga tu helper y de cómo atiendes hoy: te la damos en una llamada corta por WhatsApp.
+      </>
+    ),
+  },
   {
     q: "¿Qué pasa con los datos de mis clientes?",
     a: (
@@ -62,7 +73,8 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 
 const CUSTOM = ["Cobrar a quien está atrasado", "Responder reseñas", "Enviar cotizaciones", "Hacer seguimiento a clientes", "Confirmar entregas"];
 
-export default function Home() {
+export default async function Home() {
+  const rates = await getRates();
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-ground-deep/80 bg-ground/90 backdrop-blur-md">
@@ -71,10 +83,11 @@ export default function Home() {
             AXG25
           </a>
           <div className="flex items-center gap-7">
-            <ul className="hidden items-center gap-7 text-[15px] font-medium text-ink-soft md:flex">
+            <ul className="hidden items-center gap-5 text-[15px] lg:gap-7 font-medium text-ink-soft md:flex">
               <li><a className="transition-colors hover:text-ink" href="#equipo">El equipo</a></li>
               <li><a className="transition-colors hover:text-ink" href="#a-tu-medida">A tu medida</a></li>
               <li><a className="transition-colors hover:text-ink" href="#como-funciona">Cómo funciona</a></li>
+              <li><a className="transition-colors hover:text-ink" href="#planes">Planes</a></li>
               <li><a className="transition-colors hover:text-ink" href="#preguntas">Preguntas</a></li>
             </ul>
             <a
@@ -273,6 +286,22 @@ export default function Home() {
                 </li>
               ))}
             </Play>
+          </div>
+        </section>
+
+        {/* PLANS */}
+        <section id="planes" className="pt-24 sm:pt-36">
+          <div className={wrap}>
+            <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Planes mensuales.</h2>
+            <p className="mt-4 max-w-[48ch] text-[1.1rem] leading-relaxed text-ink-soft">
+              Pagas mes a mes, en dólares. Elige tu moneda para ver cuánto es en la tuya.
+            </p>
+            <Plans rates={rates} />
+            <p className="mt-6 max-w-[62ch] text-[14px] leading-relaxed text-ink-soft">
+              Precios en dólares (USD). En otras monedas el valor es aproximado, con la tasa del día de{" "}
+              <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-ink">ExchangeRate-API</a>
+              . En una llamada corta por WhatsApp te contamos qué incluye cada plan y cuál le sirve a tu negocio.
+            </p>
           </div>
         </section>
 

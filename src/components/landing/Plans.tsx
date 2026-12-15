@@ -1,0 +1,55 @@
+"use client";
+
+import { useState } from "react";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { WORKERS } from "./workers";
+import { whatsappLink } from "@/lib/whatsapp";
+import { convert, CURRENCIES, PLANS, type Currency, type Rates } from "@/lib/plans";
+
+export default function Plans({ rates }: { rates: Rates }) {
+  const [currency, setCurrency] = useState<Currency>("COP");
+
+  return (
+    <>
+      <fieldset className="mt-8">
+        <legend className="text-[14px] font-semibold text-ink">Ver precios en</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {CURRENCIES.map((c) => (
+            <label key={c} className="cursor-pointer">
+              <input type="radio" name="moneda" value={c} checked={currency === c} onChange={() => setCurrency(c)} className="peer sr-only" />
+              <span className="inline-block rounded-full border-2 border-ground-deep px-3.5 py-1.5 text-[14px] transition-colors hover:border-ink-soft peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt">
+                {c}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {PLANS.map((p, i) => (
+          <li key={p.name} className="flex flex-col rounded-[28px] bg-paper p-6 sm:p-7">
+            <h3 className="display flex items-center gap-3 text-[1.6rem]">
+              <span aria-hidden className="size-3.5 shrink-0 rounded-full border-2 border-ink" style={{ background: WORKERS[i].color }} />
+              {p.name}
+            </h3>
+            <p className="mt-6 flex items-baseline gap-2">
+              {/* the server's and the browser's number formatting can differ by a space */}
+              <span suppressHydrationWarning className="display text-[clamp(2.2rem,4vw,2.6rem)]">{convert(p.usd, currency, rates)}</span>
+              <span className="text-[15px] font-semibold">{currency}</span>
+            </p>
+            <p className="mt-1 text-[14px] text-ink-soft">al mes{currency !== "USD" && ` · ${p.usd} USD`}</p>
+            <a
+              href={whatsappLink(`Hola, me interesa el plan ${p.name} (${p.usd} USD al mes).`)}
+              target="_blank"
+              rel="noopener"
+              className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+            >
+              <WhatsAppIcon className="size-4" />
+              Quiero el {p.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
