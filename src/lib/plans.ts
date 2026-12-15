@@ -1,9 +1,9 @@
-// monthly plans, priced in US dollars (owner, 2026-12-15)
+// monthly plans, priced in US dollars, and how many customers each attends (owner, 2026-12-15)
 export const PLANS = [
-  { name: "Básico", usd: 35 },
-  { name: "Estándar", usd: 60 },
-  { name: "Pro", usd: 110 },
-  { name: "Plus", usd: 200 },
+  { name: "Básico", usd: 35, perDay: 10, perMonth: 300 },
+  { name: "Estándar", usd: 60, perDay: 25, perMonth: 750 },
+  { name: "Pro", usd: 110, perDay: 50, perMonth: 1500 },
+  { name: "Plus", usd: 200, perDay: 100, perMonth: 3000 },
 ];
 
 export const CURRENCIES = ["COP", "USD", "EUR", "MXN", "PEN", "CLP"] as const;
@@ -27,7 +27,7 @@ export async function getRates(): Promise<Rates> {
   }
 }
 
-const number = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0, useGrouping: "always" });
+export const number = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0, useGrouping: "always" });
 
 /** A dollar price in another currency, as the page shows it: "122.298". */
 export const convert = (usd: number, currency: Currency, rates: Rates) => number.format(usd * rates[currency]);

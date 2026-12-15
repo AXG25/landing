@@ -22,7 +22,7 @@ Leads arrive through the contact form, which opens WhatsApp with a prefilled mes
 - Next.js 16 app router, Tailwind 4, framer-motion; deployed via GitHub Actions to the VPS (PM2, port 3001). Spanish-language site.
 - Workers offered (owner-confirmed 2026-12-02): appointment booking, food/order taking, answering customer questions (e.g. before a tattoo), phone-call answering agents, e-commerce store administration, inventory administration, plus any custom worker on request.
 - Removed by owner decision (2026-12-02): ROI calculator, YouTube demo embeds, Stripe checkout.
-- Monthly plans, back at the owner's request (2026-12-15): Básico 35, Estándar 60, Pro 110, Plus 200 USD a month (src/lib/plans.ts), shown in COP by default with a currency picker on the day's rate. What each plan includes is not defined yet, so the page promises nothing per plan.
+- Monthly plans, back at the owner's request (2026-12-15): Básico 35, Estándar 60, Pro 110, Plus 200 USD a month (src/lib/plans.ts), shown in COP by default with a currency picker on the day's rate. Each plan attends up to 10 / 25 / 50 / 100 customers a day, about 300 / 750 / 1.500 / 3.000 a month; nothing else per plan is defined yet, so the page promises nothing more.
 - WhatsApp number for the contact form: +57 302 547 9797 (src/lib/whatsapp.ts).
 
 ## Brand Commitments

@@ -4,7 +4,7 @@ import { useState } from "react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { WORKERS } from "./workers";
 import { whatsappLink } from "@/lib/whatsapp";
-import { convert, CURRENCIES, PLANS, type Currency, type Rates } from "@/lib/plans";
+import { convert, CURRENCIES, number, PLANS, type Currency, type Rates } from "@/lib/plans";
 
 export default function Plans({ rates }: { rates: Rates }) {
   const [currency, setCurrency] = useState<Currency>("COP");
@@ -38,11 +38,14 @@ export default function Plans({ rates }: { rates: Rates }) {
               <span className="text-[15px] font-semibold">{currency}</span>
             </p>
             <p className="mt-1 text-[14px] text-ink-soft">al mes{currency !== "USD" && ` · ${p.usd} USD`}</p>
+            <p className="mt-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
+              <b className="font-semibold text-ink">Hasta {p.perDay} clientes al día</b>, unos {number.format(p.perMonth)} al mes.
+            </p>
             <a
               href={whatsappLink(`Hola, me interesa el plan ${p.name} (${p.usd} USD al mes).`)}
               target="_blank"
               rel="noopener"
-              className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+              className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
             >
               <WhatsAppIcon className="size-4" />
               Quiero el {p.name}
