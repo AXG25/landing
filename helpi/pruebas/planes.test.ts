@@ -31,5 +31,6 @@ test('la ficha da los mismos planes que cotizar, por mes y sin topes por día', 
   for (const p of PLANES) assert.ok(FICHA.includes(`${p.nombre}, ${p.usd} USD (hasta ${miles(p.clientes)}`), p.nombre);
   assert.match(FICHA, /Para más de 3\.600 clientes al mes hay un plan Personalizado/);
   assert.doesNotMatch(FICHA, /al día/);
-  assert.match(FICHA, /pago único de instalación.*60 USD en Básico y Estándar.*entre 110 y 200 USD en Pro y Plus/);
+  assert.match(FICHA, /pago único de instalación de 60 USD, en cualquier plan\. Si paga 3 meses por adelantado, la instalación es gratis/);
+  assert.match(FICHA, /Contestar llamadas .* va aparte y cuesta más/);
 });
