@@ -38,14 +38,14 @@ export default function Plans({ rates }: { rates: Rates }) {
               <span className="text-[15px] font-semibold">{currency}</span>
             </p>
             <p className="mt-1 text-[14px] text-ink-soft">al mes{currency !== "USD" && ` · ${p.usd} USD`}</p>
-            <p className="mt-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
-              <b className="font-semibold text-ink">Hasta {p.perDay} clientes al día</b>, <span className="whitespace-nowrap">unos {number.format(p.perMonth)} al mes.</span>
+            <p className="mt-6 mb-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
+              <b className="font-semibold text-ink">Atiende hasta <span className="whitespace-nowrap">{p.perDay} clientes al día</span></b>, <span className="whitespace-nowrap">unos {number.format(p.perMonth)} al mes.</span>
             </p>
             <a
               href={whatsappLink(`Hola, me interesa el plan ${p.name} (${p.usd} USD al mes).`)}
               target="_blank"
               rel="noopener"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] sm:self-start sm:px-4 sm:py-2 font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+              className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] sm:self-start sm:px-4 sm:py-2 font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
             >
               <WhatsAppIcon className="size-4" />
               Quiero el {p.name}

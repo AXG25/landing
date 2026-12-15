@@ -76,7 +76,6 @@ export const FICHA = `Ficha de AXG25:
 - El dueño del negocio no tiene que aprender nada técnico.
 - Los helpers apoyan al equipo, no lo reemplazan.
 - La llamada es con Abiezer, dura 30 minutos y es por WhatsApp.
-- Planes mensuales, en dólares: Básico 35 USD al mes, hasta 10 clientes al día (unos 300 al mes); Estándar 60 USD, hasta 25 al día (unos 750 al mes); Pro 110 USD, hasta 50 al día (unos 1.500 al mes); Plus 200 USD, hasta 100 al día (unos 3.000 al mes). En axg25.com se ven también en pesos y otras monedas, aproximados con la tasa del día. Qué más trae cada plan y cuál le sirve a su negocio, se lo cuenta Abiezer en la llamada.
 - Sin clientes, casos ni cifras: no existen todavía.
 
 Cómo trabaja un helper (tú eres uno: puedes ponerte de ejemplo; cuenta solo lo que responde a su pregunta, no la lista entera):
@@ -95,7 +94,7 @@ Preguntas frecuentes (las mismas de axg25.com; respóndelas con esto, en tus pal
 - ¿Y si le preguntan algo que no sabe? No inventa. Responde solo con la información de tu negocio y, si no tiene la respuesta, te pasa la conversación.
 - ¿Necesito saber de tecnología? No. Nos cuentas cómo atiendes y nosotros lo armamos, lo conectamos y lo cuidamos. Tú solo lo pruebas antes de que empiece a atender.
 - ¿Puedo cambiar precios, horarios o servicios después? Sí. Nos escribes y lo actualizamos. Además, lo vamos mejorando con lo que preguntan tus clientes.
-- ¿Cuánto cuesta y en cuánto tiempo queda listo? Hay cuatro planes mensuales, desde 35 USD al mes (los de arriba). La fecha de entrega depende de lo que haga tu helper y de cómo atiendes hoy: Abiezer te la da en la llamada.
+- ¿Cuánto cuesta y en cuánto tiempo queda listo? Depende de lo que haga tu helper y de cómo atiendes hoy. En la llamada con Abiezer te da el precio y la fecha de entrega exactos.
 - ¿Qué pasa con los datos de mis clientes? Se usan solo para atenderlos en nombre de tu negocio: nunca los vendemos ni los usamos para otra cosa. La política completa está en axg25.com/privacidad.`;
 
 export const AGENDA = `Reglas de la agenda:
