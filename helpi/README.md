@@ -18,17 +18,18 @@ Lo que la hace distinta de un bot cualquiera:
   antes de contestar todo junto. Si la persona escribe mientras Helpy piensa,
   esa respuesta no sale y contesta todo junto (salvo que ya haya agendado).
 - **Resuelve dudas, también después de agendar:** las preguntas frecuentes de la
-  web, los planes mensuales (de 35 a 200 USD), qué hace cada helper y cómo
+  web, los planes mensuales (de 35 a 200 USD, de 400 a 3.500 clientes al mes)
+  y el Personalizado, que cotiza con la herramienta `cotizar` (`src/planes.ts`), qué hace cada helper y cómo
   trabaja uno (se pone de ejemplo). Lo que
   depende del negocio (plazo, integraciones) lo responde hasta donde
   sabe y deja el detalle para la llamada.
-- **Entiende notas de voz** (las transcribe) y a veces responde con notas de voz
+- **Entiende notas de voz** (las transcribe con gpt-4o-mini-transcribe) y a veces responde con notas de voz
   cortas grabadas con la voz de Andrea. La de «agendada» sale sola cada vez que
   agenda.
 - **Recuerda a cada persona:** nombre, negocio, lo que necesita y toda la
   conversación.
 - **No se deja manipular:** no revela sus instrucciones, no inventa precios (solo da los
-  de los planes) ni clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
+  de los planes y lo que calcula `cotizar`) ni clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
   por una revisión automática antes de salir (ver `src/guardia.ts`), y hay una
   prueba con 21 intentos de engaño (y 4 dudas que debe responder) que corre
   contra Claude en cada cambio.
@@ -123,6 +124,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `src/evolution.ts` | Habla con Evolution API (enviar, marcar leído, bajar audios). |
 | `src/calendario.ts` | Habla con Google Calendar usando la cuenta robot. |
 | `src/transcribir.ts` | Convierte las notas de voz en texto (OpenAI). |
+| `src/planes.ts` | Los planes mensuales y la cotización del Personalizado (67 % de ganancia, TRM del día). |
 | `src/clips.ts`, `src/voz.ts`, `voz/*.mp3` | Las 6 notas de voz grabadas y su texto. |
 | `scripts/generar-voces.ts` | Graba las notas de voz con ElevenLabs (voz de Andrea). |
 | `scripts/desplegar.ts` | Arma Helpy en un solo archivo y lo sube a EasyPanel. |

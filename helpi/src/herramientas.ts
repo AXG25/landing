@@ -10,6 +10,7 @@ import { REGLAS, TOPES } from './config.ts';
 import { espaciosLibres, formatear, isoColombia, validarEspacio } from './agenda.ts';
 import { avisar, numeroDe, type Chat } from './salida.ts';
 import { NOMBRES_CLIPS, type NombreClip } from './clips.ts';
+import { cotizacion, trmDeHoy } from './planes.ts';
 import type { Deps, Intervalo } from './tipos.ts';
 
 const MIN = 60_000;
@@ -181,6 +182,10 @@ export function crearHerramientas(d: Deps, chat: Chat) {
       return seguir
         ? 'Listo: Abiezer ya sabe y le escribe pronto. Sigue resolviendo sus dudas, pero eso lo decide él: no lo prometas ni vuelvas a ofrecerlo.'
         : 'Listo: Abiezer queda a cargo. Dile que él le escribe pronto.';
+    },
+
+    async cotizar({ clientes_al_mes }) {
+      return cotizacion(clientes_al_mes, () => trmDeHoy());
     },
   };
 
