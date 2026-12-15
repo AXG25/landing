@@ -85,6 +85,8 @@ const AUDIO_ESCRITO = /^[ \t]*[([][ \t]*(nota de voz|audio)\b.*$/gimu;
 const MARCA_DE_AUDIO = /^[ \t]*[([][ \t]*(nota de voz|audio)\b[^)\]\n]*[)\]][ \t]*:?[ \t]*/gimu;
 
 // ✋ puede venir con tono de piel (✋🏽) o con el selector de emoji (U+FE0F).
+// A veces el modelo copia las etiquetas con que le llega el chat; se quitan en vez de botar la respuesta.
+const ETIQUETAS_DEL_CHAT = /<\/?(?:cliente|abiezer)>/gi;
 const EMOJIS_DE_CONTROL = new RegExp(`${EMOJI.arranca}|${EMOJI.para}[\\u{FE0F}\\u{1F3FB}-\\u{1F3FF}]*`, 'gu');
 
 /**
@@ -104,7 +106,7 @@ export function notaDeReintento(motivo: string): string {
 export function revisarSalida(t: string, prompt: string):
   { ok: true; burbujas: string[] } | { ok: false; motivo: string } {
   // Helpy nunca le manda 📲 ni ✋ al cliente: le cambiarían el estado del chat.
-  const sinEmojis = t.replace(EMOJIS_DE_CONTROL, '');
+  const sinEmojis = t.replace(ETIQUETAS_DEL_CHAT, '').replace(EMOJIS_DE_CONTROL, '');
   const sinAudio = sinEmojis.replace(AUDIO_ESCRITO, '').trim() ? sinEmojis.replace(AUDIO_ESCRITO, '') : sinEmojis.replace(MARCA_DE_AUDIO, '');
   const texto = sinAudio.replace(/[ \t]{2,}/g, ' ').trim();
 

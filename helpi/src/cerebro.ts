@@ -50,6 +50,9 @@ export const HERRAMIENTAS: Tool[] = [
   herramienta('pasar_a_abiezer',
     'Le avisa a Abiezer que tiene que escribirle a esta persona. seguir = true si solo falta una decisión suya y tú puedes seguir resolviendo dudas; false para dejar de responder aquí.',
     { motivo: texto, seguir: { type: 'boolean' } }),
+  herramienta('cotizar',
+    'El plan y el precio para cierto número de clientes al mes (si te dicen clientes al día, multiplica por 30). Úsala antes de dar el precio del plan Personalizado: nunca lo calcules tú.',
+    { clientes_al_mes: { type: 'integer' } }),
 ];
 
 /**

@@ -69,14 +69,14 @@ test('error de Evolution no incluye la clave', async () => {
   });
 });
 
-test('transcribir manda multipart con whisper-1 y es', async () => {
+test('transcribir manda multipart con gpt-4o-mini-transcribe y es', async () => {
   const f = fetchFalso({ text: '  quiero agendar el martes  ' });
   assert.equal(await transcribir('T2dnUw==', 'CLAVE-OPENAI', f.fn), 'quiero agendar el martes');
   const [p] = f.peticiones;
   assert.equal(p.url, 'https://api.openai.com/v1/audio/transcriptions');
   assert.equal(cabecera(p, 'authorization'), 'Bearer CLAVE-OPENAI');
   const form = p.init.body as FormData;
-  assert.equal(form.get('model'), 'whisper-1');
+  assert.equal(form.get('model'), 'gpt-4o-mini-transcribe');
   assert.equal(form.get('language'), 'es');
   const archivo = form.get('file') as File;
   assert.equal(archivo.name, 'audio.ogg');

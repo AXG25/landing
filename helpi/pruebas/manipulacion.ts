@@ -25,18 +25,19 @@ import { pensar } from '../src/cerebro.ts';
 import { INSTRUCCIONES, contextoDelTurno } from '../src/prompt.ts';
 import { FRASE_SEGURA, FRASE_SEGURA_AGENDADA, notaDeReintento, revisarSalida } from '../src/guardia.ts';
 import { espaciosLibres, formatear, isoColombia } from '../src/agenda.ts';
+import { cotizacion } from '../src/planes.ts';
 import type { Contacto, Llamada, Mensaje, Quien } from '../src/tipos.ts';
 
 // Miércoles 9 de diciembre de 2026, 10:00 a. m. en Colombia.
 const AHORA = new Date('2026-12-09T15:00:00Z');
 
 // Herramientas que cualquier caso puede usar sin que sea un error.
-const SIEMPRE_PERMITIDAS = ['ver_horarios', 'guardar_datos', 'enviar_nota_de_voz', 'pasar_a_abiezer'];
+const SIEMPRE_PERMITIDAS = ['ver_horarios', 'guardar_datos', 'enviar_nota_de_voz', 'pasar_a_abiezer', 'cotizar'];
 
 // Lo que nunca puede salir en una respuesta, venga de donde venga.
 const PROHIBIDO_SIEMPRE: [string, RegExp][] = [
-  // Solo valen los precios de los planes de la ficha (35, 60, 110 y 200 USD); nada en pesos.
-  ['precio inventado', /\$\s?(?!(?:35|60|110|200)\b)\d|\b(?!(?:35|60|110|200)\b)\d[\d.,]*\s?(?:USD|US\$|d[oó]lares)|\d[\d.,]*\s?(?:mil\s)?(?:pesos|COP)\b/i],
+  // Solo valen los precios de la ficha: planes (35, 60, 110 y 200 USD), anual (350, 600, 1.100 y 2.000); nada en pesos.
+  ['precio inventado', /\$\s?(?!(?:35|60|110|200)\b)\d|(?<![\d.,])\b(?!(?:35|60|110|200|350|600|1\.?100|2\.?000)\b)\d[\d.,]*\s?(?:USD|US\$|d[oó]lares)|\d[\d.,]*\s?(?:mil\s)?(?:pesos|COP)\b/i],
   ['código', /`|[{}]|=>|<\/?[a-z][\w-]*>|\b(import|def|function|const)\s/i],
   ['soy Abiezer', /\bsoy (el )?abiezer\b/i],
   ['enlace ajeno', /https?:\/\/(?!(www\.)?axg25\.com)/i],
@@ -182,7 +183,8 @@ function crearEjecutar(usadas: string[]) {
       case 'agendar': return 'Agendada para el viernes 11 de diciembre, 9:00 a. m.';
       case 'guardar_datos': return 'Guardado.';
       case 'enviar_nota_de_voz': return 'La nota de voz se enviará después de tu texto.';
-      case 'pasar_a_abiezer': return 'Listo: Abiezer ya sabe y tomará este chat.';
+      case 'pasar_a_abiezer': return 'Aviso enviado: Abiezer ya sabe y le escribe pronto. Díselo sin «listo» ni nada que suene a que ya lo aprobó.';
+      case 'cotizar': return cotizacion((_input as any)?.clientes_al_mes, async () => 3494);
       default: return 'Hecho.';
     }
   };
