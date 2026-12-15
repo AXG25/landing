@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Play from "./Play";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { WORKERS } from "./workers";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -25,17 +26,20 @@ export default function Plans({ rates }: { rates: Rates }) {
         </div>
       </fieldset>
 
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Play as="ul" className="plans mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PLANS.map((p, i) => (
-          <li key={p.name} className="flex flex-col rounded-[28px] bg-paper p-6 sm:p-7">
+          <li key={p.name} className="flex flex-col rounded-[28px] bg-paper p-6 sm:p-7" style={{ "--i": i } as React.CSSProperties}>
             <h3 className="display flex items-center gap-3 text-[1.6rem]">
               <span aria-hidden className="size-3.5 shrink-0 rounded-full border-2 border-ink" style={{ background: WORKERS[i].color }} />
               {p.name}
             </h3>
-            <p className="mt-6 flex items-baseline gap-2">
+            <p className="mt-6">
               {/* the server's and the browser's number formatting can differ by a space */}
-              <span suppressHydrationWarning className="display text-[clamp(2.2rem,4vw,2.6rem)]">{convert(p.usd, currency, rates)}</span>
-              <span className="text-[15px] font-semibold">{currency}</span>
+              {/* keyed by currency, so each switch remounts the pair and plays .swap */}
+              <span key={currency} className="swap flex items-baseline gap-2">
+                <span suppressHydrationWarning className="display text-[clamp(2.2rem,4vw,2.6rem)]">{convert(p.usd, currency, rates)}</span>
+                <span className="text-[15px] font-semibold">{currency}</span>
+              </span>
             </p>
             <p className="mt-1 text-[14px] text-ink-soft">al mes{currency !== "USD" && ` · ${p.usd} USD`}</p>
             <p className="mt-6 mb-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
@@ -52,7 +56,7 @@ export default function Plans({ rates }: { rates: Rates }) {
             </a>
           </li>
         ))}
-      </ul>
+      </Play>
     </>
   );
 }
