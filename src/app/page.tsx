@@ -11,7 +11,7 @@ import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import { WORKERS } from "@/components/landing/workers";
 import { Plus } from "lucide-react";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
-import { getRates } from "@/lib/plans";
+import { getRates, number, PLANS } from "@/lib/plans";
 
 const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
 
@@ -65,7 +65,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
       <>
         Hay cuatro{" "}
         <a href="#planes" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">planes mensuales</a>
-        , desde 35 USD al mes. La fecha de entrega depende de lo que haga tu helper y de cómo atiendes hoy: te la damos en una llamada corta por WhatsApp.
+        , desde 35 USD al mes, y uno personalizado si atiendes a más de {number.format(PLANS.at(-1)!.perMonth)} clientes al mes. La fecha de entrega depende de lo que haga tu helper y de cómo atiendes hoy: te la damos en una llamada corta por WhatsApp.
       </>
     ),
   },

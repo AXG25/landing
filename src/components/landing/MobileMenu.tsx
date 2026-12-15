@@ -12,7 +12,7 @@ export default function MobileMenu({ links }: { links: [href: string, label: str
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         aria-label="Abrir menú"
-        className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ground-deep text-ink transition-colors hover:border-ink-soft md:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ground-deep text-ink transition-[border-color,scale] duration-200 hover:border-ink-soft active:scale-[0.97] md:hidden"
       >
         <Menu aria-hidden className="size-5" />
       </SheetTrigger>
@@ -26,11 +26,11 @@ export default function MobileMenu({ links }: { links: [href: string, label: str
           document.querySelector(pending.current)?.scrollIntoView();
           pending.current = null;
         }}
-        className="gap-0 border-ground-deep bg-ground px-4 pb-6 text-ink [&>button:last-child]:top-2.5 [&>button:last-child]:right-4 [&>button:last-child]:flex [&>button:last-child]:size-11 [&>button:last-child]:items-center [&>button:last-child]:justify-center [&>button:last-child]:rounded-full [&>button:last-child]:border-2 [&>button:last-child]:border-ground-deep [&>button:last-child]:opacity-100 [&>button:last-child]:focus:ring-0 [&>button:last-child]:focus:ring-offset-0 [&>button:last-child>svg]:size-5">
+        className="menu-sheet gap-0 border-ground-deep bg-ground px-4 pb-6 text-ink [&>button:last-child]:top-2.5 [&>button:last-child]:right-4 [&>button:last-child]:flex [&>button:last-child]:size-11 [&>button:last-child]:items-center [&>button:last-child]:justify-center [&>button:last-child]:rounded-full [&>button:last-child]:border-2 [&>button:last-child]:border-ground-deep [&>button:last-child]:opacity-100 [&>button:last-child]:focus:ring-0 [&>button:last-child]:focus:ring-offset-0 [&>button:last-child>svg]:size-5">
         <SheetTitle className="display flex h-16 items-center text-[1.6rem] tracking-[-0.04em]">AXG25</SheetTitle>
         <ul className="border-t-2 border-ink">
-          {links.map(([href, label]) => (
-            <li key={href} className="border-b border-ink/15">
+          {links.map(([href, label], i) => (
+            <li key={href} className="border-b border-ink/15" style={{ "--i": i } as React.CSSProperties}>
               {/* the open sheet locks the page's scroll, so the jump waits for it to close (onCloseAutoFocus) */}
               <a
                 href={href}
