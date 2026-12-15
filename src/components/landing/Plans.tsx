@@ -5,7 +5,7 @@ import Play from "./Play";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { WORKERS } from "./workers";
 import { whatsappLink } from "@/lib/whatsapp";
-import { convert, CURRENCIES, number, PLANS, type Currency, type Rates } from "@/lib/plans";
+import { convert, CURRENCIES, number, PLANS, SETUP_USD, type Currency, type Rates } from "@/lib/plans";
 
 export default function Plans({ rates }: { rates: Rates }) {
   const [currency, setCurrency] = useState<Currency>("COP");
@@ -26,6 +26,12 @@ export default function Plans({ rates }: { rates: Rates }) {
         </div>
       </fieldset>
 
+      <p className="mt-6 text-[15px] leading-snug text-ink-soft">
+        Instalación única de <span suppressHydrationWarning className="whitespace-nowrap font-semibold text-ink">{convert(SETUP_USD, currency, rates)} {currency}</span>
+        {currency !== "USD" && ` (${SETUP_USD} USD)`}.{" "}
+        <b className="font-semibold text-ink">Gratis si pagas 3 meses por adelantado.</b>
+      </p>
+
       <Play as="ul" className="plans mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PLANS.map((p, i) => (
           <li key={p.name} className="flex flex-col rounded-[28px] bg-paper p-6 sm:p-7" style={{ "--i": i } as React.CSSProperties}>
@@ -43,12 +49,9 @@ export default function Plans({ rates }: { rates: Rates }) {
               </span>
             </p>
             <p className="mt-1 text-[14px] text-ink-soft">al mes{currency !== "USD" && ` · ${p.usd} USD`}</p>
-            <div className="mt-6 mb-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
-              <p className="font-semibold text-ink">Atiende hasta <span className="whitespace-nowrap">{number.format(p.perMonth)} clientes al mes.</span></p>
-              <p className="mt-1">
-                Instalación única: <span suppressHydrationWarning className="whitespace-nowrap">{convert(p.setup, currency, rates)} {currency}</span>
-              </p>
-            </div>
+            <p className="mt-6 mb-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
+              <b className="font-semibold text-ink">Atiende hasta <span className="whitespace-nowrap">{number.format(p.perMonth)} clientes al mes.</span></b>
+            </p>
             <a
               href={whatsappLink(`Hola, me interesa el plan ${p.name} (desde ${p.usd} USD al mes).`)}
               target="_blank"

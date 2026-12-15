@@ -10,8 +10,8 @@ Precios **desde**, en dólares, mes a mes. Todos incluyen lo mismo; cambia cuán
 |---|---|---|---|---|---|
 | Básico | 35 USD | 60 USD | 450 | 11,9 USD | 66 % (23 USD) |
 | Estándar | 60 USD | 60 USD | 900 | 19,7 USD | 67 % (40 USD) |
-| Pro | 110 USD | 110 USD | 1.800 | 35,2 USD | 68 % (75 USD) |
-| Plus | 200 USD | 200 USD | 3.600 | 66,2 USD | 67 % (134 USD) |
+| Pro | 110 USD | 60 USD | 1.800 | 35,2 USD | 68 % (75 USD) |
+| Plus | 200 USD | 60 USD | 3.600 | 66,2 USD | 67 % (134 USD) |
 | Personalizado | según volumen | según el trabajo | más de 3.600 | fórmula abajo | ~67 % |
 
 Regla de Abi: cada plan, también el Personalizado, deja cerca del **67 % del precio como ganancia** (precio = costo ÷ 0,33).
@@ -83,9 +83,33 @@ Por minuto de audio. Salen de comparadores; no se confirmaron en las páginas of
 
 Decidido por Abi el 2026-12-15:
 
-- Pago único de instalación, más o menos una mensualidad: **60 USD** Básico y Estándar, **110 USD** Pro, **200 USD** Plus.
-- Abi dijo "entre 110 y 200 USD para Pro y Plus"; en la web quedó Pro 110 y Plus 200, una mensualidad cada uno.
-- Personalizado: se cotiza aparte, según el trabajo.
+- Pago único de instalación de **60 USD**, igual para todos los planes: armar un helper cuesta casi lo mismo sea Básico o Plus.
+- **Gratis si pagan 3 meses por adelantado.** Esto sí va en la web.
+- El Personalizado se cotiza aparte, según el trabajo.
 - **Los 3 pilotos no pagan instalación.** Esto no va en la web.
 - Cubre el montaje: llamada, armar el helper con sus precios y horarios, VPS, conectar el número de Meta, audios pregrabados y pruebas. El soporte después ya va en la mensualidad.
 - Se cobra antes de empezar a armar.
+
+## Llamadas
+
+Se queda en la web que los helpers "contestan llamadas". No van en los planes porque valen más; Helpy lo explica cuando pregunten. Su precio está pendiente.
+
+## Plan anual (propuesta, sin decidir)
+
+Para quien pida descuento. Paga el año por adelantado, y la instalación va gratis porque son más de 3 meses. Los cupos siguen siendo por mes. No va en la web todavía.
+
+Ganancia en el año, con los costos de arriba (costo × 12):
+
+| Plan | Mes a mes (12 × precio) | A) 2 meses gratis: pagas 10 | B) 1 mes gratis: pagas 11 |
+|---|---|---|---|
+| Básico | 420 USD · 66 % | 350 USD · 59 % | 385 USD · 63 % |
+| Estándar | 720 USD · 67 % | 600 USD · 61 % | 660 USD · 64 % |
+| Pro | 1.320 USD · 68 % | 1.100 USD · 62 % | 1.210 USD · 65 % |
+| Plus | 2.400 USD · 67 % | 2.000 USD · 60 % | 2.200 USD · 64 % |
+
+Recomendación:
+
+- Ofrecer **B (pagas 11, recibes 12)** como descuento normal.
+- Dejar **A (pagas 10, recibes 12)** como lo máximo que se cede al negociar.
+- Las dos dan la plata del año por adelantado y un cliente que se queda 12 meses.
+- Antes de ofrecerlo, decidir qué pasa si alguien cancela a mitad de año: devolución o no.
