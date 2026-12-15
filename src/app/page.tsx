@@ -299,7 +299,7 @@ export default async function Home() {
             <Plans rates={rates} />
             <p className="mt-6 max-w-[62ch] text-[14px] leading-relaxed text-ink-soft">
               Precios en dólares (USD). En otras monedas el valor es aproximado, con la tasa del día de{" "}
-              <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-ink">ExchangeRate-API</a>
+              <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" className="whitespace-nowrap underline underline-offset-4 hover:text-ink">ExchangeRate-API</a>
               . En una llamada corta por WhatsApp te contamos qué incluye cada plan y cuál le sirve a tu negocio.
             </p>
           </div>

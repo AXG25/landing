@@ -13,11 +13,11 @@ export default function Plans({ rates }: { rates: Rates }) {
     <>
       <fieldset className="mt-8">
         <legend className="text-[14px] font-semibold text-ink">Ver precios en</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           {CURRENCIES.map((c) => (
             <label key={c} className="cursor-pointer">
               <input type="radio" name="moneda" value={c} checked={currency === c} onChange={() => setCurrency(c)} className="peer sr-only" />
-              <span className="inline-block rounded-full border-2 border-ground-deep px-3.5 py-1.5 text-[14px] transition-colors hover:border-ink-soft peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt">
+              <span className="block rounded-full border-2 border-ground-deep px-3.5 py-2.5 text-center text-[14px] sm:inline-block sm:py-1.5 transition-colors hover:border-ink-soft peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt">
                 {c}
               </span>
             </label>
@@ -39,13 +39,13 @@ export default function Plans({ rates }: { rates: Rates }) {
             </p>
             <p className="mt-1 text-[14px] text-ink-soft">al mes{currency !== "USD" && ` · ${p.usd} USD`}</p>
             <p className="mt-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
-              <b className="font-semibold text-ink">Hasta {p.perDay} clientes al día</b>, unos {number.format(p.perMonth)} al mes.
+              <b className="font-semibold text-ink">Hasta {p.perDay} clientes al día</b>, <span className="whitespace-nowrap">unos {number.format(p.perMonth)} al mes.</span>
             </p>
             <a
               href={whatsappLink(`Hola, me interesa el plan ${p.name} (${p.usd} USD al mes).`)}
               target="_blank"
               rel="noopener"
-              className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] sm:self-start sm:px-4 sm:py-2 font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
             >
               <WhatsAppIcon className="size-4" />
               Quiero el {p.name}
