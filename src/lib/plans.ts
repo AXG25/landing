@@ -7,6 +7,15 @@ export const PLANS = [
   { name: "Plus", usd: 200, perMonth: 3600 },
 ];
 
+// annual plan: pay 10 months up front, get 12; installation is free with it (owner, 2026-12-15)
+export const ANNUAL_MONTHS = 10;
+
+// one-time installation for every plan, waived when the customer pays 3 months up front (owner, 2026-12-15)
+export const SETUP_USD = 60;
+
+// every plan includes the same; calls, receiving images and voice notes that are not pre-recorded are not included (owner, 2026-12-15)
+export const INCLUDED = ["Responde mensajes", "Escucha audios", "Envía imágenes", "Soporte incluido"];
+
 export const CURRENCIES = ["COP", "USD", "EUR", "MXN", "PEN", "CLP"] as const;
 export type Currency = (typeof CURRENCIES)[number];
 export type Rates = Record<Currency, number>;

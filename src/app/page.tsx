@@ -11,7 +11,8 @@ import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import { WORKERS } from "@/components/landing/workers";
 import { Plus } from "lucide-react";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
-import { getRates, number, PLANS } from "@/lib/plans";
+import { getRates, INCLUDED, number, PLANS } from "@/lib/plans";
+import { Check } from "lucide-react";
 
 const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
 
@@ -300,15 +301,24 @@ export default async function Home() {
         {/* PLANS */}
         <section id="planes" className="pt-24 sm:pt-36">
           <div className={wrap}>
-            <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Planes mensuales.</h2>
+            <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Planes y precios.</h2>
             <p className="mt-4 max-w-[48ch] text-[1.1rem] leading-relaxed text-ink-soft">
-              Pagas mes a mes, en dólares. Elige tu moneda para ver cuánto es en la tuya.
+              Todos incluyen lo mismo y cambian en cuántos clientes atiende tu helper. Pagas mes a mes o el año por adelantado, en dólares.
             </p>
+            <ul aria-label="Todos los planes incluyen" className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-[15px] font-semibold text-ink sm:flex sm:flex-wrap sm:gap-x-7">
+              {INCLUDED.map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <Check aria-hidden strokeWidth={3} className="size-4 shrink-0" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-[14px] text-ink-soft">No incluyen llamadas ni recibir imágenes de tus clientes.</p>
             <Plans rates={rates} />
             <p className="mt-6 max-w-[62ch] text-[14px] leading-relaxed text-ink-soft">
               Precios en dólares (USD). En otras monedas el valor es aproximado, con la tasa del día de{" "}
               <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" className="whitespace-nowrap underline underline-offset-4 hover:text-ink">ExchangeRate-API</a>
-              . En una llamada corta por WhatsApp te contamos qué incluye cada plan y cuál le sirve a tu negocio.
+              . En una llamada corta por WhatsApp te ayudamos a elegir el que le sirve a tu negocio.
             </p>
           </div>
         </section>
