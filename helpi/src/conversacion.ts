@@ -22,7 +22,7 @@ import { formatear, isoColombia } from './agenda.ts';
 import type { Contacto, Deps, Entrante } from './tipos.ts';
 
 const ERROR_AL_CLIENTE = 'Uy, se me enredó algo. Ya le aviso a Abiezer para que te escriba.';
-const SOLO_TEXTO_Y_VOZ = 'Por aquí solo puedo leer texto y notas de voz 🙂 ¿Me cuentas por escrito?';
+const SOLO_TEXTO_Y_VOZ = 'Por aquí leo texto, notas de voz y fotos, pero eso no lo alcancé a ver 🙂 ¿Me cuentas por escrito?';
 const AUDIO_NO_ENTENDIDO = 'Uy, no te alcancé a entender el audio. ¿Me lo repites o me escribes?';
 const MAX_VISTOS = 2000; // ids recientes que se recuerdan para no procesar dos veces el mismo mensaje
 
@@ -40,7 +40,9 @@ export function crearConversacion(d: Deps) {
     d.db.guardarMensaje(jid, { quien: 'cliente', texto: texto.slice(0, TOPES.largoMax), audio, fecha: e.fecha, waId: e.id });
   /** Lo guarda tal cual llegó (sin transcribir), cuando Helpy no va a responder. */
   const guardarCrudo = (jid: string, e: Entrante) =>
-    guardar(jid, e, e.texto || (e.tipo === 'audio' ? '(nota de voz)' : '(foto, sticker o archivo)'), e.tipo === 'audio');
+    guardar(jid, e, e.tipo === 'imagen' ? conPie('(foto)', e) : e.texto || (e.tipo === 'audio' ? '(nota de voz)' : '(sticker o archivo)'), e.tipo === 'audio');
+  /** Lo que se guarda de una foto: lo que se ve y el texto que la acompaña. */
+  const conPie = (foto: string, e: Entrante) => (e.texto ? `${foto} ${e.texto}` : foto);
 
   async function alRecibir(e: Entrante): Promise<void> {
     // WhatsApp a veces avisa dos veces el mismo mensaje.
@@ -123,7 +125,8 @@ export function crearConversacion(d: Deps) {
       // 1. Chulitos azules.
       for (const e of lote) await d.evo.marcarLeido(e.clave).catch((err) => console.error('marcarLeido:', err));
 
-      // 2–4. Audios a texto, y todo al historial.
+      // 2–4. Audios y fotos a texto, y todo al historial.
+      const agotado = (await d.db.sumarGasto(hoy(), 0)) >= TOPES.gastoDiarioUsd;
       let entendidos = 0;
       let audiosFallidos = 0;
       for (const e of lote) {
@@ -136,8 +139,21 @@ export function crearConversacion(d: Deps) {
             audiosFallidos++;
             await guardar(jid, e, '(nota de voz que no se pudo entender)', true);
           }
+        } else if (e.tipo === 'imagen') {
+          try {
+            // Sin presupuesto no se gasta en verla: se guarda y Helpy no responde (paso 5).
+            if (agotado) throw new Error('sin presupuesto');
+            const v = await d.verImagen(e.base64 ?? (await d.evo.base64DeMedia(e.clave)));
+            usd += v.usd;
+            await guardar(jid, e, conPie(`(foto: ${v.texto})`, e), false);
+            entendidos++;
+          } catch (error) {
+            if (!agotado) console.error('No se pudo ver la foto:', error);
+            await guardar(jid, e, conPie('(foto que no se pudo ver)', e), false);
+            if (e.texto || agotado) entendidos++;
+          }
         } else if (e.tipo === 'otro') {
-          await guardar(jid, e, '(foto, sticker o archivo)', false);
+          await guardar(jid, e, '(sticker o archivo)', false);
         } else {
           await guardar(jid, e, e.texto, false);
           entendidos++;
@@ -157,7 +173,7 @@ export function crearConversacion(d: Deps) {
       }
 
       // 5. Tope de gasto diario en Claude.
-      if ((await d.db.sumarGasto(hoy(), 0)) >= TOPES.gastoDiarioUsd) {
+      if (agotado) {
         if (diaAvisoGasto !== hoy()) {
           diaAvisoGasto = hoy();
           await avisar(d, `💸 Se acabó el presupuesto de hoy para Claude (USD ${TOPES.gastoDiarioUsd}). Helpy no responde en ningún chat hasta mañana: revisa los chats nuevos.`);

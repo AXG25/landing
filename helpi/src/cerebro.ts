@@ -80,7 +80,7 @@ function armarMensajes(historial: Mensaje[]): MessageParam[] {
 }
 
 /** Lo que costó una consulta, en dólares. */
-function costo(u: Usage): number {
+export function costo(u: Usage): number {
   const entrada = u.input_tokens + (u.cache_creation_input_tokens ?? 0) * 1.25 + (u.cache_read_input_tokens ?? 0) * 0.1;
   return (entrada * PRECIO.entrada + u.output_tokens * PRECIO.salida) / 1e6;
 }

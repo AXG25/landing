@@ -21,9 +21,9 @@ export interface Entrante {
   jid: string;              // el chat (remoteJid)
   destino: string;          // a dónde responder: remoteJidAlt si existe, si no el jid
   deMi: boolean;            // lo envió este número (Abiezer desde el celular, o Helpy)
-  tipo: 'texto' | 'audio' | 'otro';  // "otro" = foto sin texto, sticker, documento…
-  texto: string;
-  base64?: string;          // el audio, si Evolution ya lo mandó incluido
+  tipo: 'texto' | 'audio' | 'imagen' | 'otro';  // "otro" = sticker, documento…
+  texto: string;            // en una foto, el texto que la acompaña
+  base64?: string;          // el audio o la foto, si Evolution ya lo mandó incluido
   fecha: Date;
   nombrePerfil: string | null;  // el nombre que la persona puso en su WhatsApp
   clave: ClaveMensaje;
@@ -84,6 +84,7 @@ export interface Deps {
   cal: Calendario | null;                // null hasta que esté conectada la cuenta robot de Google
   claude: Pick<Anthropic, 'messages'>;
   transcribir(base64: string): Promise<string>;
+  verImagen(base64: string): Promise<{ texto: string; usd: number }>;  // describe una foto del cliente
   clips: Record<NombreClip, { texto: string; base64: string }>;
   grupoAvisos: string;                   // el grupo donde Helpy le avisa cosas a Abiezer
   ahora(): Date;
