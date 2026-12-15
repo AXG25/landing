@@ -13,8 +13,8 @@ export const ANNUAL_MONTHS = 10;
 // one-time installation for every plan, waived when the customer pays 3 months up front (owner, 2026-12-15)
 export const SETUP_USD = 60;
 
-// every plan includes the same; calls, receiving images and voice notes that are not pre-recorded are not included (owner, 2026-12-15)
-export const INCLUDED = ["Responde mensajes", "Escucha audios", "Envía imágenes", "Soporte incluido"];
+// every plan includes the same, images from customers with no cap; calls and voice notes that are not pre-recorded are not included (owner, 2026-12-15)
+export const INCLUDED = ["Responde mensajes", "Escucha audios", "Recibe imágenes", "Envía imágenes", "Soporte incluido"];
 
 export const CURRENCIES = ["COP", "USD", "EUR", "MXN", "PEN", "CLP"] as const;
 export type Currency = (typeof CURRENCIES)[number];

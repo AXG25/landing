@@ -313,7 +313,7 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-[14px] text-ink-soft">No incluyen llamadas ni recibir imágenes de tus clientes.</p>
+            <p className="mt-2 text-[14px] text-ink-soft">No incluyen llamadas.</p>
             <Plans rates={rates} />
             <p className="mt-6 max-w-[62ch] text-[14px] leading-relaxed text-ink-soft">
               Precios en dólares (USD). En otras monedas el valor es aproximado, con la tasa del día de{" "}
