@@ -33,7 +33,8 @@ export default function Plans({ rates }: { rates: Rates }) {
               <span aria-hidden className="size-3.5 shrink-0 rounded-full border-2 border-ink" style={{ background: WORKERS[i].color }} />
               {p.name}
             </h3>
-            <p className="mt-6">
+            <p className="mt-5 text-[14px] text-ink-soft">Desde</p>
+            <p>
               {/* the server's and the browser's number formatting can differ by a space */}
               {/* keyed by currency, so each switch remounts the pair and plays .swap */}
               <span key={currency} className="swap flex items-baseline gap-2">
@@ -46,7 +47,7 @@ export default function Plans({ rates }: { rates: Rates }) {
               <b className="font-semibold text-ink">Atiende hasta <span className="whitespace-nowrap">{number.format(p.perMonth)} clientes al mes.</span></b>
             </p>
             <a
-              href={whatsappLink(`Hola, me interesa el plan ${p.name} (${p.usd} USD al mes).`)}
+              href={whatsappLink(`Hola, me interesa el plan ${p.name} (desde ${p.usd} USD al mes).`)}
               target="_blank"
               rel="noopener"
               className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] sm:self-start sm:px-4 sm:py-2 font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"

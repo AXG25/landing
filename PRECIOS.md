@@ -1,0 +1,91 @@
+# Precios de AXG25
+
+Lo que se decidió sobre planes y precios, y de dónde salen los números. Al día 2026-12-15. Los planes de la web salen de `src/lib/plans.ts`; si cambias un plan, cámbialo ahí y aquí.
+
+## Planes mensuales
+
+Precios **desde**, en dólares, mes a mes. Todos incluyen lo mismo; cambia cuántos clientes atiende el helper.
+
+| Plan | Desde | Clientes al mes | Costo estimado | Ganancia |
+|---|---|---|---|---|
+| Básico | 35 USD | 450 | 11,9 USD | 66 % (23 USD) |
+| Estándar | 60 USD | 900 | 19,7 USD | 67 % (40 USD) |
+| Pro | 110 USD | 1.800 | 35,2 USD | 68 % (75 USD) |
+| Plus | 200 USD | 3.600 | 66,2 USD | 67 % (134 USD) |
+| Personalizado | según volumen | más de 3.600 | fórmula abajo | ~67 % |
+
+Regla de Abi: cada plan, también el Personalizado, deja cerca del **67 % del precio como ganancia** (precio = costo ÷ 0,33).
+
+### Qué incluyen
+
+- Responder mensajes.
+- Escuchar audios (se transcriben).
+- Enviar imágenes.
+- Soporte.
+
+### Qué no incluyen
+
+- Recibir imágenes de los clientes.
+- Mandar audios que no sean pregrabados.
+- Llamadas: son mucho más caras. Tarea pendiente; Abi: "lo resolveremos en Venezuela".
+
+## Costos por cliente al mes (supuestos)
+
+- **Servidor (VPS):** 5 USD fijos por helper.
+- **IA que responde:** ~0,01 USD por cliente.
+- **Audios:** 1 minuto de audio por cliente, transcrito con `gpt-4o-mini-transcribe` a 0,003 USD el minuto → 0,003 USD por cliente.
+- **Meta (WhatsApp):** 5 respuestas por cliente; las primeras 1.000 respuestas del mes gratis; de ahí en adelante 2,95 COP cada una. Es una suposición conservadora: si las respuestas de servicio son gratis, la ganancia sale mayor. Falta confirmarlo con Meta.
+- **Dólar:** 3.494 COP (2026-12-15). Usar el del día.
+
+No entran en el costo: IVA, comisiones de pago, notas de voz generadas (ElevenLabs), llamadas ni las horas de montaje.
+
+### Riesgos
+
+- Los cupos solo dejan ~67 % si los audios se transcriben con `gpt-4o-mini-transcribe`. Helpy hoy usa `whisper-1` (0,006 USD/min); con ese, la ganancia baja a 62–63 %.
+- Un cliente muy intenso (10 respuestas y 2 minutos de audio por persona) baja la ganancia a 36–44 %. Por eso el tope por mes.
+- El tope por plan todavía no existe en el código. Cuando se haga, el helper del cliente nunca se queda callado al llegar al tope: avisa a Abiezer y sigue atendiendo, o pasa la conversación al dueño.
+
+## Personalizado: fórmula
+
+N = clientes al mes. Si el cliente dice clientes al día, N = clientes al día × 30.
+
+```
+costo  = 5 + N × 0,013 + máx(0, 5 × N − 1.000) × 2,95 ÷ dólar_en_COP
+precio = costo ÷ 0,33, redondeado hacia arriba de a 5 USD, nunca menos de 200 USD
+```
+
+| Clientes al mes | ≈ al día | Costo | Precio |
+|---|---|---|---|
+| 3.700 | 123 | 67,9 USD | 210 USD |
+| 4.000 | 133 | 73,0 USD | 225 USD |
+| 5.000 | 167 | 90,3 USD | 275 USD |
+| 6.000 | 200 | 107,5 USD | 330 USD |
+| 8.000 | 267 | 141,9 USD | 435 USD |
+| 10.000 | 333 | 176,4 USD | 535 USD |
+
+Si Helpy da este precio, que la cuenta la haga una herramienta en código, no el modelo. Helpy lo dice como aproximado, y Abiezer lo confirma en la llamada.
+
+Ojo: "65 % sobre los gastos" (costo × 1,65) no sirve. Con eso, un negocio grande paga menos que el Plus: 5.000 clientes saldrían en ~174 USD.
+
+## Precios de transcripción (dic 2026)
+
+Por minuto de audio. Salen de comparadores; no se confirmaron en las páginas oficiales.
+
+| Modelo | USD por minuto |
+|---|---|
+| `gpt-4o-mini-transcribe` (elegido) | 0,003 |
+| `gpt-4o-transcribe` / `whisper-1` | 0,006 |
+| ElevenLabs Scribe | ~0,0033 |
+| Deepgram Nova-3 | ~0,0043 |
+| Groq Whisper turbo | ~0,0007 |
+
+## Implementación (sin decidir)
+
+Propuesta, pendiente de que Abi decida:
+
+- Cobrar una implementación de pago único, igual para todos los planes: el trabajo de armar un helper casi no cambia con el plan.
+- Monto sugerido: **60 USD**. Así salen ~5 horas a ~12 USD la hora. Ajustarlo a las horas reales que toma armar uno.
+- **Gratis si pagan 3 meses por adelantado.**
+- El Personalizado se cotiza aparte.
+
+No se muestra en la web hasta que se decida.
