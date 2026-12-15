@@ -7,6 +7,9 @@ export const PLANS = [
   { name: "Plus", usd: 200, perMonth: 3600 },
 ];
 
+// annual plan: pay 10 months up front, get 12; installation is free with it (owner, 2026-12-15)
+export const ANNUAL_MONTHS = 10;
+
 // one-time installation for every plan, waived when the customer pays 3 months up front (owner, 2026-12-15)
 export const SETUP_USD = 60;
 

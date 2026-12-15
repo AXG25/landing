@@ -301,9 +301,9 @@ export default async function Home() {
         {/* PLANS */}
         <section id="planes" className="pt-24 sm:pt-36">
           <div className={wrap}>
-            <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Planes mensuales.</h2>
+            <h2 className="display text-[clamp(2.4rem,6vw,4.2rem)]">Planes y precios.</h2>
             <p className="mt-4 max-w-[48ch] text-[1.1rem] leading-relaxed text-ink-soft">
-              Todos incluyen lo mismo y cambian en cuántos clientes atiende tu helper. Pagas mes a mes, en dólares.
+              Todos incluyen lo mismo y cambian en cuántos clientes atiende tu helper. Pagas mes a mes o el año por adelantado, en dólares.
             </p>
             <ul aria-label="Todos los planes incluyen" className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-[15px] font-semibold text-ink sm:flex sm:flex-wrap sm:gap-x-7">
               {INCLUDED.map((t) => (

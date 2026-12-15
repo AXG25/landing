@@ -94,22 +94,25 @@ Decidido por Abi el 2026-12-15:
 
 Se queda en la web que los helpers "contestan llamadas". No van en los planes porque valen más; Helpy lo explica cuando pregunten. Su precio está pendiente.
 
-## Plan anual (propuesta, sin decidir)
+## Plan anual
 
-Para quien pida descuento. Paga el año por adelantado, y la instalación va gratis porque son más de 3 meses. Los cupos siguen siendo por mes. No va en la web todavía.
+Decidido por Abi el 2026-12-15 y en la web (selector Mensual / Anual):
+
+- **Pagas 10 meses y recibes 12** (2 meses gratis, ~17 % de ahorro).
+- Se paga el año por adelantado y la instalación va gratis.
+- Los cupos siguen siendo por mes.
+- El Personalizado no tiene plan anual en la web.
+- La web muestra el precio del año y cuánto se ahorra, en la moneda elegida. El número sale de `ANNUAL_MONTHS` en `src/lib/plans.ts`.
 
 Ganancia en el año, con los costos de arriba (costo × 12):
 
-| Plan | Mes a mes (12 × precio) | A) 2 meses gratis: pagas 10 | B) 1 mes gratis: pagas 11 |
+| Plan | Mes a mes (12 × precio) | Anual: pagas 10 (en la web) | Si fuera pagas 11 |
 |---|---|---|---|
 | Básico | 420 USD · 66 % | 350 USD · 59 % | 385 USD · 63 % |
 | Estándar | 720 USD · 67 % | 600 USD · 61 % | 660 USD · 64 % |
 | Pro | 1.320 USD · 68 % | 1.100 USD · 62 % | 1.210 USD · 65 % |
 | Plus | 2.400 USD · 67 % | 2.000 USD · 60 % | 2.200 USD · 64 % |
 
-Recomendación:
+A cambio de los 6–7 puntos de ganancia se recibe la plata del año por adelantado y un cliente que se queda 12 meses.
 
-- Ofrecer **B (pagas 11, recibes 12)** como descuento normal.
-- Dejar **A (pagas 10, recibes 12)** como lo máximo que se cede al negociar.
-- Las dos dan la plata del año por adelantado y un cliente que se queda 12 meses.
-- Antes de ofrecerlo, decidir qué pasa si alguien cancela a mitad de año: devolución o no.
+Pendiente: qué pasa si alguien cancela a mitad de año (¿se devuelve?).
