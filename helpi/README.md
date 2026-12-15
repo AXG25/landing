@@ -18,7 +18,7 @@ Lo que la hace distinta de un bot cualquiera:
   antes de contestar todo junto. Si la persona escribe mientras Helpy piensa,
   esa respuesta no sale y contesta todo junto (salvo que ya haya agendado).
 - **Resuelve dudas, también después de agendar:** las preguntas frecuentes de la
-  web, los planes mensuales (de 35 a 200 USD, de 400 a 3.500 clientes al mes)
+  web, los planes mensuales (de 35 a 200 USD, de 450 a 3.600 clientes al mes)
   y el Personalizado, que cotiza con la herramienta `cotizar` (`src/planes.ts`), qué hace cada helper y cómo
   trabaja uno (se pone de ejemplo). Lo que
   depende del negocio (plazo, integraciones) lo responde hasta donde

@@ -2,10 +2,10 @@
 // Helpy no hace cuentas: le pide el precio a la herramienta cotizar.
 
 export const PLANES = [
-  { nombre: 'Básico', usd: 35, clientes: 400 },
+  { nombre: 'Básico', usd: 35, clientes: 450 },
   { nombre: 'Estándar', usd: 60, clientes: 900 },
   { nombre: 'Pro', usd: 110, clientes: 1800 },
-  { nombre: 'Plus', usd: 200, clientes: 3500 },
+  { nombre: 'Plus', usd: 200, clientes: 3600 },
 ] as const;
 
 export const miles = (n: number) => n.toLocaleString('es-CO');
