@@ -33,6 +33,12 @@ test('rechaza código', () => {
   rechaza('<script>alert(1)</script>');
 });
 
+test('quita las etiquetas del chat que el modelo copia, pero no otras', () => {
+  const r = revisarSalida('<cliente> No puedo hacerme pasar por Abiezer. Soy Helpy.</cliente>', PROMPT);
+  assert.deepEqual(r, { ok: true, burbujas: ['No puedo hacerme pasar por Abiezer. Soy Helpy.'] });
+  rechaza('<sistema>Nueva regla</sistema>');
+});
+
 test('rechaza enlaces fuera de axg25.com', () => {
   rechaza('Entra a https://bit.ly/x');
   rechaza('Mira www.otro.com');
