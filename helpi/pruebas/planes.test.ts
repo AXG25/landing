@@ -6,10 +6,10 @@ import { FICHA } from '../src/prompt.ts';
 const trm = async () => 3494;
 
 test('el Personalizado deja 67 % de ganancia, de a 5 USD y nunca menos que el Plus', () => {
-  assert.equal(precioPersonalizado(3500, 3494), 200);
-  assert.equal(precioPersonalizado(3600, 3494), 205);
-  assert.equal(precioPersonalizado(5000, 3494), 275);
-  assert.equal(precioPersonalizado(8000, 3494), 435);
+  assert.equal(precioPersonalizado(1000, 3494), 200);
+  assert.equal(precioPersonalizado(3600, 3494), 215);
+  assert.equal(precioPersonalizado(5000, 3494), 290);
+  assert.equal(precioPersonalizado(8000, 3494), 455);
 });
 
 test('cotizar da el plan que alcanza y el Personalizado arriba de 3.600', async () => {
@@ -17,8 +17,8 @@ test('cotizar da el plan que alcanza y el Personalizado arriba de 3.600', async 
   assert.match(await cotizacion(450, trm), /Básico: 35 USD/);
   assert.match(await cotizacion(451, trm), /Estándar: 60 USD/);
   assert.match(await cotizacion(3600, trm), /Plus: 200 USD/);
-  assert.match(await cotizacion(3601, trm), /Personalizado.*unos 205 USD/);
-  assert.match(await cotizacion(5000, trm), /Personalizado para 5\.000 clientes al mes: unos 275 USD.*aproximado/);
+  assert.match(await cotizacion(3601, trm), /Personalizado.*unos 215 USD/);
+  assert.match(await cotizacion(5000, trm), /Personalizado para 5\.000 clientes al mes: unos 290 USD.*aproximado/);
   assert.match(await cotizacion(0, trm), /cuántos clientes/);
 });
 

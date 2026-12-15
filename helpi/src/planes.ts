@@ -12,11 +12,12 @@ export const miles = (n: number) => n.toLocaleString('es-CO');
 
 /**
  * Precio del plan Personalizado en USD al mes. trm = pesos por dólar.
- * El costo es la fórmula de Abiezer; el precio deja 67 % de ganancia, como los
+ * El costo es la fórmula de Abiezer (servidor, IA, audios, 3 imágenes y Meta por
+ * cliente); el precio deja 67 % de ganancia, como los
  * demás planes, redondeado hacia arriba de a 5 USD y nunca por debajo del Plus.
  */
 export function precioPersonalizado(clientes: number, trm: number): number {
-  const costo = 5 + clientes * 0.013 + (Math.max(0, 5 * clientes - 1000) * 2.95) / trm;
+  const costo = 5 + clientes * 0.0139 + (Math.max(0, 5 * clientes - 1000) * 2.95) / trm;
   return Math.max(200, Math.ceil(costo / 0.33 / 5) * 5);
 }
 

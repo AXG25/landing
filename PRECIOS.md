@@ -52,20 +52,20 @@ No entran en el costo: IVA, comisiones de pago, notas de voz generadas (ElevenLa
 N = clientes al mes. Si el cliente dice clientes al día, N = clientes al día × 30.
 
 ```
-costo  = 5 + N × 0,013 + máx(0, 5 × N − 1.000) × 2,95 ÷ dólar_en_COP
+costo  = 5 + N × 0,0139 + máx(0, 5 × N − 1.000) × 2,95 ÷ dólar_en_COP
 precio = costo ÷ 0,33, redondeado hacia arriba de a 5 USD, nunca menos de 200 USD
 ```
 
-La fórmula, igual que `helpi/src/planes.ts`, todavía no suma las imágenes. Con 3 por cliente serían 0,0009 USD más por cliente (`N × 0,0139`): con 5.000 clientes, unos 15 USD más de precio. Si se suman, cambiarlo en los dos lados.
+Por cliente: 0,01 de IA, 0,003 de audios y 0,0009 de 3 imágenes = 0,0139 USD. Es la misma fórmula de `helpi/src/planes.ts`: si cambias una, cambia la otra.
 
 | Clientes al mes | ≈ al día | Costo | Precio |
 |---|---|---|---|
-| 3.700 | 123 | 67,9 USD | 210 USD |
-| 4.000 | 133 | 73,0 USD | 225 USD |
-| 5.000 | 167 | 90,3 USD | 275 USD |
-| 6.000 | 200 | 107,5 USD | 330 USD |
-| 8.000 | 267 | 141,9 USD | 435 USD |
-| 10.000 | 333 | 176,4 USD | 535 USD |
+| 3.700 | 123 | 71,2 USD | 220 USD |
+| 4.000 | 133 | 76,6 USD | 235 USD |
+| 5.000 | 167 | 94,8 USD | 290 USD |
+| 6.000 | 200 | 112,9 USD | 345 USD |
+| 8.000 | 267 | 149,1 USD | 455 USD |
+| 10.000 | 333 | 185,4 USD | 565 USD |
 
 Si Helpy da este precio, que la cuenta la haga una herramienta en código, no el modelo. Helpy lo dice como aproximado, y Abiezer lo confirma en la llamada.
 
