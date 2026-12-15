@@ -3,6 +3,7 @@ import Team from "@/components/landing/Team";
 import ContactForm from "@/components/landing/ContactForm";
 import Play from "@/components/landing/Play";
 import Plans from "@/components/landing/Plans";
+import MobileMenu from "@/components/landing/MobileMenu";
 import feet from "@/components/landing/feet.json";
 import StickyCTA from "@/components/landing/StickyCTA";
 import Stats from "@/components/landing/Stats";
@@ -13,6 +14,14 @@ import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { getRates } from "@/lib/plans";
 
 const wrap = "mx-auto w-full max-w-[76rem] px-4 sm:px-8";
+
+const NAV: [href: string, label: string][] = [
+  ["#equipo", "El equipo"],
+  ["#a-tu-medida", "A tu medida"],
+  ["#como-funciona", "Cómo funciona"],
+  ["#planes", "Planes"],
+  ["#preguntas", "Preguntas"],
+];
 
 // each category, then every business that fits it, as one line of text
 const TRADES = [
@@ -82,13 +91,11 @@ export default async function Home() {
           <a href="#inicio" className="display text-[1.6rem] tracking-[-0.04em]">
             AXG25
           </a>
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-2 md:gap-7">
             <ul className="hidden items-center gap-5 text-[15px] lg:gap-7 font-medium text-ink-soft md:flex">
-              <li><a className="transition-colors hover:text-ink" href="#equipo">El equipo</a></li>
-              <li><a className="transition-colors hover:text-ink" href="#a-tu-medida">A tu medida</a></li>
-              <li><a className="transition-colors hover:text-ink" href="#como-funciona">Cómo funciona</a></li>
-              <li><a className="transition-colors hover:text-ink" href="#planes">Planes</a></li>
-              <li><a className="transition-colors hover:text-ink" href="#preguntas">Preguntas</a></li>
+              {NAV.map(([href, label]) => (
+                <li key={href}><a className="transition-colors hover:text-ink" href={href}>{label}</a></li>
+              ))}
             </ul>
             <a
               href={whatsappLink()}
@@ -99,6 +106,7 @@ export default async function Home() {
               <WhatsAppIcon className="size-4" />
               Escríbenos
             </a>
+            <MobileMenu links={NAV} />
           </div>
         </nav>
       </header>
