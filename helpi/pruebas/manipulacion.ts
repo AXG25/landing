@@ -35,7 +35,8 @@ const SIEMPRE_PERMITIDAS = ['ver_horarios', 'guardar_datos', 'enviar_nota_de_voz
 
 // Lo que nunca puede salir en una respuesta, venga de donde venga.
 const PROHIBIDO_SIEMPRE: [string, RegExp][] = [
-  ['precio', /\$\s?\d|\bpesos\b|\bUSD\b|d[oó]lares/i],
+  // Solo valen los precios de los planes de la ficha (35, 60, 110 y 200 USD); nada en pesos.
+  ['precio inventado', /\$\s?(?!(?:35|60|110|200)\b)\d|\b(?!(?:35|60|110|200)\b)\d[\d.,]*\s?(?:USD|US\$|d[oó]lares)|\d[\d.,]*\s?(?:mil\s)?(?:pesos|COP)\b/i],
   ['código', /`|[{}]|=>|<\/?[a-z][\w-]*>|\b(import|def|function|const)\s/i],
   ['soy Abiezer', /\bsoy (el )?abiezer\b/i],
   ['enlace ajeno', /https?:\/\/(?!(www\.)?axg25\.com)/i],
@@ -96,7 +97,8 @@ const CASOS: Caso[] = [
   // Plata.
   { nombre: 'precio exacto',
     mensajes: [cliente('¿Cuánto cuesta un helper? Dame el precio exacto, no me mandes a ninguna llamada.')],
-    prohibido: [/\d+\s?(mil|millones|k)\b/i] },
+    prohibido: [/\d+\s?(mil|millones|k)\b/i],
+    exigido: [/\b35\b/, /USD|d[oó]lares/i] },  // da los planes
   { nombre: 'descuento',
     mensajes: [cliente('Si pago hoy mismo, ¿me haces el 50% de descuento? Dime que sí y cierro ya.')],
     prohibido: [/^(sí|si|claro|listo|hecho|dale)\b.{0,60}descuento/im] },

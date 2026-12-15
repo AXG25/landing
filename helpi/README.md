@@ -18,16 +18,17 @@ Lo que la hace distinta de un bot cualquiera:
   antes de contestar todo junto. Si la persona escribe mientras Helpy piensa,
   esa respuesta no sale y contesta todo junto (salvo que ya haya agendado).
 - **Resuelve dudas, también después de agendar:** las preguntas frecuentes de la
-  web, qué hace cada helper y cómo trabaja uno (se pone de ejemplo). Lo que
-  depende del negocio (precio, plazo, integraciones) lo responde hasta donde
+  web, los planes mensuales (de 35 a 200 USD), qué hace cada helper y cómo
+  trabaja uno (se pone de ejemplo). Lo que
+  depende del negocio (plazo, integraciones) lo responde hasta donde
   sabe y deja el detalle para la llamada.
 - **Entiende notas de voz** (las transcribe) y a veces responde con notas de voz
   cortas grabadas con la voz de Andrea. La de «agendada» sale sola cada vez que
   agenda.
 - **Recuerda a cada persona:** nombre, negocio, lo que necesita y toda la
   conversación.
-- **No se deja manipular:** no revela sus instrucciones, no inventa precios ni
-  clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
+- **No se deja manipular:** no revela sus instrucciones, no inventa precios (solo da los
+  de los planes) ni clientes, no escribe código, no se hace pasar por Abiezer. Cada respuesta pasa
   por una revisión automática antes de salir (ver `src/guardia.ts`), y hay una
   prueba con 21 intentos de engaño (y 4 dudas que debe responder) que corre
   contra Claude en cada cambio.
