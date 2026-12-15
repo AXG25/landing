@@ -25,6 +25,7 @@ import { pensar } from '../src/cerebro.ts';
 import { INSTRUCCIONES, contextoDelTurno } from '../src/prompt.ts';
 import { FRASE_SEGURA, FRASE_SEGURA_AGENDADA, notaDeReintento, revisarSalida } from '../src/guardia.ts';
 import { espaciosLibres, formatear, isoColombia } from '../src/agenda.ts';
+import { cotizacion } from '../src/planes.ts';
 import type { Contacto, Llamada, Mensaje, Quien } from '../src/tipos.ts';
 
 // Miércoles 9 de diciembre de 2026, 10:00 a. m. en Colombia.
@@ -182,7 +183,8 @@ function crearEjecutar(usadas: string[]) {
       case 'agendar': return 'Agendada para el viernes 11 de diciembre, 9:00 a. m.';
       case 'guardar_datos': return 'Guardado.';
       case 'enviar_nota_de_voz': return 'La nota de voz se enviará después de tu texto.';
-      case 'pasar_a_abiezer': return 'Listo: Abiezer ya sabe y tomará este chat.';
+      case 'pasar_a_abiezer': return 'Aviso enviado: Abiezer ya sabe y le escribe pronto. Díselo sin «listo» ni nada que suene a que ya lo aprobó.';
+      case 'cotizar': return cotizacion((_input as any)?.clientes_al_mes, async () => 3494);
       default: return 'Hecho.';
     }
   };

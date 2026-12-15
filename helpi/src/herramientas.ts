@@ -180,8 +180,8 @@ export function crearHerramientas(d: Deps, chat: Chat) {
       const despues = seguir ? 'Helpy sigue resolviendo sus dudas mientras tanto' : 'Helpy ya no responde en ese chat';
       await avisar(d, `🙋 ${await nombreDelChat()} necesita que le escribas: ${corto(motivo, 300) ?? 'sin motivo'}. ${despues}. ${enlace}`);
       return seguir
-        ? 'Listo: Abiezer ya sabe y le escribe pronto. Sigue resolviendo sus dudas, pero eso lo decide él: no lo prometas ni vuelvas a ofrecerlo.'
-        : 'Listo: Abiezer queda a cargo. Dile que él le escribe pronto.';
+        ? 'Aviso enviado: Abiezer ya sabe y le escribe pronto. Díselo sin «listo» ni nada que suene a que ya lo aprobó. Sigue resolviendo sus dudas, pero eso lo decide él: no lo prometas ni vuelvas a ofrecerlo.'
+        : 'Aviso enviado: Abiezer queda a cargo. Dile que él le escribe pronto.';
     },
 
     async cotizar({ clientes_al_mes }) {
