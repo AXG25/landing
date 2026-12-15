@@ -201,7 +201,7 @@ Round and soft. Actions and chips are full pills; containers use large radii (28
 - **Background:** paper on ground (form), mint (hours band, holding an ink night log), or the active worker colour at full strength (worker panel).
 - **Shadow Strategy:** see Elevation; worker panel and ink band are flat.
 - **Internal Padding:** 24px phones, 36 to 48px desktop.
-- **Plan cards:** flat paper tiles (28px) on ground, four across from lg; a cast-colour dot with an ink stroke beside the plan name, the price in display with its currency code at label size, a hairline over the customers-a-day line, and an ink "Quiero el ..." WhatsApp pill. The currency picker above them reuses the choice chips.
+- **Plan cards:** flat paper tiles (28px) on ground, four across from lg; a cast-colour dot with an ink stroke beside the plan name, the price in display with its currency code at label size, a hairline over the customers-a-month line, and an ink "Quiero el ..." WhatsApp pill. A fifth, price-less Personalizado tile spans the full row below them (stacked on phones), its text left and its "Pedir mi plan" pill right. The currency picker above them reuses the choice chips.
 
 ### Inputs / Fields
 - **Style:** 2px ground-deep stroke, ground fill, 14px radius, 16px text, ink-soft placeholder at 70%, tomato caret.

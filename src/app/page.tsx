@@ -65,7 +65,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
       <>
         Hay cuatro{" "}
         <a href="#planes" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">planes mensuales</a>
-        , desde 35 USD al mes. La fecha de entrega depende de lo que haga tu helper y de cómo atiendes hoy: te la damos en una llamada corta por WhatsApp.
+        , desde 35 USD al mes, y uno personalizado si atiendes a más de 3.000 clientes al mes. La fecha de entrega depende de lo que haga tu helper y de cómo atiendes hoy: te la damos en una llamada corta por WhatsApp.
       </>
     ),
   },

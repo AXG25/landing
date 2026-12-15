@@ -1,9 +1,9 @@
-// monthly plans, priced in US dollars, and how many customers each attends (owner, 2026-12-15)
+// monthly plans, priced in US dollars, and how many customers a month each attends (owner, 2026-12-15)
 export const PLANS = [
-  { name: "Básico", usd: 35, perDay: 10, perMonth: 300 },
-  { name: "Estándar", usd: 60, perDay: 25, perMonth: 750 },
-  { name: "Pro", usd: 110, perDay: 50, perMonth: 1500 },
-  { name: "Plus", usd: 200, perDay: 100, perMonth: 3000 },
+  { name: "Básico", usd: 35, perMonth: 300 },
+  { name: "Estándar", usd: 60, perMonth: 750 },
+  { name: "Pro", usd: 110, perMonth: 1500 },
+  { name: "Plus", usd: 200, perMonth: 3000 },
 ];
 
 export const CURRENCIES = ["COP", "USD", "EUR", "MXN", "PEN", "CLP"] as const;
