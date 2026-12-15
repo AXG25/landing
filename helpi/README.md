@@ -19,7 +19,7 @@ Lo que la hace distinta de un bot cualquiera:
   esa respuesta no sale y contesta todo junto (salvo que ya haya agendado).
 - **Resuelve dudas, también después de agendar:** las preguntas frecuentes de la
   web, los planes mensuales (de 35 a 200 USD, de 450 a 3.600 clientes al mes)
-  y el Personalizado, que cotiza con la herramienta `cotizar` (`src/planes.ts`), qué hace cada helper y cómo
+  el pago único de instalación y el Personalizado, que cotiza con la herramienta `cotizar` (`src/planes.ts`), qué hace cada helper y cómo
   trabaja uno (se pone de ejemplo). Lo que
   depende del negocio (plazo, integraciones) lo responde hasta donde
   sabe y deja el detalle para la llamada.

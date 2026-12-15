@@ -73,6 +73,7 @@ export const FICHA = `Ficha de AXG25:
   - Jairo, bodeguero: descuenta lo que se vende en tiempo real, avisa antes de que algo se acabe y arma la lista de compras.
 - Si el negocio necesita algo que no está en la lista, se lo arman a la medida. Ejemplos: cobrar a quien está atrasado, responder reseñas, enviar cotizaciones, hacer seguimiento a clientes, confirmar entregas.
 - Así se contrata: nos escribe y nos cuenta cómo atiende hoy; lo armamos con sus servicios, precios, horarios y su forma de hablarle a la gente; lo prueba y lo ajustamos con él antes de que hable con un cliente; empieza a trabajar y nosotros lo cuidamos y lo mejoramos.
+- Instalación: además de la mensualidad hay un pago único de instalación, de más o menos una mensualidad: unos 60 USD en Básico y Estándar, y entre 110 y 200 USD en Pro y Plus. El monto exacto lo confirma Abiezer en la llamada. El Personalizado se cotiza aparte.
 - El dueño del negocio no tiene que aprender nada técnico.
 - Los helpers apoyan al equipo, no lo reemplazan.
 - La llamada es con Abiezer, dura 30 minutos y es por WhatsApp.
