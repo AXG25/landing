@@ -6,13 +6,13 @@ Lo que se decidió sobre planes y precios, y de dónde salen los números. Al d�
 
 Precios **desde**, en dólares, mes a mes. Todos incluyen lo mismo; cambia cuántos clientes atiende el helper.
 
-| Plan | Desde | Clientes al mes | Costo estimado | Ganancia |
-|---|---|---|---|---|
-| Básico | 35 USD | 450 | 11,9 USD | 66 % (23 USD) |
-| Estándar | 60 USD | 900 | 19,7 USD | 67 % (40 USD) |
-| Pro | 110 USD | 1.800 | 35,2 USD | 68 % (75 USD) |
-| Plus | 200 USD | 3.600 | 66,2 USD | 67 % (134 USD) |
-| Personalizado | según volumen | más de 3.600 | fórmula abajo | ~67 % |
+| Plan | Desde | Instalación (una vez) | Clientes al mes | Costo estimado | Ganancia |
+|---|---|---|---|---|---|
+| Básico | 35 USD | 60 USD | 450 | 11,9 USD | 66 % (23 USD) |
+| Estándar | 60 USD | 60 USD | 900 | 19,7 USD | 67 % (40 USD) |
+| Pro | 110 USD | 110 USD | 1.800 | 35,2 USD | 68 % (75 USD) |
+| Plus | 200 USD | 200 USD | 3.600 | 66,2 USD | 67 % (134 USD) |
+| Personalizado | según volumen | según el trabajo | más de 3.600 | fórmula abajo | ~67 % |
 
 Regla de Abi: cada plan, también el Personalizado, deja cerca del **67 % del precio como ganancia** (precio = costo ÷ 0,33).
 
@@ -79,13 +79,13 @@ Por minuto de audio. Salen de comparadores; no se confirmaron en las páginas of
 | Deepgram Nova-3 | ~0,0043 |
 | Groq Whisper turbo | ~0,0007 |
 
-## Implementación (sin decidir)
+## Implementación
 
-Propuesta, pendiente de que Abi decida:
+Decidido por Abi el 2026-12-15:
 
-- Cobrar una implementación de pago único, igual para todos los planes: el trabajo de armar un helper casi no cambia con el plan.
-- Monto sugerido: **60 USD**. Así salen ~5 horas a ~12 USD la hora. Ajustarlo a las horas reales que toma armar uno.
-- **Gratis si pagan 3 meses por adelantado.**
-- El Personalizado se cotiza aparte.
-
-No se muestra en la web hasta que se decida.
+- Pago único de instalación, más o menos una mensualidad: **60 USD** Básico y Estándar, **110 USD** Pro, **200 USD** Plus.
+- Abi dijo "entre 110 y 200 USD para Pro y Plus"; en la web quedó Pro 110 y Plus 200, una mensualidad cada uno.
+- Personalizado: se cotiza aparte, según el trabajo.
+- **Los 3 pilotos no pagan instalación.** Esto no va en la web.
+- Cubre el montaje: llamada, armar el helper con sus precios y horarios, VPS, conectar el número de Meta, audios pregrabados y pruebas. El soporte después ya va en la mensualidad.
+- Se cobra antes de empezar a armar.

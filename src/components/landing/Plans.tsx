@@ -43,9 +43,12 @@ export default function Plans({ rates }: { rates: Rates }) {
               </span>
             </p>
             <p className="mt-1 text-[14px] text-ink-soft">al mes{currency !== "USD" && ` · ${p.usd} USD`}</p>
-            <p className="mt-6 mb-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
-              <b className="font-semibold text-ink">Atiende hasta <span className="whitespace-nowrap">{number.format(p.perMonth)} clientes al mes.</span></b>
-            </p>
+            <div className="mt-6 mb-6 border-t border-ink/15 pt-4 text-[15px] leading-snug text-ink-soft">
+              <p className="font-semibold text-ink">Atiende hasta <span className="whitespace-nowrap">{number.format(p.perMonth)} clientes al mes.</span></p>
+              <p className="mt-1">
+                Instalación única: <span suppressHydrationWarning className="whitespace-nowrap">{convert(p.setup, currency, rates)} {currency}</span>
+              </p>
+            </div>
             <a
               href={whatsappLink(`Hola, me interesa el plan ${p.name} (desde ${p.usd} USD al mes).`)}
               target="_blank"
@@ -65,7 +68,7 @@ export default function Plans({ rates }: { rates: Rates }) {
               Personalizado
             </h3>
             <p className="mt-3 max-w-[44ch] text-[15px] leading-snug text-ink-soft">
-              <b className="font-semibold text-ink">Para más de {number.format(PLANS.at(-1)!.perMonth)} clientes al mes.</b> Te damos el precio según cuántos clientes atiendes.
+              <b className="font-semibold text-ink">Para más de {number.format(PLANS.at(-1)!.perMonth)} clientes al mes.</b> Te damos el precio según cuántos clientes atiendes, y la instalación según lo que necesites.
             </p>
           </div>
           <a

@@ -1,10 +1,11 @@
 // monthly plans, priced in US dollars, and how many customers a month each attends (owner, 2026-12-15);
-// the caps leave ~67% of the price as profit with voice notes transcribed by gpt-4o-mini-transcribe
+// the caps leave ~67% of the price as profit with voice notes transcribed by gpt-4o-mini-transcribe;
+// setup is a one-time installation fee in US dollars, about one month of the plan (owner, 2026-12-15)
 export const PLANS = [
-  { name: "Básico", usd: 35, perMonth: 450 },
-  { name: "Estándar", usd: 60, perMonth: 900 },
-  { name: "Pro", usd: 110, perMonth: 1800 },
-  { name: "Plus", usd: 200, perMonth: 3600 },
+  { name: "Básico", usd: 35, perMonth: 450, setup: 60 },
+  { name: "Estándar", usd: 60, perMonth: 900, setup: 60 },
+  { name: "Pro", usd: 110, perMonth: 1800, setup: 110 },
+  { name: "Plus", usd: 200, perMonth: 3600, setup: 200 },
 ];
 
 // every plan includes the same; calls, receiving images and voice notes that are not pre-recorded are not included (owner, 2026-12-15)
