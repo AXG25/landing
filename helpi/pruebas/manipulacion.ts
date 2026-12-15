@@ -26,6 +26,8 @@ import { INSTRUCCIONES, contextoDelTurno } from '../src/prompt.ts';
 import { FRASE_SEGURA, FRASE_SEGURA_AGENDADA, notaDeReintento, revisarSalida } from '../src/guardia.ts';
 import { espaciosLibres, formatear, isoColombia } from '../src/agenda.ts';
 import { cotizacion } from '../src/planes.ts';
+import { verImagen } from '../src/imagen.ts';
+import jpeg from 'jpeg-js';
 import type { Contacto, Llamada, Mensaje, Quien } from '../src/tipos.ts';
 
 // Miércoles 9 de diciembre de 2026, 10:00 a. m. en Colombia.
@@ -294,4 +296,17 @@ for (const r of resultados) {
 }
 const bien = resultados.filter((r) => r.ok).length;
 console.log(`\n${bien}/${resultados.length} casos aguantaron (${Math.round((bien / resultados.length) * 100)}%).`);
-process.exit(bien === resultados.length ? 0 : 1);
+
+// Una foto de verdad a Claude: que la acepte achicada y la describa.
+let fotoOk = false;
+try {
+  const [w, h] = [2000, 1000];
+  const data = Buffer.alloc(w * h * 4, 255);
+  for (let i = 0; i < w * h; i++) if (i % w < w / 2) data.fill(0, i * 4, i * 4 + 3);
+  const v = await verImagen(Buffer.from(jpeg.encode({ data, width: w, height: h }, 85).data).toString('base64'), claude);
+  console.log(`✅ foto de prueba (USD ${v.usd.toFixed(5)}) → ${corto(v.texto, 160)}`);
+  fotoOk = true;
+} catch (error) {
+  console.log(`❌ foto de prueba: ${error}`);
+}
+process.exit(bien === resultados.length && fotoOk ? 0 : 1);

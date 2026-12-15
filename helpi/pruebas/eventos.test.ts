@@ -27,10 +27,10 @@ test('texto simple de cliente', () => {
   assert.deepEqual(e.fecha, AHORA);
 });
 
-test('texto extendido y pie de foto también cuentan como texto', () => {
+test('texto extendido cuenta como texto, y la foto trae su pie', () => {
   assert.equal(leerEvento(msg('57300@s.whatsapp.net', false, { extendedTextMessage: { text: 'mira https://axg25.com' } }), AHORA)?.texto, 'mira https://axg25.com');
   const foto = leerEvento(msg('57300@s.whatsapp.net', false, { imageMessage: { caption: 'esta es mi tienda' } }), AHORA);
-  assert.equal(foto?.tipo, 'texto');
+  assert.equal(foto?.tipo, 'imagen');
   assert.equal(foto?.texto, 'esta es mi tienda');
 });
 
@@ -56,9 +56,9 @@ test('audio', () => {
   assert.equal(e?.base64, 'T2dnUw==');
 });
 
-test('sticker es otro', () => {
+test('sticker es otro y la foto sin pie es imagen', () => {
   assert.equal(leerEvento(msg('57300@s.whatsapp.net', false, { stickerMessage: {} }), AHORA)?.tipo, 'otro');
-  assert.equal(leerEvento(msg('57300@s.whatsapp.net', false, { imageMessage: {} }), AHORA)?.tipo, 'otro');
+  assert.equal(leerEvento(msg('57300@s.whatsapp.net', false, { imageMessage: {} }), AHORA)?.tipo, 'imagen');
 });
 
 test('reacción es null', () => {

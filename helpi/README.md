@@ -23,6 +23,7 @@ Lo que la hace distinta de un bot cualquiera:
   trabaja uno (se pone de ejemplo). Lo que
   depende del negocio (plazo, integraciones) lo responde hasta donde
   sabe y deja el detalle para la llamada.
+- **Entiende fotos** (las achica a 1.024 px y Claude las describe una vez, como un comprobante de pago).
 - **Entiende notas de voz** (las transcribe con gpt-4o-mini-transcribe) y a veces responde con notas de voz
   cortas grabadas con la voz de Andrea. La de «agendada» sale sola cada vez que
   agenda.
@@ -124,6 +125,7 @@ Cada archivo tiene arriba un comentario que explica qué hace.
 | `src/evolution.ts` | Habla con Evolution API (enviar, marcar leído, bajar audios). |
 | `src/calendario.ts` | Habla con Google Calendar usando la cuenta robot. |
 | `src/transcribir.ts` | Convierte las notas de voz en texto (OpenAI). |
+| `src/imagen.ts` | Achica las fotos del cliente y las convierte en texto con Claude. |
 | `src/planes.ts` | Los planes mensuales y la cotización del Personalizado (67 % de ganancia, TRM del día). |
 | `src/clips.ts`, `src/voz.ts`, `voz/*.mp3` | Las 6 notas de voz grabadas y su texto. |
 | `scripts/generar-voces.ts` | Graba las notas de voz con ElevenLabs (voz de Andrea). |

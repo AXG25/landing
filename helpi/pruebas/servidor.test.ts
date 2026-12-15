@@ -96,6 +96,7 @@ function montar(evento: { inicio: Date } | null | 'igual') {
     },
     claude: {} as any,
     transcribir: async () => '',
+    verImagen: async () => ({ texto: '', usd: 0 }),
     clips: Object.fromEntries(NOMBRES_CLIPS.map((c) => [c, { texto: `clip ${c}`, base64: 'QUJD' }])) as Deps['clips'],
     grupoAvisos: 'g@g.us',
     ahora: () => new Date(),

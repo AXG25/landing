@@ -107,6 +107,7 @@ function montar(o: Opciones = {}) {
   const d: Deps = {
     db, evo, cal, claude: claude as any, clips,
     transcribir: async () => 'quiero agendar el viernes',
+    verImagen: async () => ({ texto: 'comprobante de Nequi por 35.000 pesos', usd: 0.0003 }),
     grupoAvisos: 'g@g.us', ahora: o.reloj ?? (() => o.ahora ?? AHORA), recientes: new Map(), esperaMs: 0, azar: () => 0.5,
   };
   conv = crearConversacion(d);
@@ -451,12 +452,45 @@ test('audio que no se entiende: clip no_entendi y texto, sin llamar a Claude', a
   assert.equal(m.textos.length, 1);
 });
 
-test('sticker o foto sin texto recibe una respuesta fija', async () => {
+test('sticker o archivo recibe una respuesta fija', async () => {
   const m = montar();
   const c = await chatActivo();
   await m.conv.turno(c.jid, [evento(c.jid, false, '', { tipo: 'otro' })]);
   assert.equal(m.llamadasClaude.length, 0);
-  assert.match(m.textos[0].texto, /texto y notas de voz/);
+  assert.match(m.textos[0].texto, /texto, notas de voz y fotos/);
+});
+
+test('una foto se describe una vez, entra como texto con su pie y suma al gasto', async () => {
+  const m = montar();
+  const c = await chatActivo();
+  const antes = await db.sumarGasto('2026-12-09', 0);
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'ya pagué', { tipo: 'imagen', base64: '/9j/' })]);
+  assert.equal(m.llamadasClaude[0].messages[0].content, '<cliente>(foto: comprobante de Nequi por 35.000 pesos) ya pagué</cliente>');
+  assert.ok((await db.sumarGasto('2026-12-09', 0)) - antes >= 0.0003);
+});
+
+test('sin presupuesto del día, la foto no se manda a ver', async () => {
+  const dia = new Date('2026-12-12T08:00:00-05:00');
+  await db.sumarGasto('2026-12-12', 2);
+  const m = montar({ ahora: dia });
+  let vistas = 0;
+  m.d.verImagen = async () => { vistas++; return { texto: 'x', usd: 0 }; };
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, '', { tipo: 'imagen', base64: '/9j/' })]);
+  assert.equal(vistas, 0);
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.equal(m.textos.length, 0);
+});
+
+test('foto que no se puede ver: respuesta fija sin Claude; con pie, Helpy responde al pie', async () => {
+  const m = montar();
+  m.d.verImagen = async () => { throw new Error('formato'); };
+  const c = await chatActivo();
+  await m.conv.turno(c.jid, [evento(c.jid, false, '', { tipo: 'imagen', base64: 'xx' })]);
+  assert.equal(m.llamadasClaude.length, 0);
+  assert.match(m.textos[0].texto, /no lo alcancé a ver/);
+  await m.conv.turno(c.jid, [evento(c.jid, false, 'mira el precio', { tipo: 'imagen', base64: 'xx' })]);
+  assert.equal(m.llamadasClaude.length, 1);
 });
 
 // ── Revisión final ──────────────────────────────────────────────────────────

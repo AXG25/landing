@@ -37,7 +37,7 @@ export function leerEvento(cuerpo: unknown, ahora: Date): Entrante | null {
   // El texto puede venir en varios sitios según cómo lo escribió WhatsApp.
   const texto: string | undefined =
     m.conversation ?? m.extendedTextMessage?.text ?? m.imageMessage?.caption ?? m.videoMessage?.caption;
-  const tipo = texto ? 'texto' : m.audioMessage ? 'audio' : 'otro';
+  const tipo = m.imageMessage ? 'imagen' : texto ? 'texto' : m.audioMessage ? 'audio' : 'otro';
 
   return {
     id: clave.id,
@@ -48,8 +48,8 @@ export function leerEvento(cuerpo: unknown, ahora: Date): Entrante | null {
     deMi: clave.fromMe === true,
     tipo,
     texto: texto?.trim() ?? '',
-    // Evolution incluye el audio en base64 si tiene activado "webhook base64".
-    base64: tipo === 'audio' ? (d.message?.base64 ?? m.base64) : undefined,
+    // Evolution incluye el audio o la foto en base64 si tiene activado "webhook base64".
+    base64: tipo === 'audio' || tipo === 'imagen' ? (d.message?.base64 ?? m.base64) : undefined,
     fecha,
     nombrePerfil: d.pushName?.trim() || null,
     clave,

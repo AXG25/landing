@@ -17,6 +17,7 @@ import { crearDb } from './db.ts';
 import { crearEvolution } from './evolution.ts';
 import { crearCalendario } from './calendario.ts';
 import { transcribir } from './transcribir.ts';
+import { verImagen } from './imagen.ts';
 import { crearConversacion } from './conversacion.ts';
 import { crearServidor } from './servidor.ts';
 import { leerEvento } from './eventos.ts';
@@ -31,12 +32,14 @@ pool.on('error', (error) => console.error('Error en la conexión con la base de 
 const db = crearDb((sql, params) => pool.query(sql, params));
 await db.migrar();
 
+const claude = new Anthropic({ apiKey: cfg.anthropicClave, timeout: 60_000 });
 const d: Deps = {
   db,
   evo: crearEvolution(cfg.evolution),
   cal: cfg.calendario ? crearCalendario(cfg.calendario) : null,
-  claude: new Anthropic({ apiKey: cfg.anthropicClave, timeout: 60_000 }),
+  claude,
   transcribir: (base64) => transcribir(base64, cfg.openaiClave),
+  verImagen: (base64) => verImagen(base64, claude),
   clips: CLIPS,
   grupoAvisos: cfg.grupoAvisos,
   ahora: () => new Date(),
